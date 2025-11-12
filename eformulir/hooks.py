@@ -1,9 +1,9 @@
 app_name = "eformulir"
 app_title = "eFormulir"
 app_publisher = "Instalasi Rawat Jalan"
-app_description = "Electronic Formulir"
-app_email = "rajalrsisabjb@gmail.com"
-app_license = "agpl-3.0"
+app_description = "Aplikasi formulir elektronik"
+app_email = "instalasirajalrsisabjb@gmail.com"
+app_license = "mit"
 
 # Apps
 # ------------------

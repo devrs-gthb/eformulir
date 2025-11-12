@@ -1,9 +1,9 @@
 [project]
 name = "eformulir"
 authors = [
-    { name = "Instalasi Rawat Jalan", email = "rajalrsisabjb@gmail.com"}
+    { name = "Instalasi Rawat Jalan", email = "instalasirajalrsisabjb@gmail.com"}
 ]
-description = "Electronic Formulir"
+description = "Aplikasi formulir elektronik"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
