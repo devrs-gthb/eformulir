@@ -1,0 +1,21 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 1,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-06-02 11:12:50.316989",
+  "module": null,
+  "name": "Surat Keterangan Sakit",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Surat Keterangan Sakit",
+  "script": "# Server Script ERPNext\r\n# DocType: [nama doctype surat sakit Anda]\r\n# Event: Before Save\r\n\r\nberlaku_dari = doc.berlaku_dari\r\nberlaku_sampai = doc.berlaku_sampai\r\n\r\nif berlaku_dari and berlaku_sampai:\r\n    if berlaku_sampai < berlaku_dari:\r\n        frappe.throw(\"Berlaku Sampai tidak boleh lebih awal dari Berlaku Dari.\")\r\n    \r\n    selisih = frappe.utils.date_diff(berlaku_sampai, berlaku_dari)\r\n    doc.berlaku_selama = selisih + 1\r\nelse:\r\n    doc.berlaku_selama = 0",
+  "script_type": "DocType Event"
+ }
+]

@@ -242,3 +242,34 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+fixtures = [
+    {
+        "dt": "Workspace",
+        "filters": [["name", "in", ["eFormulir"]]]
+    },
+    {
+        "dt": "DocType",
+        "filters": [
+            ["module", "=", "eFormulir"],
+            ["custom", "=", 1]
+        ]
+    },
+    {
+        "dt": "Custom Field"
+    },
+    {
+        "dt": "Property Setter"
+    },
+    {
+        "dt": "Client Script"
+    },
+    {
+        "dt": "Server Script"
+    }
+]
+
+override_whitelisted_methods = {
+    "frappe.utils.data.money_in_words":
+        "eformulir.money.money_in_words"
+}
