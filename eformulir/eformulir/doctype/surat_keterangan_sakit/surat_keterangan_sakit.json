@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "autoname": "RSISA-BJB/IRJA/SK-SKT/.YYYY.-.#####",
+ "creation": "2025-10-24 15:40:28.020201",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_qrpu",
+  "nomor_rekam_medis",
+  "dokter_penangung_jawab_pelayanan",
+  "data_petugas",
+  "berlaku_dari",
+  "berlaku_sampai",
+  "column_break_ttsy",
+  "nomor_rm",
+  "nama_pasien",
+  "nama_dpjp",
+  "nama_petugas",
+  "berlaku_selama",
+  "section_break_kixj",
+  "keterangan_lainnya",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_qrpu",
+   "fieldtype": "Section Break",
+   "label": "Formulir Surat Keterangan Sakit"
+  },
+  {
+   "fieldname": "nomor_rekam_medis",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "dokter_penangung_jawab_pelayanan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%dokter%\"],[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_petugas",
+   "fieldtype": "Link",
+   "label": "Data Petugas",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "berlaku_dari",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Berlaku Dari",
+   "reqd": 1
+  },
+  {
+   "fieldname": "berlaku_sampai",
+   "fieldtype": "Date",
+   "label": "Berlaku Sampai",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ttsy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "nomor_rekam_medis.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Rekam Medis",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "nomor_rekam_medis.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dokter_penangung_jawab_pelayanan.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "berlaku_selama",
+   "fieldtype": "Data",
+   "label": "Berlaku Selama (Hari)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_kixj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "keterangan_lainnya",
+   "fieldtype": "Text Editor",
+   "label": "Keterangan",
+   "max_height": "200px"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Surat Keterangan Sakit",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-28 04:49:13.087439",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Surat Keterangan Sakit",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Staf Pelaksana",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

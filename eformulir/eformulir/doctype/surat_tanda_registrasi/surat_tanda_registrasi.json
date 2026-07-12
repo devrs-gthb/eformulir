@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-10-28 19:57:04.418051",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nomor_surat_tanda_registrasi",
+  "tmt_tat_str",
+  "upload_surat_tanda_registrasi",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "nomor_surat_tanda_registrasi",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nomor Surat Tanda Registrasi",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tmt_tat_str",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Masa Berlaku Surat Tanda Registrasi",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_surat_tanda_registrasi",
+   "fieldtype": "Attach",
+   "label": "Upload Surat Tanda Registrasi"
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-11 10:15:15.560307",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Surat Tanda Registrasi",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

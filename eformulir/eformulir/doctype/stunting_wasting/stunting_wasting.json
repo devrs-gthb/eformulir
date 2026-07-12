@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:SW-{MM}{YY}-{#####}",
+ "creation": "2025-10-25 12:18:57.601164",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_pasien_link_sw",
+  "nomor_rm_sw",
+  "nama_pasien",
+  "anak_ke",
+  "tanggal_lahir",
+  "jenis_kelamin",
+  "berat_lahir",
+  "panjang_lahir",
+  "nomor_kartu_keluarga",
+  "nomor_induk_kependudukan_orang_tua",
+  "nama_orang_tua__wali",
+  "nomor_induk_kependudukan",
+  "nomor_telepon_utama",
+  "alamat",
+  "rt",
+  "rw",
+  "column_break_xzpl",
+  "tanggal_ukur",
+  "berat_badan_kg",
+  "tinggi_badan_cm",
+  "lingkar_lengan_atas_cm",
+  "lingkar_kepala_cm",
+  "cara_ukur",
+  "vitamin_a"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_pasien_link_sw",
+   "fieldtype": "Link",
+   "label": "Data Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nomor_rm",
+   "fieldname": "nomor_rm_sw",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Rekam Medis"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.anak_ke",
+   "fieldname": "anak_ke",
+   "fieldtype": "Autocomplete",
+   "label": "Anak Ke",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.tanggal_lahir",
+   "fieldname": "tanggal_lahir",
+   "fieldtype": "Autocomplete",
+   "label": "Tanggal Lahir",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.jenis_kelamin",
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Autocomplete",
+   "label": "Jenis Kelamin",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.berat_lahir",
+   "fieldname": "berat_lahir",
+   "fieldtype": "Autocomplete",
+   "label": "Berat Lahir (kg)",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.panjang_lahir",
+   "fieldname": "panjang_lahir",
+   "fieldtype": "Autocomplete",
+   "label": "Panjang Lahir (cm)",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nomor_kartu_keluarga",
+   "fieldname": "nomor_kartu_keluarga",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Kartu Keluarga",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nomor_induk_kependudukan_orang_tua",
+   "fieldname": "nomor_induk_kependudukan_orang_tua",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Induk Kependudukan Orang Tua",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nama_orang_tua",
+   "fieldname": "nama_orang_tua__wali",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Orang Tua / Wali",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nomor_induk_kependudukan",
+   "fieldname": "nomor_induk_kependudukan",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Induk Kependudukan",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.nomor_telepon",
+   "fieldname": "nomor_telepon_utama",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Telepon Utama",
+   "options": "Data Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.alamat_lengkap",
+   "fieldname": "alamat",
+   "fieldtype": "Autocomplete",
+   "label": "Alamat",
+   "max_height": "150px",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien_link_sw.rt",
+   "fieldname": "rt",
+   "fieldtype": "Autocomplete",
+   "label": "RT",
+   "options": "Data Pasien"
+  },
+  {
+   "fieldname": "rw",
+   "fieldtype": "Autocomplete",
+   "label": "RW",
+   "options": "Data Pasien"
+  },
+  {
+   "fieldname": "column_break_xzpl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_ukur",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Ukur",
+   "reqd": 1
+  },
+  {
+   "fieldname": "berat_badan_kg",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Berat Badan (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tinggi_badan_cm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tinggi Badan (cm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lingkar_lengan_atas_cm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lingkar Lengan Atas (cm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lingkar_kepala_cm",
+   "fieldtype": "Data",
+   "label": "Lingkar Kepala (cm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cara_ukur",
+   "fieldtype": "Autocomplete",
+   "label": "Cara Ukur",
+   "options": "Berdiri\nTelentang",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vitamin_a",
+   "fieldtype": "Autocomplete",
+   "label": "Vitamin A",
+   "options": "Ya\nTidak"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-12 18:00:25.903607",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Stunting Wasting",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

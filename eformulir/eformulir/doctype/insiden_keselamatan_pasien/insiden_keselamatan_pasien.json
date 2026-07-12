@@ -1,0 +1,363 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "IKP-RJ-.YYYY.-.#####.",
+ "creation": "2025-11-18 13:49:50.461277",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "diagram_alir_insiden_keselamatan_pasien_section",
+  "html_svae",
+  "data_pasien_section",
+  "data_pasien",
+  "ruangan",
+  "jaminan_pasien",
+  "tanggal_dan_waktu_masuk_rs",
+  "column_break_ejiv",
+  "nama_pasien",
+  "nomor_rm",
+  "jenis_kelamin",
+  "tanggal_lahir",
+  "usia",
+  "kelompok_umur",
+  "section_break_cdxi",
+  "tanggal_dan_waktu_kejadian",
+  "jenis_insiden",
+  "insiden",
+  "kronologi_insiden",
+  "column_break_fvpa",
+  "orang_pertama_yang_melaporkan_insiden",
+  "insiden_terjadi_pada",
+  "insiden_menyangkut_pasien",
+  "lokasi__tempat_insiden",
+  "insiden_terjadi_pada_pasien_klinik",
+  "unit_departemen_terkait",
+  "akibat_insiden_terhadap_pasien",
+  "column_break_anjx",
+  "tindakan_yang_dilakukan_segera_setelah_kejadian_dan_hasilnya",
+  "tindakan_dilakukan_oleh",
+  "apakah_kejadian_yang_sama_pernah_terjadi_di_unit_lain",
+  "rencana_tindak_lanjut",
+  "section_break_blhd",
+  "data_pembuat_laporan",
+  "nama_pelapor",
+  "ttd_pelapor",
+  "tanggal_lapor",
+  "column_break_mcgn",
+  "data_penerima_laporan",
+  "nama_penerima_laporan",
+  "ttd_penerima_laporan",
+  "tanggal_laporan_diterima",
+  "grading",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "diagram_alir_insiden_keselamatan_pasien_section",
+   "fieldtype": "Section Break",
+   "label": "Diagram Alir Insiden Keselamatan Pasien"
+  },
+  {
+   "fieldname": "html_svae",
+   "fieldtype": "HTML",
+   "label": "Diagram Alir Insiden Keselamatan Pasien",
+   "options": "<img src=\"https://erp.irja.my.id/files/flow-chart-ikp-unit.png\" style=\"max-height:400px;max-width:100%;width:auto;height:auto;object-fit:contain;display:block;\">"
+  },
+  {
+   "fieldname": "data_pasien_section",
+   "fieldtype": "Section Break",
+   "label": "Data Pasien"
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ruangan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Ruangan",
+   "options": "\nAnak\nAndrologi\nBedah\nBedah Anak\nBedah Mulut\nGastroenterologi - Hepatologi\nGigi\nGinjal - Hipertensi\nGizi Klinik\nJantung\nJiwa\nKonservasi Gigi\nKulit Kelamin\nMata\nMata - Vitreo Retina\nMedical Check Up\nNeurovaskular\nNutrisi dan Penyakit Metabolik\nObsgyn\nOkupasi\nOrthodonti\nOrtopedi\nParu\nPenyakit Dalam\nPsikolog Klinis\nRehab Medik\nRespirologi Anak\nSaraf\nTHT\nUmum\nUrologi"
+  },
+  {
+   "fieldname": "jaminan_pasien",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Jaminan Pasien",
+   "options": "\nPribadi\nPemerintah\nBPJS\nAsuransi Swasta\nPerusahaan\nLain-lain"
+  },
+  {
+   "fieldname": "tanggal_dan_waktu_masuk_rs",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Tanggal dan Waktu Masuk RS"
+  },
+  {
+   "fieldname": "column_break_ejiv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "label": "Nomor RM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.jenis_kelamin",
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Data",
+   "label": "Jenis Kelamin",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.tanggal_lahir",
+   "fieldname": "tanggal_lahir",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Tanggal Lahir",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usia",
+   "fieldtype": "Data",
+   "label": "Usia",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kelompok_umur",
+   "fieldtype": "Data",
+   "label": "Kelompok Umur",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_cdxi",
+   "fieldtype": "Section Break",
+   "label": "Rincian Kejadian"
+  },
+  {
+   "fieldname": "tanggal_dan_waktu_kejadian",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Waktu Kejadian",
+   "reqd": 1
+  },
+  {
+   "description": "<strong>KPC (Kejadian Potensial Cedera)</strong>: Terdapat kondisi yang berpotensi menyebabkan insiden, namun insiden belum terjadi dan belum ada dampak pada pasien.<br>\n<strong>KNC (Kejadian Nyaris Cedera)</strong>: Insiden hampir terjadi tetapi berhasil dicegah sebelum mencapai pasien, sehingga tidak menimbulkan dampak.<br>\n<strong>KTC (Kejadian Tidak Cedera)</strong>: Insiden telah terjadi dan mencapai pasien, tetapi tidak menimbulkan cedera atau gangguan kesehatan. <br>\n<strong>KTD (Kejadian Tidak Diharapkan)</strong>: Insiden terjadi pada pasien dan menyebabkan cedera, gangguan kesehatan, atau kerugian akibat pelayanan.<br>\n<strong>Kejadian Sentinel</strong>: Insiden sangat serius yang menyebabkan kematian, cedera berat, atau kecacatan permanen.",
+   "fieldname": "jenis_insiden",
+   "fieldtype": "Select",
+   "label": "Jenis Insiden",
+   "options": "\nKejadian Potensial Cedera / KPC\nKejadian Nyaris Cedera / KNC (Near Miss)\nKejadian Tidak Cedera  / KTC\nKejadian Tidak Diharapkan / KTD (Adverse Event)\nKejadian Sentinel (Sentinel Event)",
+   "reqd": 1
+  },
+  {
+   "description": "Misal: Pasien Jatuh di Toilet",
+   "fieldname": "insiden",
+   "fieldtype": "Data",
+   "label": "Kejadian / Insiden",
+   "reqd": 1
+  },
+  {
+   "description": "Contoh :<br>\n08:00 Pasien berjalan ke toilter<br>\n08:15 Pasien jatuh ketika sedang berada di dalam toilet<br>\n08:30 Pasien sudah tidak sadarkan diri ketika di toilet dan ditemukan oleh CS",
+   "fieldname": "kronologi_insiden",
+   "fieldtype": "Text Editor",
+   "label": "Kronologi Insiden",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fvpa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "\n- Karyawan : Dokter / Perawat / Petugas lainnya<br>\n- Pasien<br>\n- Keluarga / Pendamping<br>\n- Pasien<br>\n- Pengunjung<br>\n- Lain-lain.... (sebutkan)",
+   "fieldname": "orang_pertama_yang_melaporkan_insiden",
+   "fieldtype": "Data",
+   "label": "Orang Pertama Yang Melaporkan Insiden",
+   "options": "\nKaryawan : Dokter / Perawat / Petugas lainnya\nPasien\nKeluarga / Pendamping Pasien\nPengunjung\nLain-lain"
+  },
+  {
+   "description": "- Pasien<br>\n- Lain-lain ....... (sebutkan)<br>\n- Mis : Karyawan / Pengunjung / Pendamping / Keluarga Pasien, Lapor ke K3 RS / Unit K3 Fasyankes lain",
+   "fieldname": "insiden_terjadi_pada",
+   "fieldtype": "Data",
+   "label": "Insiden Terjadi Pada",
+   "options": "\nPasien\nLain-Lain"
+  },
+  {
+   "description": "- Pasien Rawat Inap<br>\n- Pasien Rawat Jalan<br>\n- Pasien IGD<br>\n- Lainnya ....... (sebutkan)",
+   "fieldname": "insiden_menyangkut_pasien",
+   "fieldtype": "Data",
+   "label": "Insiden Menyangkut Pasien",
+   "options": "Pasien Rawat Inap\nPasien Rawat Jalan\nPasien IGD\nLainnya"
+  },
+  {
+   "fieldname": "lokasi__tempat_insiden",
+   "fieldtype": "Data",
+   "label": "Lokasi / Tempat Insiden"
+  },
+  {
+   "fieldname": "insiden_terjadi_pada_pasien_klinik",
+   "fieldtype": "Select",
+   "label": "Insiden Terjadi Pada Pasien Klinik",
+   "options": "\nAnak\nAndrologi\nBedah\nBedah Anak\nBedah Mulut\nGastroenterologi - Hepatologi\nGigi\nGinjal - Hipertensi\nGizi Klinik\nJantung\nJiwa\nKonservasi Gigi\nKulit Kelamin\nMata\nMata - Vitreo Retina\nMedical Check Up\nNeurovaskular\nNutrisi dan Penyakit Metabolik\nObsgyn\nOkupasi\nOrthodonti\nOrtopedi\nParu\nPenyakit Dalam\nPsikolog Klinis\nRehab Medik\nRespirologi Anak\nSaraf\nTHT\nUmum\nUrologi"
+  },
+  {
+   "default": "Instalasi Rawat Jalan",
+   "fieldname": "unit_departemen_terkait",
+   "fieldtype": "Data",
+   "label": "Unit / Departemen Terkait yang Menyebabkan Insiden",
+   "placeholder": "Instalasi Rawat Jalan"
+  },
+  {
+   "fieldname": "akibat_insiden_terhadap_pasien",
+   "fieldtype": "Select",
+   "label": "Akibat Insiden Terhadap Pasien",
+   "options": "\nKematian\nCedera Irreversibel / Cedera Berat\nCedera Reversibel / Cedera Sedang\nCedera Ringan\nTidak Ada Cedera",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_anjx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tindakan_yang_dilakukan_segera_setelah_kejadian_dan_hasilnya",
+   "fieldtype": "Small Text",
+   "label": "Tindakan yang dilakukan segera setelah kejadian, dan hasilnya"
+  },
+  {
+   "description": "Tim : Terdiri Dari : 1. ... 2... dst <br>\nDokter<br>\nPerawat<br>\nPetugas Lainnya : sebutkan .....",
+   "fieldname": "tindakan_dilakukan_oleh",
+   "fieldtype": "Data",
+   "label": "Tindakan Dilakukan Oleh",
+   "options": "\nTim\nDokter\nPerawat\nPetugas Lainnya"
+  },
+  {
+   "fieldname": "apakah_kejadian_yang_sama_pernah_terjadi_di_unit_lain",
+   "fieldtype": "Select",
+   "label": "Apakah Kejadian Yang Sama Pernah Terjadi di Unit Lain",
+   "options": "\nYa\nTidak"
+  },
+  {
+   "description": "Kapan dan langkah / tindakan apa yang telah diambil pada unit kerja tersebut untuk mencegah terulangnya kejadian yang sama ",
+   "fieldname": "rencana_tindak_lanjut",
+   "fieldtype": "Small Text",
+   "label": "Rencana Tindak Lanjut"
+  },
+  {
+   "fieldname": "section_break_blhd",
+   "fieldtype": "Section Break",
+   "label": "Tertanda"
+  },
+  {
+   "fieldname": "data_pembuat_laporan",
+   "fieldtype": "Link",
+   "label": "Data Pembuat Laporan",
+   "link_filters": "[[\"Employee\",\"designation\",\"!=\",\"Kepala Instalasi\"],[\"Employee\",\"designation\",\"not like\",\"%Koordinator%\"],[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "data_pembuat_laporan.employee_name",
+   "fieldname": "nama_pelapor",
+   "fieldtype": "Data",
+   "label": "Nama Pelapor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ttd_pelapor",
+   "fieldtype": "Signature",
+   "label": "TTD Pelapor"
+  },
+  {
+   "fieldname": "tanggal_lapor",
+   "fieldtype": "Date",
+   "label": "Tanggal Lapor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mcgn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_penerima_laporan",
+   "fieldtype": "Link",
+   "label": "Data Penerima Laporan",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Koordinator%\"],[\"Employee\",\"status\",\"=\",\"Active\"],[\"Employee\",\"designation\",\"like\",\"%Instalasi%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "data_penerima_laporan.employee_name",
+   "fieldname": "nama_penerima_laporan",
+   "fieldtype": "Data",
+   "label": "Nama Penerima Laporan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ttd_penerima_laporan",
+   "fieldtype": "Signature",
+   "label": "TTD Penerima Laporan"
+  },
+  {
+   "fieldname": "tanggal_laporan_diterima",
+   "fieldtype": "Date",
+   "label": "Tanggal Laporan Diterima"
+  },
+  {
+   "description": "Diisi oleh atasan pelapor",
+   "fieldname": "grading",
+   "fieldtype": "Select",
+   "label": "Grading",
+   "options": "\nBiru\nHijau\nKuning\nMerah"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Insiden Keselamatan Pasien",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-14 15:25:09.402272",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Insiden Keselamatan Pasien",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

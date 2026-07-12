@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:IMH-{######}",
+ "creation": "2025-10-26 10:13:57.870623",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_gewl",
+  "column_break_wdza",
+  "data_observer",
+  "data_pasien",
+  "data_pegawai",
+  "tanggal_observasi",
+  "column_break_egwl",
+  "nama_observer",
+  "nama_pasien",
+  "nama_pegawai",
+  "section_break_hjil",
+  "column_break_axrs",
+  "indikator_mutu"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_gewl",
+   "fieldtype": "Section Break",
+   "label": "Identitas"
+  },
+  {
+   "fieldname": "column_break_wdza",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_observer",
+   "fieldtype": "Link",
+   "label": "Data Observer",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"status\",\"=\",\"Active\"],[\"Employee\",\"name\",\"in\",[\"HR-EMP-00028\",\"HR-EMP-00030\",\"HR-EMP-00023\",\"HR-EMP-00018\",\"HR-EMP-00019\",\"HR-EMP-00041\",\"HR-EMP-00045\",\"HR-EMP-00009\"]]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "label": "Data Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fieldname": "data_pegawai",
+   "fieldtype": "Link",
+   "label": "Data Pegawai",
+   "link_filters": "[[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Today",
+   "fieldname": "tanggal_observasi",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Observasi",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_egwl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fetch_from": "data_observer.employee_name",
+   "fetch_if_empty": 1,
+   "fieldname": "nama_observer",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Observer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "data_pegawai.employee_name",
+   "fieldname": "nama_pegawai",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pegawai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_hjil",
+   "fieldtype": "Section Break",
+   "label": "Form Observasi"
+  },
+  {
+   "description": "Ketentuan Pengisian<br>\n1. Jika dilakukan observasi, pilih \"Dilakukan\" atau \"Tidak\"<br>\n2. Kosongkan/hapus baris jika tidak dilakukan observasi",
+   "fieldname": "column_break_axrs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "indikator_mutu",
+   "fieldtype": "Table",
+   "label": "Indikator Mutu",
+   "options": "Indikator Mutu"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-09 17:46:59.945420",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Pengkajian Mutu Harian",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

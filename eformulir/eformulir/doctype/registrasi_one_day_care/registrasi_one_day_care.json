@@ -1,0 +1,213 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:ODC-{########}",
+ "creation": "2025-10-26 09:02:57.994848",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_pasien",
+  "dokter_penanggung_jawab_pelayanan",
+  "data_dpjp_anastesi",
+  "jaminan_pasien",
+  "kelas_perawatan",
+  "status_pasien",
+  "tanggal_mrs",
+  "tanggal_tindakan",
+  "column_break_puoc",
+  "nama_pasien",
+  "nomor_rekam_medis",
+  "jenis_kelamin",
+  "tanggal_lahir",
+  "nomor_telepon",
+  "nama_dpjp",
+  "nama_dpjp_anastesi",
+  "section_break_lkzz",
+  "keterangan",
+  "section_break_nwzg",
+  "bmhp",
+  "section_break_xbnz",
+  "status_odc_pasien"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "dokter_penanggung_jawab_pelayanan",
+   "fieldtype": "Link",
+   "label": "Data DPJP Operator",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_dpjp_anastesi",
+   "fieldtype": "Link",
+   "label": "Data DPJP Anastesi",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "jaminan_pasien",
+   "fieldtype": "Select",
+   "label": "Jaminan Pasien",
+   "options": "\nUmum\nBPJS\nAsuransi Swasta\nPerusahaan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "kelas_perawatan",
+   "fieldtype": "Select",
+   "label": "Kelas Perawatan",
+   "options": "\nVVIP\nVIP\nKelas 1\nKelas 2\nKelas 3",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "status_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Tindakan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_mrs",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Konsultasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_tindakan",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Tindakan ODC",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_puoc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rekam_medis",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Rekam Medis",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.jenis_kelamin",
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Autocomplete",
+   "label": "Jenis Kelamin",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.tanggal_lahir",
+   "fieldname": "tanggal_lahir",
+   "fieldtype": "Autocomplete",
+   "label": "Tanggal Lahir",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_telepon",
+   "fieldname": "nomor_telepon",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Telepon",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dokter_penanggung_jawab_pelayanan.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Autocomplete",
+   "label": "Nama DPJP Operator",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_dpjp_anastesi.employee_name",
+   "fieldname": "nama_dpjp_anastesi",
+   "fieldtype": "Autocomplete",
+   "label": "Nama DPJP Anastesi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lkzz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Text Editor",
+   "label": "Keterangan",
+   "max_height": "150px",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_nwzg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bmhp",
+   "fieldtype": "Table",
+   "label": "BMHP",
+   "options": "BMHP One Day Care",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "section_break_xbnz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Belum Operasi",
+   "fieldname": "status_odc_pasien",
+   "fieldtype": "Select",
+   "label": "Status Pasien",
+   "options": "\nBelum Operasi\nBatal Operasi\nReschedule\nSudah Operasi"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
+ "links": [],
+ "modified": "2026-05-02 14:31:12.825673",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Registrasi One Day Care",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_tindakan",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

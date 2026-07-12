@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-05-10 07:25:49.240084",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "kode_instrumen",
+  "nama_instrumen",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "kode_instrumen",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Kode",
+   "options": "Asset",
+   "print_hide": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "kode_instrumen.asset_name",
+   "fieldname": "nama_instrumen",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Instrumen",
+   "options": "Asset",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Standard Set",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "2",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qty Keluar"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "fieldname": "3",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qty Kembali"
+  },
+  {
+   "fieldname": "4",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "4",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "5",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "5",
+   "print_hide": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "fieldname": "keterangan",
+   "fieldtype": "Text",
+   "in_list_view": 1,
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-10 10:49:34.950710",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Perhitungan Instrumen - Tabel",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

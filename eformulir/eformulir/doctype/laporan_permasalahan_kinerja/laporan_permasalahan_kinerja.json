@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-02-23 23:00:20.676034",
+ "custom": 0,
+ "default_print_format": "Laporan Permasalahan Kinerja",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "identitas_section",
+  "pegawai_yang_dinilai",
+  "nama_pegawai_dinilai",
+  "nip_dinilai",
+  "jabatan_dinilai",
+  "column_break_jgbw",
+  "penilai_kinerja",
+  "pangkat_gol_ruang_penilai",
+  "nip_penilai",
+  "jabatan_penilai",
+  "section_break_vzxk",
+  "unit_kerja_dinilai",
+  "kategori_kinerja_pegawai",
+  "metode_konseling",
+  "pertemuan_ke",
+  "jam_dan_tanggal",
+  "section_break_swjw",
+  "gambaran_umum_permasalahan",
+  "penjabaran_permasalahan_kinerja_section",
+  "penjabaran_permasalahan",
+  "tindakan_yang_sudah_dilakukan_section",
+  "tindakan_yang_sudah_dilakukan",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "identitas_section",
+   "fieldtype": "Section Break",
+   "label": "Identitas"
+  },
+  {
+   "fieldname": "pegawai_yang_dinilai",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pegawai Yang Dinilai",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "pegawai_yang_dinilai.employee_name",
+   "fieldname": "nama_pegawai_dinilai",
+   "fieldtype": "Data",
+   "label": "Nama Pegawai"
+  },
+  {
+   "fetch_from": "pegawai_yang_dinilai.attendance_device_id",
+   "fieldname": "nip_dinilai",
+   "fieldtype": "Data",
+   "label": "NIP"
+  },
+  {
+   "fetch_from": "pegawai_yang_dinilai.designation",
+   "fieldname": "jabatan_dinilai",
+   "fieldtype": "Data",
+   "label": "Jabatan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_jgbw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "penilai_kinerja",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Penilai Kinerja",
+   "link_filters": "[[\"Employee\",\"designation\",\"in\",[\"Kepala Instalasi\",\"Penanggung Jawab Rawat Jalan\",\"Koordinator Rehabilitasi Medik\",\"Koordinator Sultan Agung Eye Center\",\"Koordinator Sultan Agung Urology Center\"]]]",
+   "options": "Employee",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "penilai_kinerja.employee_name",
+   "fieldname": "pangkat_gol_ruang_penilai",
+   "fieldtype": "Data",
+   "label": "Nama Penilai"
+  },
+  {
+   "fetch_from": "penilai_kinerja.attendance_device_id",
+   "fieldname": "nip_penilai",
+   "fieldtype": "Data",
+   "label": "NIP",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "penilai_kinerja.designation",
+   "fieldname": "jabatan_penilai",
+   "fieldtype": "Data",
+   "label": "Jabatan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_vzxk",
+   "fieldtype": "Section Break",
+   "label": "Data Penilaian"
+  },
+  {
+   "default": "Instalasi Rawat Jalan",
+   "fieldname": "unit_kerja_dinilai",
+   "fieldtype": "Data",
+   "label": "Unit Kerja",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kategori_kinerja_pegawai",
+   "fieldtype": "Select",
+   "label": "Kategori Penilaian Kinerja",
+   "options": "\nPermasalahan Etika\nPermasalahan Kompetensi Pegawai\nPermasalahan Kedisiplinan\nPermasalahan Kode Etik",
+   "reqd": 1
+  },
+  {
+   "fieldname": "metode_konseling",
+   "fieldtype": "Select",
+   "label": "Metode Konseling",
+   "options": "\nLuring (Tatap Muka)\nDaring (Video Conference)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pertemuan_ke",
+   "fieldtype": "Data",
+   "label": "Pertemuan Ke"
+  },
+  {
+   "fieldname": "jam_dan_tanggal",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Jam"
+  },
+  {
+   "fieldname": "section_break_swjw",
+   "fieldtype": "Section Break",
+   "label": "Gambaran Umum Permasalahan"
+  },
+  {
+   "fieldname": "gambaran_umum_permasalahan",
+   "fieldtype": "Text Editor",
+   "label": "Gambaran Umum Permasalahan"
+  },
+  {
+   "fieldname": "penjabaran_permasalahan_kinerja_section",
+   "fieldtype": "Section Break",
+   "label": "Penjabaran Permasalahan Kinerja"
+  },
+  {
+   "fieldname": "penjabaran_permasalahan",
+   "fieldtype": "Text Editor",
+   "label": "Penjabaran Permasalahan Kinerja"
+  },
+  {
+   "fieldname": "tindakan_yang_sudah_dilakukan_section",
+   "fieldtype": "Section Break",
+   "label": "Tindakan Yang Sudah Dilakukan"
+  },
+  {
+   "fieldname": "tindakan_yang_sudah_dilakukan",
+   "fieldtype": "Text Editor",
+   "label": "Tindakan Yang Sudah Dilakukan Untuk Mengatasi Permasalahan Kinerja"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Laporan Permasalahan Kinerja",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-24 01:16:45.954634",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Laporan Permasalahan Kinerja",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

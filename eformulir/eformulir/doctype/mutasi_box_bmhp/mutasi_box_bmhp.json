@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-11-13 06:37:12.111590",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_item",
+  "status",
+  "quantity",
+  "data_box"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_item",
+   "fieldtype": "Link",
+   "label": "Data Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nKeluar\nMasuk\nStok Kosong"
+  },
+  {
+   "depends_on": "eval:doc.status!=\"Stok Kosong\"",
+   "fieldname": "quantity",
+   "fieldtype": "Data",
+   "label": "Quantity"
+  },
+  {
+   "depends_on": "eval:doc.status==\"Stok Kosong\"",
+   "fieldname": "data_box",
+   "fieldtype": "Autocomplete",
+   "label": "Data Box",
+   "options": "01_Anak\n02_Anak\n03_Obgyn\n04_Obgyn\n05_Internis\n06_Bedah\n08_Internis\n07_Urologi\n10_Gigi\n11_Kulkel\n12_THT\n13_Bedah-Anak\n15_Saraf\n16_Paru\n20_PRMC"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-13 06:59:43.106427",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Mutasi Box BMHP",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

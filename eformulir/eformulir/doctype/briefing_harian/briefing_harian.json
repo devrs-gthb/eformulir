@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-01-23 11:02:26.411210",
+ "custom": 0,
+ "default_view": "List",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal_briefing",
+  "money",
+  "man",
+  "material",
+  "machine",
+  "method"
+ ],
+ "fields": [
+  {
+   "fieldname": "tanggal_briefing",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Briefing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "money",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Money",
+   "reqd": 1
+  },
+  {
+   "fieldname": "man",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Man",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Material",
+   "reqd": 1
+  },
+  {
+   "fieldname": "machine",
+   "fieldtype": "Small Text",
+   "label": "Machine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Small Text",
+   "label": "Method",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-26 07:46:18.614907",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Briefing Harian",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-12-30 07:32:53.061964",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "test_id",
+  "section_break_ihfw",
+  "test_name",
+  "column_break_sdzo",
+  "deadline",
+  "section_break_ifey",
+  "step_1_hypothesis_we_believe_that",
+  "step_2_test",
+  "step_3_metric",
+  "step_4_criteria",
+  "learning_card_section",
+  "date_of_learning",
+  "step_1_hypothesis",
+  "step_2_observation",
+  "step_3_learning_and_insights",
+  "step_4_decisions_and_actions"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_id",
+   "fieldtype": "Link",
+   "label": "Test ID",
+   "options": "Test Name"
+  },
+  {
+   "fieldname": "section_break_ihfw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "test_id.experiment_name",
+   "fieldname": "test_name",
+   "fieldtype": "Data",
+   "label": "Test Name"
+  },
+  {
+   "fieldname": "column_break_sdzo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deadline",
+   "fieldtype": "Datetime",
+   "label": "Deadline"
+  },
+  {
+   "fieldname": "section_break_ifey",
+   "fieldtype": "Section Break",
+   "label": "Test Card"
+  },
+  {
+   "description": "We Believe That",
+   "fieldname": "step_1_hypothesis_we_believe_that",
+   "fieldtype": "Small Text",
+   "label": "Step 1 Hypothesis"
+  },
+  {
+   "description": "To Verify That, we will",
+   "fieldname": "step_2_test",
+   "fieldtype": "Small Text",
+   "label": "Step 2 Test"
+  },
+  {
+   "description": "And Measure",
+   "fieldname": "step_3_metric",
+   "fieldtype": "Small Text",
+   "label": "Step 3 Metric"
+  },
+  {
+   "description": "We Are Right if",
+   "fieldname": "step_4_criteria",
+   "fieldtype": "Small Text",
+   "label": "Step 4 Criteria"
+  },
+  {
+   "fieldname": "learning_card_section",
+   "fieldtype": "Section Break",
+   "label": "Learning Card"
+  },
+  {
+   "fieldname": "date_of_learning",
+   "fieldtype": "Datetime",
+   "label": "Date of Learning"
+  },
+  {
+   "description": "We Believe That",
+   "fieldname": "step_1_hypothesis",
+   "fieldtype": "Small Text",
+   "label": "Step 1 Hypothesis"
+  },
+  {
+   "description": "We Observed",
+   "fieldname": "step_2_observation",
+   "fieldtype": "Small Text",
+   "label": "Step 2 Observation"
+  },
+  {
+   "description": "From That We Learned That",
+   "fieldname": "step_3_learning_and_insights",
+   "fieldtype": "Small Text",
+   "label": "Step 3 Learning and Insights"
+  },
+  {
+   "description": "Therefore, We Will",
+   "fieldname": "step_4_decisions_and_actions",
+   "fieldtype": "Small Text",
+   "label": "Step 4 Decisions and Actions"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-30 07:50:09.099067",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Test Card",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

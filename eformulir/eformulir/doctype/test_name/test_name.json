@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-12-30 07:07:32.340168",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "experiment_name",
+  "experiment_description",
+  "section_break_qdgm",
+  "experiment_is_ideal_for",
+  "column_break_thbl",
+  "experiment_its_not_ideal_for",
+  "section_break_sukj",
+  "cost",
+  "setup_time",
+  "evidence_strength",
+  "run_time",
+  "type_of_experiment",
+  "column_break_qyjo",
+  "desireability",
+  "feasibility",
+  "viability",
+  "capabilities_1",
+  "capabilities_2",
+  "capabilities_3",
+  "capabilities_4",
+  "section_break_iagi",
+  "procedure"
+ ],
+ "fields": [
+  {
+   "fieldname": "experiment_name",
+   "fieldtype": "Data",
+   "label": "Experiment Name"
+  },
+  {
+   "fieldname": "experiment_description",
+   "fieldtype": "Small Text",
+   "label": "Experiment Description"
+  },
+  {
+   "fieldname": "section_break_qdgm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "experiment_is_ideal_for",
+   "fieldtype": "Small Text",
+   "label": "Experiment is Ideal for"
+  },
+  {
+   "fieldname": "column_break_thbl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "experiment_its_not_ideal_for",
+   "fieldtype": "Small Text",
+   "label": "Experiment It's Not Ideal For"
+  },
+  {
+   "fieldname": "section_break_sukj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Under $500, $500-$1000, $1000-$10.000, $10.000-$20.000, $20.000+",
+   "fieldname": "cost",
+   "fieldtype": "Rating",
+   "label": "Cost"
+  },
+  {
+   "description": "1-3 Hours, 1-3 Days, 1-3 Weeks, 1-3 Months, 3+ Months",
+   "fieldname": "setup_time",
+   "fieldtype": "Rating",
+   "label": "Setup Time"
+  },
+  {
+   "fieldname": "evidence_strength",
+   "fieldtype": "Rating",
+   "label": "Evidence Strength"
+  },
+  {
+   "description": "1-3 Hours, 1-3 Days, 1-3 Weeks, 1-3 Months, 3+ Months",
+   "fieldname": "run_time",
+   "fieldtype": "Rating",
+   "label": "Run Time"
+  },
+  {
+   "fieldname": "type_of_experiment",
+   "fieldtype": "Select",
+   "label": "Type of Experiment",
+   "options": "\nDiscovery\nValidation"
+  },
+  {
+   "fieldname": "column_break_qyjo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "desireability",
+   "fieldtype": "Check",
+   "label": "Desireability"
+  },
+  {
+   "default": "0",
+   "fieldname": "feasibility",
+   "fieldtype": "Check",
+   "label": "Feasibility"
+  },
+  {
+   "default": "0",
+   "fieldname": "viability",
+   "fieldtype": "Check",
+   "label": "Viability"
+  },
+  {
+   "fieldname": "capabilities_1",
+   "fieldtype": "Select",
+   "label": "Capabilities 1",
+   "options": "\nDesign\nProduct\nTech\nLegal\nData\nSales\nMarketing\nResearch\nFinance"
+  },
+  {
+   "fieldname": "capabilities_2",
+   "fieldtype": "Select",
+   "label": "Capabilities 2",
+   "options": "\nDesign\nProduct\nTech\nLegal\nData\nSales\nMarketing\nResearch\nFinance"
+  },
+  {
+   "fieldname": "capabilities_3",
+   "fieldtype": "Select",
+   "label": "Capabilities 3",
+   "options": "\nDesign\nProduct\nTech\nLegal\nData\nSales\nMarketing\nResearch\nFinance"
+  },
+  {
+   "fieldname": "capabilities_4",
+   "fieldtype": "Select",
+   "label": "Capabilities 4",
+   "options": "\nDesign\nProduct\nTech\nLegal\nData\nSales\nMarketing\nResearch\nFinance"
+  },
+  {
+   "fieldname": "section_break_iagi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Text Editor",
+   "label": "Procedure"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-30 07:45:02.818764",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Test Name",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "experiment_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

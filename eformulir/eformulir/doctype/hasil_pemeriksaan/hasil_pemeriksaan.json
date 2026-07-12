@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:{data_pasien}-{####}",
+ "creation": "2025-11-23 19:24:28.592556",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_pasien",
+  "nomor_rekam_medis",
+  "nama_pasien",
+  "column_break_vvic",
+  "tanggal_pemeriksaan",
+  "jenis_kelamin",
+  "section_break_dvpz",
+  "diagnosa_awalklinis",
+  "kesan",
+  "kesimpulan",
+  "saran",
+  "section_break_xibn",
+  "upload_file",
+  "hasil_laboratorium",
+  "section_break_dhze",
+  "column_break_rvrd",
+  "dokter_pemeriksa_column",
+  "signature_egvq",
+  "select_oqav",
+  "nomor_sip"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rekam_medis",
+   "fieldtype": "Data",
+   "label": "Nomor Rekam Medis",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vvic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_pemeriksaan",
+   "fieldtype": "Date",
+   "label": "Tanggal Pemeriksaan"
+  },
+  {
+   "fetch_from": "data_pasien.jenis_kelamin",
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Data",
+   "label": "Jenis Kelamin",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dvpz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "diagnosa_awalklinis",
+   "fieldtype": "Data",
+   "label": "Diagnosa Awal/Klinis"
+  },
+  {
+   "fieldname": "kesan",
+   "fieldtype": "Small Text",
+   "label": "Kesan"
+  },
+  {
+   "fieldname": "kesimpulan",
+   "fieldtype": "Small Text",
+   "label": "Kesimpulan"
+  },
+  {
+   "fieldname": "saran",
+   "fieldtype": "Small Text",
+   "label": "Saran"
+  },
+  {
+   "fieldname": "section_break_xibn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "upload_file",
+   "fieldtype": "Attach",
+   "label": "Bukti Pemeriksaan"
+  },
+  {
+   "fieldname": "hasil_laboratorium",
+   "fieldtype": "Attach",
+   "label": "Hasil Laboratorium"
+  },
+  {
+   "fieldname": "section_break_dhze",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 3,
+   "fieldname": "column_break_rvrd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 8,
+   "fieldname": "dokter_pemeriksa_column",
+   "fieldtype": "Column Break",
+   "label": "Dokter Pemeriksa"
+  },
+  {
+   "fieldname": "signature_egvq",
+   "fieldtype": "Signature",
+   "label": "Dokter Penanggung Jawab Pelayanan"
+  },
+  {
+   "fieldname": "select_oqav",
+   "fieldtype": "Select",
+   "label": "Nama Dokter",
+   "options": "\ndr. Etty Eko Setyowati, Sp.M\ndr. Helen Nguda, Sp.M\ndr. Hadijah, Sp.M\ndr. Amelia Shinta Prasetya, Sp.M\ndr. Masniah, Sp.M., M.Kes"
+  },
+  {
+   "fieldname": "nomor_sip",
+   "fieldtype": "Data",
+   "label": "Nomor SIP"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-24 08:35:00.494476",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Hasil Pemeriksaan",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

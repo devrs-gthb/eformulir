@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:OVT-{DD}{MM}{YY}-{####}",
+ "creation": "2025-11-01 16:40:10.232503",
+ "custom": 0,
+ "default_view": "List",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_va35",
+  "employee_name",
+  "nama_pegawai",
+  "tanggal_lembur",
+  "shift_kerja",
+  "jam_mulai_lembur",
+  "jam_selesai_lembur",
+  "column_break_ggqs",
+  "pekerjaan_yang_diselesaikan"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_va35",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee Data",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"designation\",\"not like\",\"%Psikolog%\"]]",
+   "no_copy": 1,
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "employee_name.employee_name",
+   "fetch_if_empty": 1,
+   "fieldname": "nama_pegawai",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pegawai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanggal_lembur",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Lembur",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift_kerja",
+   "fieldtype": "Autocomplete",
+   "label": "Shift Kerja",
+   "options": "P1\nP2\nP3\nP4\nM1\nM2\nM3\nM4\nS1\nS2\nS3\nS4\nA1\nA2\nA3\nA4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jam_mulai_lembur",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Jam Mulai Lembur",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jam_selesai_lembur",
+   "fieldtype": "Time",
+   "label": "Jam Selesai Lembur",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ggqs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Contoh :<br>\n<ol>\n<li>Dokter {nama_dokter} mundur jam praktik, jam praktik 10:00-12:00, datang ke poli jam 15:00. Jumlah pasien 100 orang</li>\n<li>Menyelesaikan {nama_tindakan} dengan jumlah pasien yang dilakukan {nama_tindakan} sebanyak {jumlah} orang</li>\n<li>Jam praktik dokter {nama_dokter} memanjang dengan jumlah pasien 50 orang. Pasien dengan tindakan {nama_tindakan} sebanyak {jumlah} pasien</li>\n</ol>",
+   "fieldname": "pekerjaan_yang_diselesaikan",
+   "fieldtype": "Small Text",
+   "label": "Pekerjaan Yang Diselesaikan",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-29 17:56:14.420346",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Form Lembur",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

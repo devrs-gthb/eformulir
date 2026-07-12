@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-12-01 15:05:59.977040",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "data_dokter",
+  "nama_dokter",
+  "designation",
+  "kehadiran",
+  "ruangan",
+  "alat_dan_bahan",
+  "catatan"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_dokter",
+   "fieldtype": "Link",
+   "label": "Data Dokter",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "data_dokter.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_dokter.designation",
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "kehadiran",
+   "fieldtype": "Check",
+   "label": "Kehadiran"
+  },
+  {
+   "default": "0",
+   "fieldname": "ruangan",
+   "fieldtype": "Check",
+   "label": "Ruangan"
+  },
+  {
+   "default": "0",
+   "fieldname": "alat_dan_bahan",
+   "fieldtype": "Check",
+   "label": "Alat dan Bahan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-02 11:59:35.179208",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Shift Handover - Child Table",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

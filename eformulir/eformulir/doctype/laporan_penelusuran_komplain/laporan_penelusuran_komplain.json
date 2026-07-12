@@ -1,0 +1,248 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "LPK-.YYYY.-.#####",
+ "creation": "2026-06-17 16:50:17.058991",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "a_dasar_pelaporan_section",
+  "laporan_pengaduan_nomor",
+  "column_break_qykx",
+  "nomor_surat_rawat_jalan",
+  "b_identifikasi_masalah_section",
+  "lokasi_kejadian",
+  "tanggal_dan_waktu",
+  "column_break_lcxr",
+  "kronologi_kejadian",
+  "c_metode_penelusuran_section",
+  "metode_telusur",
+  "d_hasil_telusur_section",
+  "hasil_telusur",
+  "e_analisis_penyebab_section",
+  "analisis_penyebab",
+  "f_rencana_tindak_lanjut_section",
+  "rencana_tindak_lanjut",
+  "g_pernyataan_kerahasian_informasi_section",
+  "setuju",
+  "h_penutup_section",
+  "column_break_pmip",
+  "petugas_rawat_jalan",
+  "tertanda",
+  "nama_pegawai",
+  "designation",
+  "column_break_rmgq",
+  "kepala_instalasi_rawat_jalan",
+  "tanda_tangan",
+  "nama_atasan",
+  "designation_kains"
+ ],
+ "fields": [
+  {
+   "fieldname": "a_dasar_pelaporan_section",
+   "fieldtype": "Section Break",
+   "label": "A. Dasar Pelaporan"
+  },
+  {
+   "fieldname": "laporan_pengaduan_nomor",
+   "fieldtype": "Data",
+   "label": "Laporan Pengaduan Nomor",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_qykx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nomor_surat_rawat_jalan",
+   "fieldtype": "Data",
+   "label": "Nomor Surat Rawat Jalan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "b_identifikasi_masalah_section",
+   "fieldtype": "Section Break",
+   "label": "B. Identifikasi Masalah"
+  },
+  {
+   "fieldname": "lokasi_kejadian",
+   "fieldtype": "Data",
+   "label": "Lokasi Kejadian",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_dan_waktu",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Waktu",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_lcxr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kronologi_kejadian",
+   "fieldtype": "Text Editor",
+   "label": "Kronologi Kejadian",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "c_metode_penelusuran_section",
+   "fieldtype": "Section Break",
+   "label": "C. Metode Penelusuran"
+  },
+  {
+   "description": "Pilih Salah Satu:<br>\n<ul style=\"padding-left:20px\">\n<li>Wawancara Petugas Terkait</li>\n<li>Telaah Rekam Medis</li>\n<li>Telaah Dokumen / SPO</li>\n<li>Lain-Lain, Sebutkan.... </li>\n</ul>",
+   "fieldname": "metode_telusur",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Metode Telusur"
+  },
+  {
+   "fieldname": "d_hasil_telusur_section",
+   "fieldtype": "Section Break",
+   "label": "D. Hasil Telusur"
+  },
+  {
+   "fieldname": "hasil_telusur",
+   "fieldtype": "Table",
+   "label": "Hasil Telusur",
+   "options": "Hasil Penelusuran"
+  },
+  {
+   "fieldname": "e_analisis_penyebab_section",
+   "fieldtype": "Section Break",
+   "label": "E. Analisis Penyebab"
+  },
+  {
+   "fieldname": "analisis_penyebab",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "label": "Analisis Penyebab"
+  },
+  {
+   "fieldname": "f_rencana_tindak_lanjut_section",
+   "fieldtype": "Section Break",
+   "label": "F. Rencana Tindak Lanjut"
+  },
+  {
+   "fieldname": "rencana_tindak_lanjut",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "label": "Rencana Tindak Lanjut"
+  },
+  {
+   "fieldname": "g_pernyataan_kerahasian_informasi_section",
+   "fieldtype": "Section Break",
+   "label": "G. Pernyataan Kerahasian Informasi"
+  },
+  {
+   "default": "0",
+   "description": "Dengan ini menyatakan bahwa seluruh proses penelusuran dilaksanakan dengan menjaga prinsip Just Culture dan upaya perbaikan terintegritas.",
+   "fieldname": "setuju",
+   "fieldtype": "Check",
+   "label": "Setuju"
+  },
+  {
+   "description": "Demikian laporan ini kami sampaikan, atas perhatian Bapak/Ibu kami ucapkan terimakasih.",
+   "fieldname": "h_penutup_section",
+   "fieldtype": "Section Break",
+   "label": "H. Penutup"
+  },
+  {
+   "fieldname": "column_break_pmip",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "petugas_rawat_jalan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Petugas Rawat Jalan",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Koordinator%\"],[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "tertanda",
+   "fieldtype": "Signature",
+   "label": "Tertanda"
+  },
+  {
+   "fetch_from": "petugas_rawat_jalan.employee_name",
+   "fieldname": "nama_pegawai",
+   "fieldtype": "Data",
+   "label": "Nama Pegawai",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "petugas_rawat_jalan.designation",
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rmgq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "HR-EMP-00001",
+   "fieldname": "kepala_instalasi_rawat_jalan",
+   "fieldtype": "Link",
+   "label": "Kepala Instalasi Rawat Jalan",
+   "link_filters": "[[\"Employee\",\"name\",\"=\",\"HR-EMP-00001\"]]",
+   "options": "Employee",
+   "placeholder": "Ns. Prima Mahartanto, S.Kep",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanda_tangan",
+   "fieldtype": "Signature",
+   "label": "Tanda Tangan",
+   "permlevel": 1
+  },
+  {
+   "fetch_from": "kepala_instalasi_rawat_jalan.employee_name",
+   "fieldname": "nama_atasan",
+   "fieldtype": "Data",
+   "label": "Nama Pegawai",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "kepala_instalasi_rawat_jalan.designation",
+   "fieldname": "designation_kains",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 18:31:57.423366",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Laporan Penelusuran Komplain",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

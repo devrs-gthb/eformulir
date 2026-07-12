@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "creation": "2026-04-15 07:30:10.663348",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_hcny",
+  "dpjp",
+  "kelompok_staf_medis",
+  "nama_dokter",
+  "column_break_sugw",
+  "data_pasien",
+  "nama_pasien",
+  "nomor_rm",
+  "jenis_kelamin",
+  "tanggal_lahir_pasien",
+  "nomor_telepon",
+  "data_pemesanan_section",
+  "jaminan_pasien",
+  "kelas_perawatan",
+  "status_pasien_1",
+  "reschedule",
+  "bmhp_belum_lengkap",
+  "bmhp_sudah_lengkap",
+  "sudah_operasi",
+  "batal_operasi",
+  "column_break_gxoi",
+  "rencana_tindakan",
+  "tanggal_pre",
+  "tanggal_mrs",
+  "tanggal_tindakan",
+  "section_break_ukoy",
+  "table_gsau",
+  "section_break_ghji",
+  "optional_field_column",
+  "keterangan",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_hcny",
+   "fieldtype": "Section Break",
+   "label": "Identitas Pemesan"
+  },
+  {
+   "fieldname": "dpjp",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"in\",[\"Dokter Sub Spesialis Vitreo Retina\",\"Dokter Spesialis Mata\"]]]",
+   "options": "Employee",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dpjp.designation",
+   "fieldname": "kelompok_staf_medis",
+   "fieldtype": "Data",
+   "label": "Kelompok Staf Medis",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dpjp.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sugw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "label": "Nomor RM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.jenis_kelamin",
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Data",
+   "label": "Jenis Kelamin",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.tanggal_lahir",
+   "fieldname": "tanggal_lahir_pasien",
+   "fieldtype": "Data",
+   "label": "Tanggal Lahir",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_telepon",
+   "fieldname": "nomor_telepon",
+   "fieldtype": "Data",
+   "label": "Nomor Telepon",
+   "read_only": 1
+  },
+  {
+   "fieldname": "data_pemesanan_section",
+   "fieldtype": "Section Break",
+   "label": "Data Pemesanan"
+  },
+  {
+   "fieldname": "jaminan_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Jaminan Pasien",
+   "options": "Umum\nBPJS\nAsuransi\nPerusahaan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "kelas_perawatan",
+   "fieldtype": "Autocomplete",
+   "label": "Kelas Perawatan",
+   "options": "VVIP\nVIP\nKelas 1\nKelas 2\nKelas 3",
+   "permlevel": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "status_pasien_1",
+   "fieldtype": "Check",
+   "label": "Belum Operasi"
+  },
+  {
+   "default": "0",
+   "fieldname": "reschedule",
+   "fieldtype": "Check",
+   "label": "Reschedule"
+  },
+  {
+   "default": "1",
+   "fieldname": "bmhp_belum_lengkap",
+   "fieldtype": "Check",
+   "label": "BMHP Belum Lengkap"
+  },
+  {
+   "default": "0",
+   "fieldname": "bmhp_sudah_lengkap",
+   "fieldtype": "Check",
+   "label": "BMHP Lengkap"
+  },
+  {
+   "default": "0",
+   "fieldname": "sudah_operasi",
+   "fieldtype": "Check",
+   "label": "Sudah Operasi"
+  },
+  {
+   "default": "0",
+   "fieldname": "batal_operasi",
+   "fieldtype": "Check",
+   "label": "Batal Operasi"
+  },
+  {
+   "fieldname": "column_break_gxoi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rencana_tindakan",
+   "fieldtype": "Autocomplete",
+   "label": "Rencana Tindakan",
+   "options": "One Day Care - ODC\nRawat Inap - Operasi Elektif\nRawat Inap - Perawatan Lanjutan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_pre",
+   "fieldtype": "Date",
+   "label": "Tanggal Pre",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_mrs",
+   "fieldtype": "Date",
+   "label": "Tanggal MRS",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_tindakan",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Tindakan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_ukoy",
+   "fieldtype": "Section Break",
+   "label": "Data BMHP"
+  },
+  {
+   "fieldname": "table_gsau",
+   "fieldtype": "Table",
+   "options": "BMHP One Day Care"
+  },
+  {
+   "fieldname": "section_break_ghji",
+   "fieldtype": "Section Break",
+   "label": "Keterangan"
+  },
+  {
+   "fieldname": "optional_field_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Pemesanan BMHP",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
+ "links": [],
+ "modified": "2026-05-02 14:31:12.827614",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Pemesanan BMHP",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_seen": 1,
+ "track_views": 1
+}

@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_copy": 1,
+ "allow_rename": 1,
+ "creation": "2025-11-19 16:41:55.478993",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_dpjp",
+  "data_pasien",
+  "petugas_rekam_medis",
+  "tanggal_kunjungan",
+  "catatan_petugas_rekam_medis",
+  "link__url",
+  "column_break_gtpz",
+  "nama_pasien",
+  "nomor_rm",
+  "nama_dpjp",
+  "tim__petugas_rawat_jalan",
+  "tanggal_diserahkan_ke_rm",
+  "catatan_petugas_rawat_jalan",
+  "berkas_lengkap"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_dpjp",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fieldname": "petugas_rekam_medis",
+   "fieldtype": "Autocomplete",
+   "in_list_view": 1,
+   "label": "Petugas Rekam Medis",
+   "options": "Renaldi Wibowo, S.I.Kom\nNadia Amalia Putri, A.Md. RMIK\nBunga Fitri Ariyani, A.Md. RMIK\nMuhammad Ihsan Ridhani, A.Md.RMIK\nMuhammad Rahman Anshari, A. Md. RMIK\nAnnisa Nur Alfiani, SKM\nMuhammad Parhan, A.Md.RMIK.\nFrentia Sabine Rantauma, A.Md.RMIK\nSalehah, A.Md.RMIK\nAnnisa Halimayora, A.Md. RMIK\nAmelia Ridhani, A.Md.RMIK\nKusmayanti, S.E\nIndah Noor Safitri, A.Md.RMIK\nNor Latifah, A.Md.RMIK\nRika Mariana, A.Md.RMIK\nDina Arifah, S.Kom\nAstari Tri Ramadanti, S.I.Kom\nMarlinda, A.Md. Kom\nMuhammad Ferdiali, SM\nPutri Sofia, SKM\nSuyanti, SE"
+  },
+  {
+   "fieldname": "tanggal_kunjungan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Kunjungan"
+  },
+  {
+   "fieldname": "catatan_petugas_rekam_medis",
+   "fieldtype": "Small Text",
+   "label": "Catatan Petugas Rekam Medis"
+  },
+  {
+   "fieldname": "link__url",
+   "fieldtype": "Data",
+   "label": "Link / URL"
+  },
+  {
+   "fieldname": "column_break_gtpz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "label": "Nomor RM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_dpjp.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Data",
+   "label": "Nama DPJP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tim__petugas_rawat_jalan",
+   "fieldtype": "Link",
+   "label": "Tim / Petugas Rawat Jalan",
+   "link_filters": "[[\"Employee\",\"designation\",\"!=\",\"Dokter\"]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "tanggal_diserahkan_ke_rm",
+   "fieldtype": "Date",
+   "label": "Tanggal Diserahkan ke RM"
+  },
+  {
+   "fieldname": "catatan_petugas_rawat_jalan",
+   "fieldtype": "Small Text",
+   "label": "Catatan Petugas Rawat Jalan"
+  },
+  {
+   "default": "0",
+   "fieldname": "berkas_lengkap",
+   "fieldtype": "Check",
+   "label": "Berkas Lengkap"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-21 10:14:14.055298",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Berkas Belum Lengkap Rawat Jalan",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

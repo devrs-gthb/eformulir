@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-10-26 13:49:39.463288",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nama_petugas",
+  "nama_peminjam",
+  "status_barang",
+  "section_break_sibp",
+  "nama_barang"
+ ],
+ "fields": [
+  {
+   "fieldname": "nama_petugas",
+   "fieldtype": "Link",
+   "label": "Nama Petugas Rawat Jalan",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "nama_peminjam",
+   "fieldtype": "Link",
+   "label": "Nama Peminjam",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "status_barang",
+   "fieldtype": "Autocomplete",
+   "label": "Status Barang",
+   "options": "Keluar\nMasuk"
+  },
+  {
+   "fieldname": "section_break_sibp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "nama_barang",
+   "fieldtype": "Table",
+   "label": "Nama Barang",
+   "options": "Daftar Barang"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-12 18:00:25.037044",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Keluar Masuk Barang",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

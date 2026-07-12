@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-11-16 07:29:09.716790",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "kode_item_layanan_service",
+  "group_item_layanan_service",
+  "nama_item_layanan_service",
+  "quantity_service",
+  "satuan_service",
+  "harga_service",
+  "subtotal_service_item",
+  "catatan_service"
+ ],
+ "fields": [
+  {
+   "fieldname": "kode_item_layanan_service",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Services\"]]",
+   "options": "Item",
+   "print_hide": 1
+  },
+  {
+   "fetch_from": "kode_item_layanan_service.item_group",
+   "fieldname": "group_item_layanan_service",
+   "fieldtype": "Read Only",
+   "label": "Item Group",
+   "options": "\n",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "kode_item_layanan_service.item_name",
+   "fieldname": "nama_item_layanan_service",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Nama Item",
+   "options": "\n",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "quantity_service",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity"
+  },
+  {
+   "columns": 1,
+   "fetch_from": "kode_item_layanan_service.stock_uom",
+   "fieldname": "satuan_service",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Satuan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "harga_service",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Harga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subtotal_service_item",
+   "fieldtype": "Currency",
+   "label": "Subtotal",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "catatan_service",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-06-18 11:40:40.471566",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Standar Layanan - Item",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

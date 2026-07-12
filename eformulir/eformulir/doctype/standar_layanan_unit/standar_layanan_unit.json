@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:STP-RJ-{#####}",
+ "creation": "2025-11-16 07:08:55.440175",
+ "custom": 0,
+ "default_view": "List",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_layanan_section",
+  "unit_kerja",
+  "column_break_tvdv",
+  "produk_layanan",
+  "column_break_roqi",
+  "jangka_waktu_pelayanan",
+  "promosi_layanan_section",
+  "materi_promosi_layanan",
+  "active",
+  "column_break_guwq",
+  "periode_mulai_layanan",
+  "column_break_nvuu",
+  "periode_selesai_layanan",
+  "section_break_kckp",
+  "dasar_hukum",
+  "column_break_jamk",
+  "persyaratan",
+  "section_break_ctjy",
+  "sistem_mekanismedan_prosedur",
+  "section_break_epux",
+  "table_biaya",
+  "total_biaya_tindakan",
+  "table_farmasi",
+  "total_biaya_farmasi",
+  "grand_total_biaya",
+  "section_break_qpuj",
+  "penanganan_pengaduan",
+  "section_break_xqei",
+  "spo__pedoman_tindakan",
+  "catatan",
+  "column_break_zpxn",
+  "dokter_penanggung_jawab_pelayanan",
+  "nama_dokter_penanggung_jawab_pelayanan",
+  "tanda_tangan"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_layanan_section",
+   "fieldtype": "Section Break",
+   "label": "Data Layanan"
+  },
+  {
+   "description": "Nama Unit Kerja di Instalasi Rawat Jalan",
+   "fieldname": "unit_kerja",
+   "fieldtype": "Autocomplete",
+   "in_list_view": 1,
+   "label": "Unit Kerja",
+   "options": "Instalasi Rawat Jalan\nSultan Agung Integrated Clinic of Specialist\nSultan Agung Eye Center\nSultan Agung Urology Center\nRehabilitasi Medik\nPremiere Clinic dan MCU",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tvdv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Nama Produk / Layanan",
+   "fieldname": "produk_layanan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Produk / Layanan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_roqi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Satuan Menit",
+   "fieldname": "jangka_waktu_pelayanan",
+   "fieldtype": "Data",
+   "label": "Lama Waktu Layanan",
+   "max_height": "100px"
+  },
+  {
+   "fieldname": "promosi_layanan_section",
+   "fieldtype": "Section Break",
+   "label": "Promosi Layanan"
+  },
+  {
+   "fieldname": "materi_promosi_layanan",
+   "fieldtype": "Data",
+   "label": "Materi Promosi Layanan"
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_guwq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "periode_mulai_layanan",
+   "fieldtype": "Date",
+   "label": "Periode Mulai Layanan"
+  },
+  {
+   "fieldname": "column_break_nvuu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "periode_selesai_layanan",
+   "fieldtype": "Date",
+   "label": "Periode Selesai Layanan"
+  },
+  {
+   "fieldname": "section_break_kckp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "dasar_hukum",
+   "fieldtype": "Text Editor",
+   "label": "Dasar Hukum"
+  },
+  {
+   "fieldname": "column_break_jamk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "persyaratan",
+   "fieldtype": "Text Editor",
+   "label": "Persyaratan"
+  },
+  {
+   "fieldname": "section_break_ctjy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sistem_mekanismedan_prosedur",
+   "fieldtype": "Text Editor",
+   "label": "Sistem, Mekanisme, dan Prosedur"
+  },
+  {
+   "fieldname": "section_break_epux",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 5,
+   "fieldname": "table_biaya",
+   "fieldtype": "Table",
+   "label": "Tindakan",
+   "options": "Standar Layanan - Item"
+  },
+  {
+   "fieldname": "total_biaya_tindakan",
+   "fieldtype": "Currency",
+   "label": "Total Biaya Tindakan",
+   "options": "IDR",
+   "read_only": 1
+  },
+  {
+   "columns": 5,
+   "fieldname": "table_farmasi",
+   "fieldtype": "Table",
+   "label": "Farmasi",
+   "options": "Standar Layanan - BMHP"
+  },
+  {
+   "fieldname": "total_biaya_farmasi",
+   "fieldtype": "Currency",
+   "label": "Total Biaya Farmasi",
+   "options": "IDR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total_biaya",
+   "fieldtype": "Currency",
+   "label": "Total Keseluruhan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_qpuj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "penanganan_pengaduan",
+   "fieldtype": "Small Text",
+   "label": "Penanganan Pengaduan"
+  },
+  {
+   "fieldname": "section_break_xqei",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "spo__pedoman_tindakan",
+   "fieldtype": "Data",
+   "label": "SPO / Pedoman Tindakan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "column_break_zpxn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dokter_penanggung_jawab_pelayanan",
+   "fieldtype": "Link",
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"],[\"Employee\",\"status\",\"=\",\"Active\"]]",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "dokter_penanggung_jawab_pelayanan.employee_name",
+   "fieldname": "nama_dokter_penanggung_jawab_pelayanan",
+   "fieldtype": "Data",
+   "label": "Nama Dokter Penanggung Jawab Pelayanan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanda_tangan",
+   "fieldtype": "Signature",
+   "label": "Tanda Tangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-18 11:40:40.615084",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Standar Layanan Unit",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-10-28 18:59:55.606841",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nomor_surat_izin_praktik",
+  "terhitung_mulai_tanggal",
+  "terhitung_akhir_tanggal",
+  "upload_surat_izin_praktik",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "nomor_surat_izin_praktik",
+   "fieldtype": "Data",
+   "label": "Nomor Surat Izin Praktik"
+  },
+  {
+   "fieldname": "terhitung_mulai_tanggal",
+   "fieldtype": "Date",
+   "label": "Terhitung Mulai Tanggal"
+  },
+  {
+   "fieldname": "terhitung_akhir_tanggal",
+   "fieldtype": "Date",
+   "label": "Terhitung Akhir Tanggal"
+  },
+  {
+   "fieldname": "upload_surat_izin_praktik",
+   "fieldtype": "Attach",
+   "label": "Upload File"
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-11 10:11:16.105284",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Surat Izin Praktik",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format: RM-{nomor_rm}",
+ "creation": "2025-10-24 05:49:03.435621",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nomor_rm",
+  "nama_lengkap",
+  "tanggal_lahir",
+  "jenis_kelamin",
+  "nomor_induk_kependudukan",
+  "nomor_telepon",
+  "nomor_telepon_cadangan",
+  "status_pernikahan",
+  "pekerjaan",
+  "column_break_psni",
+  "nomor_kartu_keluarga",
+  "nomor_induk_kependudukan_orang_tua",
+  "nama_orang_tua",
+  "anak_ke",
+  "berat_lahir",
+  "panjang_lahir",
+  "provinsi",
+  "kabupatenkota",
+  "kecamatan",
+  "kelurahan",
+  "alamat_lengkap",
+  "rt",
+  "rw"
+ ],
+ "fields": [
+  {
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nomor Rekam Medis",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "nama_lengkap",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Lengkap",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_lahir",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Lahir",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jenis_kelamin",
+   "fieldtype": "Autocomplete",
+   "label": "Jenis Kelamin",
+   "options": "Laki-Laki\nPerempuan"
+  },
+  {
+   "fieldname": "nomor_induk_kependudukan",
+   "fieldtype": "Data",
+   "label": "Nomor Induk Kependudukan"
+  },
+  {
+   "fieldname": "nomor_telepon",
+   "fieldtype": "Data",
+   "label": "Nomor Telepon Utama"
+  },
+  {
+   "fieldname": "nomor_telepon_cadangan",
+   "fieldtype": "Data",
+   "label": "Nomor Telepon Keluarga"
+  },
+  {
+   "fieldname": "status_pernikahan",
+   "fieldtype": "Autocomplete",
+   "label": "Status Pernikahan",
+   "options": "Belum Menikah\nMenikah\nJanda\nDuda"
+  },
+  {
+   "fieldname": "pekerjaan",
+   "fieldtype": "Autocomplete",
+   "label": "Pekerjaan",
+   "options": "Pegawai Negeri Sipil\nTNI/Polri\nPegawai Tidak Tetap\nPegawai Kontrak\nPegawai Swasta\nWirausaha\nTidak Bekerja"
+  },
+  {
+   "fieldname": "column_break_psni",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nomor_kartu_keluarga",
+   "fieldtype": "Data",
+   "label": "Nomor Kartu Keluarga"
+  },
+  {
+   "fieldname": "nomor_induk_kependudukan_orang_tua",
+   "fieldtype": "Data",
+   "label": "Nomor Induk Kependudukan Orang Tua"
+  },
+  {
+   "fieldname": "nama_orang_tua",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Orang Tua / Wali"
+  },
+  {
+   "fieldname": "anak_ke",
+   "fieldtype": "Autocomplete",
+   "label": "Anak Ke",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+  },
+  {
+   "fieldname": "berat_lahir",
+   "fieldtype": "Data",
+   "label": "Berat Lahir (kg)"
+  },
+  {
+   "fieldname": "panjang_lahir",
+   "fieldtype": "Data",
+   "label": "Panjang Lahir (cm)"
+  },
+  {
+   "fieldname": "provinsi",
+   "fieldtype": "Link",
+   "label": "Provinsi",
+   "options": "Provinsi"
+  },
+  {
+   "fieldname": "kabupatenkota",
+   "fieldtype": "Link",
+   "label": "Kabupaten/Kota",
+   "options": "Kabupaten Kota"
+  },
+  {
+   "fieldname": "kecamatan",
+   "fieldtype": "Link",
+   "label": "Kecamatan",
+   "options": "Kecamatan"
+  },
+  {
+   "fieldname": "kelurahan",
+   "fieldtype": "Link",
+   "label": "Kelurahan",
+   "options": "Kelurahan"
+  },
+  {
+   "fieldname": "alamat_lengkap",
+   "fieldtype": "Small Text",
+   "label": "Alamat Lengkap"
+  },
+  {
+   "fieldname": "rt",
+   "fieldtype": "Data",
+   "label": "RT"
+  },
+  {
+   "fieldname": "rw",
+   "fieldtype": "Data",
+   "label": "RW"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-02 10:33:31.215433",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Data Pasien",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nomor_rm, nama_lengkap, tanggal_lahir",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

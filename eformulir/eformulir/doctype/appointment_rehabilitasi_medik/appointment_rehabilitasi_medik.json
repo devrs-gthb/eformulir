@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format: APP-RHB-{########}",
+ "creation": "2025-10-25 16:06:32.147800",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "service",
+  "tanggal_kunjungan",
+  "time_slot",
+  "status_reservasi",
+  "program_terapi_ke",
+  "terapi_sesuai_program",
+  "column_break_rzen",
+  "data_pasien",
+  "data_dpjp",
+  "jenis_kunjungan",
+  "nama_tindakan",
+  "jaminan_pasien",
+  "data_petugas",
+  "column_break_kxku",
+  "location_rehab",
+  "nama_pasien",
+  "nama_dpjp",
+  "nama_petugas",
+  "worker",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "fieldname": "service",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Service",
+   "options": "\nBed 01\nBed 02\nBed 03\nBed 04\nBed 05\nBed 06\nBed 07\nBed 08\nFisio Anak\nRawat Inap\nRuang Gym\nRuang Terapi Wicara",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_kunjungan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Rencana Kunjungan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "time_slot",
+   "fieldtype": "Select",
+   "label": "Time Slot",
+   "options": "\n08:00 - 08:15\n08:15 - 08:30\n08:30 - 08:45\n08:45 - 09:00\n09:00 - 09:15\n09:15 - 09:30\n09:30 - 09:45\n09:45 - 10:00\n10:00 - 10:15\n10:15 - 10:30\n10:30 - 10:45\n10:45 - 11:00\n11:00 - 11:15\n11:15 - 11:30\n11:30 - 11:45\n11:45 - 12:00\n12:00 - 12:15\n12:15 - 12:30\n12:30 - 12:45\n12:45 - 13:00\n13:00 - 13:15\n13:15 - 13:30\n13:30 - 13:45\n13:45 - 14:00\n14:00 - 14:15\n14:15 - 14:30\n14:30 - 14:45\n14:45 - 15:00\n15:00 - 15:15\n15:15 - 15:30\n15:30 - 15:45\n15:45 - 16:00\n16:00 - 16:15\n16:15 - 16:30\n16:30 - 16:45\n16:45 - 17:00\n17:00 - 17:15\n17:15 - 17:30\n17:30 - 17:45\n17:45 - 18:00",
+   "placeholder": "Pilih Time Slot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status_reservasi",
+   "fieldtype": "Select",
+   "label": "Status Reservasi",
+   "options": "\nPending\nReservation\nAbandoned\nCancelled\nConfirmed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "program_terapi_ke",
+   "fieldtype": "Select",
+   "label": "Program Terapi Ke",
+   "options": "\nTerapi ke-1\nTerapi ke-2\nTerapi ke-3\nTerapi ke-4\nTerapi ke-5\nTerapi ke-6\nTerapi ke-7\nTerapi ke-8\nTerapi ke-9\nTerapi ke-10\nTerapi ke-11\nTerapi ke-12",
+   "reqd": 1
+  },
+  {
+   "fieldname": "terapi_sesuai_program",
+   "fieldtype": "Select",
+   "label": "Terapi Sesuai Program Dokter",
+   "options": "\nYa\nTidak",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rzen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_dpjp",
+   "fieldtype": "Link",
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"in\",[\"Dokter Spesialis Kedokteran Fisik dan Rehabilitasi\"]]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jenis_kunjungan",
+   "fieldtype": "Select",
+   "label": "Jenis Kunjungan",
+   "options": "\nTerapi - Rawat Jalan\nReasesmen - Rawat Jalan\nTerapi dan Evaluasi - Rawat Jalan\nTerapi - Rawat Inap",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nama_tindakan",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Tindakan",
+   "options": "1. Medis\n1.1 Gait Analyzer\n1.2 Elektromiografi (EMG)\n1.3 Uro Dinamic\n1.4 Side Back\n1.5 E N Tree\n1.6 Spyrometer\n1.7 Static Bycicle\n1.9 Body Platysmograf\n1.10 Lain-lain\n2.1 Latihan Fisik\n2.2 Aktinoterapi\n2.3 Elektroterapi\n2.4 Hidroterapi\n2.5 Traksi Lumbal dan Cervical\n2.6 Fisioterapi Anak\n4.1 Fungsi Bicara\n4.2 Fungsi Bahasa/Laku\n4.3 Fungsi Menelan\n4.4 Terapi Wicara Anak\n4.5 Lain-Lain",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jaminan_pasien",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Jaminan Pasien",
+   "options": "\nBPJS\nUmum\nAsuransi\nPerusahaan"
+  },
+  {
+   "fieldname": "data_petugas",
+   "fieldtype": "Link",
+   "label": "Data Petugas",
+   "link_filters": "[[\"Employee\",\"designation\",\"in\",[\"Koordinator Rehabilitasi Medik\",\"Staf Fisioterapis\",\"Staf Terapis Wicara\"]]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_kxku",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Rehabilitasi Medik",
+   "fieldname": "location_rehab",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_dpjp.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Data",
+   "label": "Nama DPJP",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_petugas.designation",
+   "fieldname": "worker",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Worker",
+   "read_only": 1
+  },
+  {
+   "description": "Masukan program terapi dari dokter",
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
+ "links": [],
+ "modified": "2026-06-15 15:46:14.829384",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Appointment Rehabilitasi Medik",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_kunjungan",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:{template_ppct}",
+ "creation": "2025-11-27 07:20:52.002553",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "template_ppct",
+  "kegiatan_ppct",
+  "enable",
+  "html"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_ppct",
+   "fieldtype": "Data",
+   "label": "Template"
+  },
+  {
+   "fieldname": "kegiatan_ppct",
+   "fieldtype": "Small Text",
+   "label": "Kegiatan"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable",
+   "fieldtype": "Check",
+   "label": "Enable"
+  },
+  {
+   "fieldname": "html",
+   "fieldtype": "HTML",
+   "label": "HTML"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-05 08:02:57.705254",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Template WA - Persiapan Pasien",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

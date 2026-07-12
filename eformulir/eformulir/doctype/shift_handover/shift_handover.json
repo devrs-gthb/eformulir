@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_copy": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:HO-{MM}{YY}-{###}",
+ "creation": "2025-10-22 04:43:49.049108",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nama_pemberi_handover",
+  "nama_lengkap",
+  "label",
+  "unit_kerja",
+  "tanggal_kegiatan",
+  "column_break_akzb",
+  "catatan",
+  "handover_section",
+  "handover_intra_shift",
+  "section_break_sfkn",
+  "code_red",
+  "section_break_wscd",
+  "form_order_tindakan"
+ ],
+ "fields": [
+  {
+   "fieldname": "nama_pemberi_handover",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pemberi Handover",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"designation\",\"not like\",\"%Psikolog%\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "nama_pemberi_handover.employee_name",
+   "fieldname": "nama_lengkap",
+   "fieldtype": "Data",
+   "label": "Nama Lengkap",
+   "read_only": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Label / Tag",
+   "options": "\nPemberitahuan\nPeringatan\nInformasi\nUpdate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_kerja",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Unit Kerja",
+   "options": "\nSultan Agung Eye Center\nSultan Agung Urology Center\nMedical Rehabilitation\nPremiere Clinic and MCU\nIntegrated Clinic of Specialist",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "tanggal_kegiatan",
+   "fieldtype": "Date",
+   "label": "Tanggal Kegiatan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_akzb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "handover_section",
+   "fieldtype": "Section Break",
+   "label": "Handover"
+  },
+  {
+   "fieldname": "handover_intra_shift",
+   "fieldtype": "Table",
+   "options": "Shift Handover - Child Table"
+  },
+  {
+   "fieldname": "section_break_sfkn",
+   "fieldtype": "Section Break",
+   "label": "Code Red"
+  },
+  {
+   "fieldname": "code_red",
+   "fieldtype": "Table",
+   "options": "Shift Handover Code Red and Code Blue",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_wscd",
+   "fieldtype": "Section Break",
+   "label": "Daftar Rencana Tindakan"
+  },
+  {
+   "fieldname": "form_order_tindakan",
+   "fieldtype": "HTML",
+   "label": "Penjadwalan Tindakan Poli"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-05 08:25:50.225708",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Shift Handover",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_kegiatan",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:RKINT-{MM}{YY}-{####}",
+ "creation": "2025-10-26 13:20:34.598520",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "text_editor_khft",
+  "section_break_aoxa",
+  "data_pasien",
+  "dpjp_utama",
+  "dpjp_rujuk__konsul",
+  "tanggal_rencana_berkunjung",
+  "column_break_tkpr",
+  "nama_pasien",
+  "nama_dpjp_utama",
+  "nama_dpjp_rujuk__konsul",
+  "status"
+ ],
+ "fields": [
+  {
+   "default": "<h1>Tidak perlu mengisi lagi, cukup yang dikertas rujuk/konsul interal saja, terima kasih</h1>\n\n<h1>Pastikan pengisian data di kertas rujuk / konsul internal lengkap</h1>",
+   "fieldname": "text_editor_khft",
+   "fieldtype": "Text Editor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_aoxa",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "dpjp_utama",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data DPJP Utama",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "dpjp_rujuk__konsul",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data DPJP Rujuk / Konsul",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_rencana_berkunjung",
+   "fieldtype": "Date",
+   "label": "Tanggal Rencana Berkunjung",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tkpr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pasien",
+   "options": "Data Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dpjp_utama.employee_name",
+   "fieldname": "nama_dpjp_utama",
+   "fieldtype": "Autocomplete",
+   "label": "DPJP Utama",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dpjp_rujuk__konsul.employee_name",
+   "fieldname": "nama_dpjp_rujuk__konsul",
+   "fieldtype": "Autocomplete",
+   "label": "DPJP Rujuk / Konsul",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nAlih Rawat\nKonsul Internal",
+   "read_only": 1,
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-06 14:22:47.206719",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Rujuk dan Konsul Internal",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_rencana_berkunjung",
+ "sort_order": "DESC",
+ "states": []
+}

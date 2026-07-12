@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "creation": "2026-02-24 06:51:30.715025",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal",
+  "id_pasien",
+  "no_sep",
+  "no_rm",
+  "nama_pasien",
+  "jenis_pasien",
+  "nama_unit",
+  "nama_dokter",
+  "tagihan",
+  "penyelesaian",
+  "status_keluar",
+  "status_transaksi"
+ ],
+ "fields": [
+  {
+   "fieldname": "tanggal",
+   "fieldtype": "Datetime",
+   "label": "Tanggal"
+  },
+  {
+   "fieldname": "id_pasien",
+   "fieldtype": "Data",
+   "label": "ID"
+  },
+  {
+   "fieldname": "no_sep",
+   "fieldtype": "Data",
+   "label": "No SEP"
+  },
+  {
+   "fieldname": "no_rm",
+   "fieldtype": "Int",
+   "label": "No RM"
+  },
+  {
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien"
+  },
+  {
+   "fieldname": "jenis_pasien",
+   "fieldtype": "Data",
+   "label": "Jenis Pasien"
+  },
+  {
+   "fieldname": "nama_unit",
+   "fieldtype": "Data",
+   "label": "Nama Unit"
+  },
+  {
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "label": "Dokter"
+  },
+  {
+   "fieldname": "tagihan",
+   "fieldtype": "Currency",
+   "label": "Tagihan"
+  },
+  {
+   "fieldname": "penyelesaian",
+   "fieldtype": "Currency",
+   "label": "Penyelesaian"
+  },
+  {
+   "fieldname": "status_keluar",
+   "fieldtype": "Data",
+   "label": "Status Keluar"
+  },
+  {
+   "description": "1 - Sudah ada transaksi Belum Diselesaikan Kasir <br>\n0 - Belum ada transaksi<br>\n2 - Telah Diselesaikan<br>\n3 - Ada Transaksi Tambahan<br>\n5 - Belum Diselesaikan<br>\n4- Transfer",
+   "fieldname": "status_transaksi",
+   "fieldtype": "Int",
+   "label": "Status Transaksi"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-24 07:31:38.670367",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Pendapatan",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

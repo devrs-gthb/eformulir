@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-11-27 07:08:07.103424",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_pasien",
+  "nama_pasien",
+  "nomor_rekam_medis",
+  "nomor_telepon__wa",
+  "column_break_erjq",
+  "data_dpjp",
+  "nama_dokter",
+  "rencana_tindakan",
+  "tanggal_masuk_rumah_sakit",
+  "column_break_uxdm",
+  "data_petugas",
+  "nama_petugas",
+  "section_break_lbyr",
+  "data_cxpm",
+  "section_break_jjxf",
+  "table_jque"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "label": "Data Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rekam_medis",
+   "fieldtype": "Data",
+   "label": "Nomor Rekam Medis",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_telepon",
+   "fieldname": "nomor_telepon__wa",
+   "fieldtype": "Data",
+   "label": "Nomor Telepon / WA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_erjq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_dpjp",
+   "fieldtype": "Link",
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "data_dpjp.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rencana_tindakan",
+   "fieldtype": "Select",
+   "label": "Rencana Tindakan",
+   "options": "\nRawat Inap - Operasi Elektif\nRawat Inap\nOne Day Care\nESWL"
+  },
+  {
+   "fieldname": "tanggal_masuk_rumah_sakit",
+   "fieldtype": "Date",
+   "label": "Tanggal Masuk Rumah Sakit"
+  },
+  {
+   "fieldname": "column_break_uxdm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_petugas",
+   "fieldtype": "Link",
+   "label": "Data Petugas",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"],[\"Employee\",\"designation\",\"not like\",\"%Psikolog%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "data_petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lbyr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "data_cxpm",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "Template WA - Persiapan Pasien"
+  },
+  {
+   "fieldname": "section_break_jjxf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "table_jque",
+   "fieldtype": "Table",
+   "options": "Template WA - Persiapan Pasien"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-16 07:23:13.255260",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Template WA",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

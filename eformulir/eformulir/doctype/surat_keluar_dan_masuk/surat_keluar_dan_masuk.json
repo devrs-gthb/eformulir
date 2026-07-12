@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-11-20 07:52:09.763226",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nomor_surat",
+  "tanggal_surat",
+  "sifat_surat",
+  "status",
+  "jenis_surat"
+ ],
+ "fields": [
+  {
+   "fieldname": "nomor_surat",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Surat"
+  },
+  {
+   "fieldname": "tanggal_surat",
+   "fieldtype": "Date",
+   "label": "Tanggal Surat"
+  },
+  {
+   "fieldname": "sifat_surat",
+   "fieldtype": "Select",
+   "label": "Sifat Surat"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nReview\nReleased\nRejected\nPending"
+  },
+  {
+   "fieldname": "jenis_surat",
+   "fieldtype": "Select",
+   "label": "Jenis Surat",
+   "options": "\nSurat Keluar\nSurat Masuk"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-20 15:31:29.073125",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Surat Keluar dan Masuk",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

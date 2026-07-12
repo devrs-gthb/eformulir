@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "INST-RJ-.YY.-.MM.-.#####",
+ "creation": "2026-05-10 07:22:04.248620",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data_petugas_section",
+  "petugas_rawat_jalan",
+  "column_break_hvif",
+  "tanggal_transaksi",
+  "tanggal_masuk",
+  "data_transaksi_section",
+  "kode_container_instrumen",
+  "perhitungan_instrumen",
+  "amended_from",
+  "catatan_transaksi"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_petugas_section",
+   "fieldtype": "Section Break",
+   "label": "Data Petugas"
+  },
+  {
+   "fieldname": "petugas_rawat_jalan",
+   "fieldtype": "Link",
+   "label": "Petugas Rawat Jalan",
+   "link_filters": "[[\"Employee\",\"designation\",\"not like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_hvif",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_transaksi",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Keluar",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_masuk",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Masuk"
+  },
+  {
+   "fieldname": "data_transaksi_section",
+   "fieldtype": "Section Break",
+   "label": "Data Transaksi"
+  },
+  {
+   "fieldname": "kode_container_instrumen",
+   "fieldtype": "Link",
+   "label": "Kode Identifikasi Instrumen",
+   "options": "Perhitungan Instrumen - Template"
+  },
+  {
+   "allow_on_submit": 1,
+   "documentation_url": "https://docs.google.com/document/d/19L4gYLUKCXYdsoYFhwZ95yjsF6xh6LJKWqEowh4UPGk/edit?tab=t.0",
+   "fieldname": "perhitungan_instrumen",
+   "fieldtype": "Table",
+   "label": "Perhitungan Instrumen",
+   "options": "Perhitungan Instrumen - Tabel"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Perhitungan Instrumen",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "fieldname": "catatan_transaksi",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Catatan Transaksi",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-05-10 10:49:35.110499",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Perhitungan Instrumen",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

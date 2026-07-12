@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format: APP-RJ-{#########}",
+ "creation": "2025-12-11 07:45:51.697294",
+ "custom": 0,
+ "default_view": "Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nama_unit_pengirim",
+  "data_pasien",
+  "data_dpjp",
+  "data_tindakan",
+  "tanggal_dan_jam",
+  "column_break_tmhw",
+  "nama_pasien",
+  "nomor_rm",
+  "nama_dpjp",
+  "nama_tindakan",
+  "section_break_vgti",
+  "text_editor_rsxb"
+ ],
+ "fields": [
+  {
+   "fieldname": "nama_unit_pengirim",
+   "fieldtype": "Autocomplete",
+   "in_list_view": 1,
+   "label": "Nama Unit Pengirim",
+   "options": "Instalasi Rawat Jalan - IRJ\nInstalasi Gawat Darurat - IGD\nInstalasi Dialisis\nInstalasi Bedah Sentral - IBS\nIntensive Care Unit - ICU\nRawat Inap \u2013 Baitunnisa\nRawat Inap \u2013 Firdaus\nRawat Inap \u2013 Naim\nRawat Inap \u2013 Adn\nRawat Inap \u2013 Mawa\nRawat Inap \u2013 Darussalam",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_dpjp",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_tindakan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Tindakan",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Services\"]]",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_dan_jam",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Jam",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tmhw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_pasien.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "label": "Nomor RM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_dpjp.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Data",
+   "label": "Nama DPJP",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "data_tindakan.item_name",
+   "fieldname": "nama_tindakan",
+   "fieldtype": "Data",
+   "label": "Nama Tindakan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_vgti",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "text_editor_rsxb",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-11 08:48:08.059152",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Appointment Tindakan Rawat Jalan",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_dan_jam",
+ "sort_order": "DESC",
+ "states": []
+}

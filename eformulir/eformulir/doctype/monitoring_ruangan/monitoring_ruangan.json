@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:PPI-ROOM-{########}",
+ "creation": "2025-11-29 19:28:10.513624",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal_dan_jam",
+  "column_break_znan",
+  "ruang",
+  "section_break_iwfz",
+  "monitoring",
+  "section_break_zgfp",
+  "saran_dan_rekomendasi",
+  "column_break_nckv",
+  "tindak_lanjut_instalasi",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tanggal_dan_jam",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Jam"
+  },
+  {
+   "fieldname": "column_break_znan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ruang",
+   "fieldtype": "Autocomplete",
+   "label": "Ruang",
+   "options": "Klinik 01\nKlinik 02"
+  },
+  {
+   "fieldname": "section_break_iwfz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "monitoring",
+   "fieldtype": "Table",
+   "label": "Monitoring",
+   "options": "Monitoring Ruangan - Child Table"
+  },
+  {
+   "fieldname": "section_break_zgfp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "saran_dan_rekomendasi",
+   "fieldtype": "Small Text",
+   "label": "Saran dan Rekomendasi"
+  },
+  {
+   "fieldname": "column_break_nckv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tindak_lanjut_instalasi",
+   "fieldtype": "Small Text",
+   "label": "Tindak Lanjut Instalasi"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Monitoring Ruangan",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-29 21:24:53.538743",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Monitoring Ruangan",
+ "naming_rule": "Expression",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

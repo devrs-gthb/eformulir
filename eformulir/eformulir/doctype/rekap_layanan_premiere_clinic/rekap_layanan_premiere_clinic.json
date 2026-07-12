@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:PRMR-{####}",
+ "creation": "2025-10-25 14:08:18.466184",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "perlu_nomor_surat",
+  "pilih_pasien",
+  "dokter_penanggung_jawab_pelayanan",
+  "petugas",
+  "jenis_pasien",
+  "berkas_yang_diterima",
+  "tanggal_penyerahan",
+  "column_break_mxuo",
+  "nomor_surat",
+  "nama_pasien",
+  "nama_dokter_penanggung_jawab_pelayanan",
+  "nama_petugas",
+  "item_layanan"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "perlu_nomor_surat",
+   "fieldtype": "Check",
+   "label": "Perlu Nomor Surat"
+  },
+  {
+   "fieldname": "pilih_pasien",
+   "fieldtype": "Link",
+   "label": "Pilih Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fieldname": "dokter_penanggung_jawab_pelayanan",
+   "fieldtype": "Link",
+   "label": "Pilih DPJP",
+   "link_filters": "[[\"Employee\",\"designation\",\"like\",\"%Dokter%\"]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "label": "Pilh Petugas",
+   "link_filters": "[[\"Employee\",\"designation\",\"=\",\"Staf Perawat\"]]",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "jenis_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Jenis Pasien",
+   "options": "Walk In MCU - Pribadi\nWalk In MCU - Karyawan\nOnsite MCU - Karyawan\nVaksin Rutin Tahunan\nVaksin Umroh\nVaksin Haji\nVaksin Awak Kapal / Pesawat\nVaksin Umum"
+  },
+  {
+   "default": "0",
+   "fieldname": "berkas_yang_diterima",
+   "fieldtype": "Autocomplete",
+   "label": "Berkas Yang Diterima",
+   "options": "Medical Report\nSurat Keterangan\nHasil Pemeriksaan\nE-ICV"
+  },
+  {
+   "fieldname": "tanggal_penyerahan",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Penyerahan"
+  },
+  {
+   "fieldname": "column_break_mxuo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nomor_surat",
+   "fieldtype": "Autocomplete",
+   "label": "Nomor Surat",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pilih_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Pasien",
+   "options": "Data Pasien",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dokter_penanggung_jawab_pelayanan.employee_name",
+   "fieldname": "nama_dokter_penanggung_jawab_pelayanan",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Dokter Penanggung Jawab Pelayanan",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Autocomplete",
+   "label": "Nama Petugas",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_layanan",
+   "fieldtype": "Table",
+   "label": "Item Layanan",
+   "options": "Item Layanan Premiere dan MCU"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-11 12:06:56.197081",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Rekap Layanan Premiere Clinic",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

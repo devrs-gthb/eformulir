@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2025-12-05 07:31:44.103877",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "dfgdfg_column",
+  "customer",
+  "nama_customer",
+  "check_in",
+  "foto_kunjungan",
+  "html_editor_chre",
+  "form_order_tindakan"
+ ],
+ "fields": [
+  {
+   "fieldname": "dfgdfg_column",
+   "fieldtype": "Column Break",
+   "label": "dfgdfg"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "nama_customer",
+   "fieldtype": "Data",
+   "label": "Nama Customer"
+  },
+  {
+   "fieldname": "check_in",
+   "fieldtype": "Geolocation",
+   "label": "Check In"
+  },
+  {
+   "fieldname": "foto_kunjungan",
+   "fieldtype": "Attach",
+   "label": "Foto Kunjungan"
+  },
+  {
+   "fieldname": "html_editor_chre",
+   "fieldtype": "HTML Editor"
+  },
+  {
+   "fieldname": "form_order_tindakan",
+   "fieldtype": "HTML",
+   "is_virtual": 1,
+   "label": "fgh",
+   "options": "&lt;iframe src=\"https://erp.irja.my.id/insights/shared/chart/50dnsgo9ur\" width=\"100%\" height=\"300\" frameborder=\"0\"&gt;&lt;/iframe&gt;"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-05 08:20:22.303709",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Sales Check In",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
