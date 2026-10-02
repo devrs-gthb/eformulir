@@ -17,5 +17,24 @@
   "reference_doctype": "Surat Keterangan Sakit",
   "script": "# Server Script ERPNext\r\n# DocType: [nama doctype surat sakit Anda]\r\n# Event: Before Save\r\n\r\nberlaku_dari = doc.berlaku_dari\r\nberlaku_sampai = doc.berlaku_sampai\r\n\r\nif berlaku_dari and berlaku_sampai:\r\n    if berlaku_sampai < berlaku_dari:\r\n        frappe.throw(\"Berlaku Sampai tidak boleh lebih awal dari Berlaku Dari.\")\r\n    \r\n    selisih = frappe.utils.date_diff(berlaku_sampai, berlaku_dari)\r\n    doc.berlaku_selama = selisih + 1\r\nelse:\r\n    doc.berlaku_selama = 0",
   "script_type": "DocType Event"
+ },
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-09-08 12:32:40.561044",
+  "module": "eFormulir",
+  "name": "Pengembalian Barang",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Form Pengembalian Barang",
+  "script": "# Server Script - Before Save, DocType: Form Pengembalian Barang\r\n\r\nif not doc.referensi_serah_terima:\r\n    frappe.throw(\"Referensi Serah Terima wajib diisi\")\r\n\r\nif not frappe.db.exists(\"Form Serah Terima\", doc.referensi_serah_terima):\r\n    frappe.throw(f\"Form Serah Terima '{doc.referensi_serah_terima}' tidak ditemukan\")\r\n\r\nserah_terima = frappe.get_doc(\"Form Serah Terima\", doc.referensi_serah_terima)\r\n\r\n# Hitung total jumlah yang diserahkan per nama_barang\r\njumlah_serah = {}\r\nfor item in serah_terima.table_bodo:\r\n    jumlah_serah[item.nama_barang] = jumlah_serah.get(item.nama_barang, 0) + frappe.utils.flt(item.jumlah)\r\n\r\n# Hitung total yang sudah dikembalikan sebelumnya (exclude dokumen ini sendiri)\r\nsudah_kembali = {}\r\nexisting = frappe.get_all(\r\n    \"Form Pengembalian Barang\",\r\n    filters={\r\n        \"referensi_serah_terima\": doc.referensi_serah_terima,\r\n        \"name\": [\"!=\", doc.name],\r\n        \"docstatus\": [\"!=\", 2]\r\n    },\r\n    fields=[\"name\"]\r\n)\r\nfor e in existing:\r\n    child_items = frappe.get_all(\r\n        \"Item Pengembalian Barang\",\r\n        filters={\"parent\": e.name},\r\n        fields=[\"nama_barang\", \"jumlah\"]\r\n    )\r\n    for ci in child_items:\r\n        sudah_kembali[ci.nama_barang] = sudah_kembali.get(ci.nama_barang, 0) + frappe.utils.flt(ci.jumlah)\r\n\r\n# Validasi setiap baris di dokumen ini\r\nfor item in doc.table_bodo:\r\n    total_serah = jumlah_serah.get(item.nama_barang, 0)\r\n    total_sudah_kembali = sudah_kembali.get(item.nama_barang, 0)\r\n    sisa = total_serah - total_sudah_kembali\r\n\r\n    if frappe.utils.flt(item.jumlah) > sisa:\r\n        frappe.throw(\r\n            f\"Jumlah pengembalian '{item.nama_barang}' ({item.jumlah}) \"\r\n            f\"melebihi sisa yang bisa dikembalikan ({sisa})\"\r\n        )\r\n\r\n# Update status di Form Serah Terima\r\ntotal_serah_all = sum(jumlah_serah.values())\r\ntotal_kembali_all = sum(sudah_kembali.values()) + sum(frappe.utils.flt(i.jumlah) for i in doc.table_bodo)\r\n\r\nif total_kembali_all >= total_serah_all:\r\n    status = \"Selesai\"\r\nelif total_kembali_all > 0:\r\n    status = \"Sebagian Dikembalikan\"\r\nelse:\r\n    status = \"Belum Dikembalikan\"\r\n\r\nfrappe.db.set_value(\"Form Serah Terima\", doc.referensi_serah_terima, \"status_pengembalian\", status)",
+  "script_type": "DocType Event"
  }
 ]

@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format: KR-ITEM-{#####}",
+ "creation": "2025-12-27 21:17:08.461347",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "objective",
+  "column_break_vbir",
+  "section_break_fold",
+  "key_result_title",
+  "description",
+  "progress_kr",
+  "section_break_caxw",
+  "initial_value",
+  "metric",
+  "column_break_xwzz",
+  "curent_value_parent",
+  "target_value",
+  "section_break_roty",
+  "check_in_child_table"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_fold",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "key_result_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Key Result"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "progress_kr",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Progress (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_caxw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "initial_value",
+   "fieldtype": "Float",
+   "label": "Initial Value"
+  },
+  {
+   "fieldname": "metric",
+   "fieldtype": "Select",
+   "label": "Metric",
+   "options": "\nPercentage\nRevenue\nUnit"
+  },
+  {
+   "fieldname": "column_break_xwzz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "curent_value_parent",
+   "fieldtype": "Float",
+   "label": "Curent Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "target_value",
+   "fieldtype": "Float",
+   "label": "Target Value"
+  },
+  {
+   "fieldname": "section_break_roty",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "check_in_child_table",
+   "fieldtype": "Table",
+   "label": "Check In",
+   "options": "OKR - Key Results Check In"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Link",
+   "label": "Objective",
+   "options": "OKR - Objective"
+  },
+  {
+   "fieldname": "column_break_vbir",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-02 16:56:47.185024",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "EOS",
+ "name": "OKR - Key Results",
+ "naming_rule": "Expression (old style)",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "key_result_title",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

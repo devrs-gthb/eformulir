@@ -1,0 +1,238 @@
+{
+ "app": "eformulir",
+ "charts": [],
+ "content": "[{\"id\":\"DNVAKMES04\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Welcome to the eFormulir workspace</span>\",\"col\":12}},{\"id\":\"piHWq5OCUT\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Standar Layanan\",\"col\":3}},{\"id\":\"tHmjDD4F1Z\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Knowledge Base\",\"col\":3}},{\"id\":\"FNomq-EewU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"Xt6g9hPR8Z\",\"type\":\"card\",\"data\":{\"card_name\":\"Instalasi Rawat Jalan\",\"col\":4}},{\"id\":\"aywFVLVUz_\",\"type\":\"card\",\"data\":{\"card_name\":\"Komite PMKP\",\"col\":4}},{\"id\":\"RG-hIiXo9F\",\"type\":\"card\",\"data\":{\"card_name\":\"Form Klinik\",\"col\":4}},{\"id\":\"lSe-FdCexo\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"aw_TpDZdU_\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Template WA\",\"col\":3}}]",
+ "creation": "2026-07-12 17:23:30.020008",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 1,
+ "icon": "notebook-pen",
+ "idx": 3,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "eFormulir",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Komite PMKP",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pengkajian Mutu Harian",
+   "link_count": 0,
+   "link_to": "Pengkajian Mutu Harian",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insiden Keselamatan Pasien",
+   "link_count": 0,
+   "link_to": "Insiden Keselamatan Pasien",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insiden Keselamatan Pasien Syariah",
+   "link_count": 0,
+   "link_to": "Insiden Keselamatan Pasien Syariah",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form Klinik",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form Anak",
+   "link_count": 0,
+   "link_to": "Form Anak",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form SDQ-20 (15-18 Tahun)",
+   "link_count": 0,
+   "link_to": "Form SDQ-20",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form SRQ-20 (>18 Tahun)",
+   "link_count": 0,
+   "link_to": "Form SRQ-20",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Instalasi Rawat Jalan",
+   "link_count": 9,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shift Handover",
+   "link_count": 0,
+   "link_to": "Shift Handover",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form Lembur",
+   "link_count": 0,
+   "link_to": "Form Lembur",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Form Order Tindakan Poli",
+   "link_count": 0,
+   "link_to": "Form Order Tindakan Poli",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Surat Keterangan Sakit",
+   "link_count": 0,
+   "link_to": "Surat Keterangan Sakit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Appointment ESWL",
+   "link_count": 0,
+   "link_to": "Appointment ESWL",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Appointment Rehabilitasi Medik",
+   "link_count": 0,
+   "link_to": "Appointment Rehabilitasi Medik",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pemesanan BMHP",
+   "link_count": 0,
+   "link_to": "Pemesanan BMHP",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kunjungan Konsul/Rujuk Internal",
+   "link_count": 0,
+   "link_to": "Rujuk dan Konsul Internal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Formulir Serah Terima Barang",
+   "link_count": 0,
+   "link_to": "Form Serah Terima",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-09-08 11:54:36.148696",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "eFormulir",
+ "number_cards": [],
+ "owner": "rajalrsisabjb@gmail.com",
+ "parent_page": "eFormulir",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "Kepala Instalasi"
+  }
+ ],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Knowledge Base",
+   "type": "URL",
+   "url": "https://erp.irja.my.id/alur-layanan/instalasi-rawat-jalan"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Template WA",
+   "type": "URL",
+   "url": "https://erp.irja.my.id/template-wa"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Standar Layanan",
+   "type": "URL",
+   "url": "https://erp.irja.my.id/desk/standar-layanan-unit"
+  }
+ ],
+ "title": "eFormulir",
+ "type": "Workspace"
+}
