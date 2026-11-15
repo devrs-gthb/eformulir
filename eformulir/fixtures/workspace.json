@@ -1,8 +1,7 @@
 [
  {
-  "app": "eformulir",
   "charts": [],
-  "content": "[{\"id\":\"DNVAKMES04\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Welcome to the eFormulir workspace</span>\",\"col\":12}},{\"id\":\"piHWq5OCUT\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Standar Layanan\",\"col\":3}},{\"id\":\"tHmjDD4F1Z\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Knowledge Base\",\"col\":3}},{\"id\":\"FNomq-EewU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"Xt6g9hPR8Z\",\"type\":\"card\",\"data\":{\"card_name\":\"Instalasi Rawat Jalan\",\"col\":4}},{\"id\":\"aywFVLVUz_\",\"type\":\"card\",\"data\":{\"card_name\":\"Komite PMKP\",\"col\":4}},{\"id\":\"RG-hIiXo9F\",\"type\":\"card\",\"data\":{\"card_name\":\"Form Klinik\",\"col\":4}},{\"id\":\"lSe-FdCexo\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"aw_TpDZdU_\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Template WA\",\"col\":3}}]",
+  "content": "[{\"id\": \"DNVAKMES04\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003eWelcome to the eFormulir workspace\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"tHmjDD4F1Z\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Knowledge Base\", \"col\": 3}}, {\"id\": \"aw_TpDZdU_\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Template WA\", \"col\": 3}}, {\"id\": \"FNomq-EewU\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"Xt6g9hPR8Z\", \"type\": \"card\", \"data\": {\"card_name\": \"Instalasi Rawat Jalan\", \"col\": 4}}, {\"id\": \"aywFVLVUz_\", \"type\": \"card\", \"data\": {\"card_name\": \"Komite PMKP\", \"col\": 4}}, {\"id\": \"RG-hIiXo9F\", \"type\": \"card\", \"data\": {\"card_name\": \"Form Klinik\", \"col\": 4}}, {\"id\": \"lSe-FdCexo\", \"type\": \"spacer\", \"data\": {\"col\": 12}}]",
   "custom_blocks": [],
   "docstatus": 0,
   "doctype": "Workspace",
@@ -143,7 +142,7 @@
     "icon": null,
     "is_query_report": 0,
     "label": "Instalasi Rawat Jalan",
-    "link_count": 9,
+    "link_count": 11,
     "link_to": null,
     "link_type": "DocType",
     "onboard": 0,
@@ -285,10 +284,41 @@
     "only_for": null,
     "report_ref_doctype": null,
     "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Formulir Protokol Terapi",
+    "link_count": 0,
+    "link_to": "Protokol Terapi",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
+   },
+   {
+    "dependencies": null,
+    "description": null,
+    "hidden": 0,
+    "icon": null,
+    "is_query_report": 0,
+    "label": "Task and Document Tracking",
+    "link_count": 0,
+    "link_to": "Task and Document Tracking",
+    "link_type": "DocType",
+    "onboard": 0,
+    "only_for": null,
+    "report_ref_doctype": null,
+    "type": "Link"
    }
   ],
-  "modified": "2026-09-08 11:54:36.148696",
+  "modified": "2026-11-09 08:40:59.911492",
   "module": "eFormulir",
+  "module_onboarding": null,
   "name": "eFormulir",
   "number_cards": [],
   "parent_page": "eFormulir",
@@ -317,7 +347,7 @@
     "restrict_to_domain": null,
     "stats_filter": null,
     "type": "URL",
-    "url": "https://erp.irja.my.id/alur-layanan/instalasi-rawat-jalan"
+    "url": "https://erp.irja.my.id/alur-layanan/bisnis-proses/alur-rajal"
    },
    {
     "color": "Grey",
@@ -332,22 +362,9 @@
     "stats_filter": null,
     "type": "URL",
     "url": "https://erp.irja.my.id/template-wa"
-   },
-   {
-    "color": "Grey",
-    "doc_view": "List",
-    "format": null,
-    "icon": null,
-    "kanban_board": null,
-    "label": "Standar Layanan",
-    "link_to": null,
-    "report_ref_doctype": null,
-    "restrict_to_domain": null,
-    "stats_filter": null,
-    "type": "URL",
-    "url": "https://erp.irja.my.id/desk/standar-layanan-unit"
    }
   ],
+  "standard": 0,
   "title": "eFormulir",
   "type": "Workspace"
  }
