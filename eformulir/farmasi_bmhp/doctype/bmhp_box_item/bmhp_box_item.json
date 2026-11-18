@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "creation": "2026-11-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "uom",
+  "default_qty",
+  "actual_qty",
+  "balance_qty",
+  "out_of_stock",
+  "erp_item"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Kode item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama item",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "PCS",
+   "fieldname": "uom",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Satuan"
+  },
+  {
+   "columns": 1,
+   "fieldname": "default_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Qty default",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "actual_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Qty aktual",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "balance_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Kekurangan",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "out_of_stock",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Stok kosong",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "erp_item",
+   "fieldtype": "Link",
+   "label": "Item ERPNext (opsional)",
+   "options": "Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-15 19:51:20.026318",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "Farmasi BMHP",
+ "name": "BMHP Box Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

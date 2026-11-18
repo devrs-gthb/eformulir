@@ -1,0 +1,85 @@
+{
+ "doctype": "DocType",
+ "name": "Serah Terima BMHP Box",
+ "module": "Farmasi BMHP",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "box",
+   "fieldtype": "Link",
+   "label": "Box",
+   "options": "BMHP Box",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "jumlah_item",
+   "fieldtype": "Int",
+   "label": "Item",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "total_default",
+   "fieldtype": "Int",
+   "label": "Total default",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "total_actual",
+   "fieldtype": "Int",
+   "label": "Total aktual",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "total_selisih",
+   "fieldtype": "Int",
+   "label": "Total selisih",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "sudah_dicek",
+   "fieldtype": "Check",
+   "label": "Sudah dicek",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Data",
+   "label": "Catatan",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "field_order": [
+  "box",
+  "jumlah_item",
+  "total_default",
+  "total_actual",
+  "total_selisih",
+  "sudah_dicek",
+  "catatan"
+ ],
+ "permissions": [],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "creation": "2026-11-15 10:00:00.000000",
+ "modified": "2026-11-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "istable": 1,
+ "editable_grid": 1
+}
