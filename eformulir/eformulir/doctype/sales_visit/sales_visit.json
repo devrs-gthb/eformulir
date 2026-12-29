@@ -1,0 +1,278 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-15 06:36:59.466887",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_informasi_kunjungan",
+  "naming_series",
+  "client_visit_id",
+  "outlet_id",
+  "outlet_name",
+  "visit_date",
+  "section_checkin",
+  "checkin_at",
+  "checkin_latitude",
+  "checkin_longitude",
+  "checkin_accuracy",
+  "checkin_distance_meters",
+  "checkin_mocked",
+  "checkin_note",
+  "outlet_photo_url",
+  "selfie_photo_url",
+  "section_checkout",
+  "checkout_at",
+  "checkout_latitude",
+  "checkout_longitude",
+  "checkout_accuracy",
+  "checkout_mocked",
+  "result",
+  "no_order_reason",
+  "checkout_note",
+  "checkout_idempotency_key",
+  "section_audit_perangkat",
+  "device_time",
+  "device_timezone"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_informasi_kunjungan",
+   "fieldtype": "Section Break",
+   "label": "Informasi Kunjungan"
+  },
+  {
+   "default": "SV-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "SV-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client_visit_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Client Visit ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "outlet_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Outlet",
+   "options": "Customer",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "outlet_id.customer_name",
+   "fieldname": "outlet_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Outlet Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Visit Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_checkin",
+   "fieldtype": "Section Break",
+   "label": "Check-in"
+  },
+  {
+   "fieldname": "checkin_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Check-in At"
+  },
+  {
+   "fieldname": "checkin_latitude",
+   "fieldtype": "Float",
+   "label": "Check-in Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "checkin_longitude",
+   "fieldtype": "Float",
+   "label": "Check-in Longitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "checkin_accuracy",
+   "fieldtype": "Float",
+   "label": "Check-in Accuracy",
+   "precision": "6"
+  },
+  {
+   "fieldname": "checkin_distance_meters",
+   "fieldtype": "Float",
+   "label": "Check-in Distance (Meters)",
+   "precision": "6"
+  },
+  {
+   "default": "0",
+   "fieldname": "checkin_mocked",
+   "fieldtype": "Check",
+   "label": "Check-in Mocked"
+  },
+  {
+   "fieldname": "checkin_note",
+   "fieldtype": "Small Text",
+   "label": "Check-in Note"
+  },
+  {
+   "fieldname": "outlet_photo_url",
+   "fieldtype": "Attach",
+   "label": "Outlet Photo URL"
+  },
+  {
+   "fieldname": "selfie_photo_url",
+   "fieldtype": "Attach",
+   "label": "Selfie Photo URL"
+  },
+  {
+   "fieldname": "section_checkout",
+   "fieldtype": "Section Break",
+   "label": "Check-out"
+  },
+  {
+   "fieldname": "checkout_at",
+   "fieldtype": "Datetime",
+   "label": "Check-out At"
+  },
+  {
+   "fieldname": "checkout_latitude",
+   "fieldtype": "Float",
+   "label": "Check-out Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "checkout_longitude",
+   "fieldtype": "Float",
+   "label": "Check-out Longitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "checkout_accuracy",
+   "fieldtype": "Float",
+   "label": "Check-out Accuracy",
+   "precision": "6"
+  },
+  {
+   "default": "0",
+   "fieldname": "checkout_mocked",
+   "fieldtype": "Check",
+   "label": "Check-out Mocked"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Result",
+   "options": "visit_only\norder\nno_order"
+  },
+  {
+   "depends_on": "eval:doc.result==\"no_order\"",
+   "fieldname": "no_order_reason",
+   "fieldtype": "Select",
+   "label": "No Order Reason",
+   "options": "closed\nowner_absent\nhigh_price\nstock_available\nrefused\nother"
+  },
+  {
+   "fieldname": "checkout_note",
+   "fieldtype": "Small Text",
+   "label": "Check-out Note"
+  },
+  {
+   "fieldname": "checkout_idempotency_key",
+   "fieldtype": "Data",
+   "label": "Check-out Idempotency Key"
+  },
+  {
+   "fieldname": "section_audit_perangkat",
+   "fieldtype": "Section Break",
+   "label": "Audit Perangkat"
+  },
+  {
+   "fieldname": "device_time",
+   "fieldtype": "Data",
+   "label": "Device Time"
+  },
+  {
+   "fieldname": "device_timezone",
+   "fieldtype": "Data",
+   "label": "Device Timezone"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-15 06:36:59.466887",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Sales Visit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "outlet_id,outlet_name,client_visit_id",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "outlet_name"
+}

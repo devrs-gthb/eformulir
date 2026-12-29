@@ -1,0 +1,24 @@
+{
+ "creation": "2026-11-25 09:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-11-25 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "EFormulir",
+ "name": "reminder-cuti-dokter",
+ "owner": "Administrator",
+ "page_name": "reminder-cuti-dokter",
+ "icon": "calendar",
+ "roles": [
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Reminder Cuti Dokter dan HFIS"
+}

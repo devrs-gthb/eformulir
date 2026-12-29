@@ -21,6 +21,19 @@ app_license = "mit"
 # 	}
 # ]
 
+# Each item in the list will be shown as an app in the apps page
+app_logo_url = "/files/eformulir.svg"
+
+add_to_apps_screen = [
+	{
+		"name": "eformulir",
+		"logo": "/files/eformulir.svg",
+		"title": "eFormulir",
+		"route": "/desk/eformulir",
+		"sequence_id": 20,
+	}
+]
+
 # Includes in <head>
 # ------------------
 

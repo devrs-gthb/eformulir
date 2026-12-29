@@ -36,9 +36,20 @@ def get_box_state(box):
 			"posting_date": nowdate(),
 			"entered_by": frappe.session.user,
 		},
-		fields=["name", "posting_time", "item_code", "item_name", "status", "qty", "uom"],
+		fields=[
+			"name",
+			"posting_time",
+			"item_code",
+			"item_name",
+			"status",
+			"qty",
+			"uom",
+			"notes",
+			"stock_before",
+			"stock_after",
+		],
 		order_by="creation desc",
-		limit=8,
+		limit=10,
 	)
 	return {"items": items, "recent": recent}
 

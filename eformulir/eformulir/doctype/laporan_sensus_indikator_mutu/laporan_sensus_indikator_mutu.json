@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-21 10:41:10.599528",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "unit_kerja",
+  "indikator_mutu",
+  "periode_bulan",
+  "label_periode",
+  "target_standar",
+  "section_angka",
+  "total_numerator",
+  "total_denominator",
+  "persentase",
+  "jumlah_hari_terisi",
+  "section_rincian",
+  "rincian",
+  "section_analisa",
+  "analisa",
+  "rekomendasi",
+  "tindak_lanjut",
+  "section_pengesahan",
+  "disusun_oleh",
+  "tanggal_disusun",
+  "column_break_pengesahan",
+  "disetujui_oleh",
+  "tanggal_disetujui",
+  "catatan_approval",
+  "section_qr",
+  "qr_isi",
+  "qr_ttd",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "LSIM-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "LSIM-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "default": "INSTALASI RAWAT JALAN",
+   "fieldname": "unit_kerja",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Kerja",
+   "reqd": 1
+  },
+  {
+   "fieldname": "indikator_mutu",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Indikator Mutu",
+   "options": "Quality Goal",
+   "reqd": 1
+  },
+  {
+   "description": "Isi tanggal 1 pada bulan laporan",
+   "fieldname": "periode_bulan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Periode Bulan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "label_periode",
+   "fieldtype": "Data",
+   "label": "Periode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "target_standar",
+   "fieldtype": "Percent",
+   "label": "Target Standar (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_angka",
+   "fieldtype": "Section Break",
+   "label": "Angka"
+  },
+  {
+   "fieldname": "total_numerator",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Numerator",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_denominator",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Denominator",
+   "read_only": 1
+  },
+  {
+   "fieldname": "persentase",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Persentase",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jumlah_hari_terisi",
+   "fieldtype": "Int",
+   "label": "Hari Terisi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_rincian",
+   "fieldtype": "Section Break",
+   "label": "Rincian Harian"
+  },
+  {
+   "fieldname": "rincian",
+   "fieldtype": "Table",
+   "label": "Rincian",
+   "options": "Laporan Sensus Rincian"
+  },
+  {
+   "fieldname": "section_analisa",
+   "fieldtype": "Section Break",
+   "label": "Analisa dan Tindak Lanjut"
+  },
+  {
+   "fieldname": "analisa",
+   "fieldtype": "Small Text",
+   "label": "Analisa"
+  },
+  {
+   "fieldname": "rekomendasi",
+   "fieldtype": "Small Text",
+   "label": "Rekomendasi"
+  },
+  {
+   "fieldname": "tindak_lanjut",
+   "fieldtype": "Small Text",
+   "label": "Tindak Lanjut"
+  },
+  {
+   "fieldname": "section_pengesahan",
+   "fieldtype": "Section Break",
+   "label": "Pengesahan"
+  },
+  {
+   "fieldname": "disusun_oleh",
+   "fieldtype": "Link",
+   "label": "Disusun Oleh (PJ Data)",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanggal_disusun",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Disusun",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pengesahan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disetujui_oleh",
+   "fieldtype": "Link",
+   "label": "Disetujui Oleh",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanggal_disetujui",
+   "fieldtype": "Datetime",
+   "label": "Tanggal Disetujui",
+   "read_only": 1
+  },
+  {
+   "fieldname": "catatan_approval",
+   "fieldtype": "Small Text",
+   "label": "Catatan Approval"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_qr",
+   "fieldtype": "Section Break",
+   "label": "Tanda Tangan Digital"
+  },
+  {
+   "fieldname": "qr_isi",
+   "fieldtype": "Small Text",
+   "label": "Isi QR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_ttd",
+   "fieldtype": "Long Text",
+   "label": "QR Tanda Tangan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Laporan Sensus Indikator Mutu",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-21 10:41:10.599528",
+ "modified_by": "rajalrsisabjb@gmail.com",
+ "module": "eFormulir",
+ "name": "Laporan Sensus Indikator Mutu",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "rajalrsisabjb@gmail.com",
+ "permissions": [
+  {
+   "amend": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab Data Unit",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "indikator_mutu,unit_kerja,periode_bulan",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "indikator_mutu",
+ "track_changes": 1
+}

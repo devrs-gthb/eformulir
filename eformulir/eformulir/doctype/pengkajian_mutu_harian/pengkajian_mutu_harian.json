@@ -3,13 +3,12 @@
  "allow_bulk_edit": 1,
  "allow_rename": 1,
  "autoname": "format:IMH-{######}",
- "creation": "2025-10-26 10:13:57.870623",
- "custom": 0,
+ "creation": "2026-11-20 06:48:23.619732",
+ "custom": 1,
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "section_break_gewl",
-  "column_break_wdza",
   "data_observer",
   "data_pasien",
   "data_pegawai",
@@ -19,7 +18,6 @@
   "nama_pasien",
   "nama_pegawai",
   "section_break_hjil",
-  "column_break_axrs",
   "indikator_mutu"
  ],
  "fields": [
@@ -27,10 +25,6 @@
    "fieldname": "section_break_gewl",
    "fieldtype": "Section Break",
    "label": "Identitas"
-  },
-  {
-   "fieldname": "column_break_wdza",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "data_observer",
@@ -99,11 +93,6 @@
    "label": "Form Observasi"
   },
   {
-   "description": "Ketentuan Pengisian<br>\n1. Jika dilakukan observasi, pilih \"Dilakukan\" atau \"Tidak\"<br>\n2. Kosongkan/hapus baris jika tidak dilakukan observasi",
-   "fieldname": "column_break_axrs",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "indikator_mutu",
    "fieldtype": "Table",
    "label": "Indikator Mutu",
@@ -112,13 +101,14 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-05-09 17:46:59.945420",
+ "modified": "2026-11-20 20:15:45.029644",
  "modified_by": "rajalrsisabjb@gmail.com",
  "module": "eFormulir",
  "name": "Pengkajian Mutu Harian",
  "naming_rule": "Expression (old style)",
- "owner": "rajalrsisabjb@gmail.com",
+ "owner": "Administrator",
  "permissions": [
   {
    "create": 1,
