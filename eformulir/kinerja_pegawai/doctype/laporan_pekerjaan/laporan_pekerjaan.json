@@ -18,10 +18,10 @@
   "status_sla",
   "section_petugas",
   "petugas",
-  "section_logbook",
-  "logbook_tenaga_kesehatan",
   "section_pasien",
   "pasien",
+  "section_logbook",
+  "logbook_tenaga_kesehatan",
   "section_status",
   "status_pekerjaan",
   "status_verifikasi",
@@ -110,17 +110,6 @@
    "options": "Laporan Petugas"
   },
   {
-   "fieldname": "section_logbook",
-   "fieldtype": "Section Break",
-   "label": "Logbook Tenaga Kesehatan"
-  },
-  {
-   "fieldname": "logbook_tenaga_kesehatan",
-   "fieldtype": "Table",
-   "label": "Logbook Tenaga Kesehatan",
-   "options": "Logbook Tenaga Kesehatan"
-  },
-  {
    "fieldname": "section_pasien",
    "fieldtype": "Section Break",
    "label": "Daftar Pasien"
@@ -130,6 +119,17 @@
    "fieldtype": "Table",
    "label": "Daftar Pasien",
    "options": "Laporan Pekerjaan Pasien"
+  },
+  {
+   "fieldname": "section_logbook",
+   "fieldtype": "Section Break",
+   "label": "Logbook Tenaga Kesehatan"
+  },
+  {
+   "fieldname": "logbook_tenaga_kesehatan",
+   "fieldtype": "Table",
+   "label": "Logbook Tenaga Kesehatan",
+   "options": "Logbook Tenaga Kesehatan"
   },
   {
    "fieldname": "section_status",
@@ -186,7 +186,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 04:10:00.000000",
+ "modified": "2027-01-02 05:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

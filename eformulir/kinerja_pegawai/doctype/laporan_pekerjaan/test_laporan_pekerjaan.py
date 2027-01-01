@@ -256,8 +256,9 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 
 		urutan = [f.fieldname for f in parent_meta.fields]
 		self.assertLess(urutan.index("section_petugas"), urutan.index("section_pasien"))
-		self.assertLess(urutan.index("section_logbook"), urutan.index("section_pasien"))
-		self.assertLess(urutan.index("section_pasien"), urutan.index("section_catatan"))
+		self.assertLess(urutan.index("section_pasien"), urutan.index("section_logbook"))
+		self.assertLess(urutan.index("section_logbook"), urutan.index("section_status"))
+		self.assertLess(urutan.index("section_status"), urutan.index("section_catatan"))
 		self.assertLess(urutan.index("section_catatan"), urutan.index("catatan"))
 		self.assertTrue(parent_meta.is_submittable)
 		self.assertFalse(parent_meta.get_field("logbook_tenaga_kesehatan").reqd)
