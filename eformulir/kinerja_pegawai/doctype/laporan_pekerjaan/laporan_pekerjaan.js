@@ -16,12 +16,7 @@ frappe.ui.form.on("Laporan Pekerjaan", {
 		atur_gaya_form();
 		atur_lebar_form(frm);
 		atur_opsi_pasien_logbook(frm);
-	},
-	pasien_add(frm) {
-		atur_opsi_pasien_logbook(frm);
-	},
-	pasien_delete(frm) {
-		atur_opsi_pasien_logbook(frm);
+		atur_petugas_logbook(frm);
 	},
 });
 
@@ -52,6 +47,12 @@ frappe.ui.form.on("Laporan Pekerjaan Pasien", {
 		atur_opsi_pasien_logbook(frm);
 	},
 	nama_pasien(frm) {
+		atur_opsi_pasien_logbook(frm);
+	},
+	pasien_add(frm) {
+		atur_opsi_pasien_logbook(frm);
+	},
+	pasien_delete(frm) {
 		atur_opsi_pasien_logbook(frm);
 	},
 });
@@ -114,7 +115,51 @@ function atur_opsi_pasien_logbook(frm) {
 	frm.refresh_field("logbook_tenaga_kesehatan");
 }
 
+function daftar_nama_petugas(frm) {
+	const daftar = (frm.doc.petugas || [])
+		.map((p) => (p.nama || p.employee || "").trim())
+		.filter((v) => v);
+	return [...new Set(daftar)];
+}
+
+function atur_petugas_logbook(frm) {
+	const tabel = frm.fields_dict.logbook_tenaga_kesehatan;
+	if (!tabel || !tabel.grid) return;
+
+	const daftar = daftar_nama_petugas(frm);
+	try {
+		tabel.grid.update_docfield_property("petugas", "options", opsi_unik(daftar));
+	} catch (e) {
+		console.warn("Gagal memperbarui opsi petugas logbook:", e);
+	}
+	(frm.doc.logbook_tenaga_kesehatan || []).forEach((row) => {
+		const nilai = (row.petugas || "").trim();
+		if (daftar.length && (!nilai || !daftar.includes(nilai))) {
+			frappe.model.set_value(row.doctype, row.name, "petugas", daftar[0]);
+		}
+	});
+	frm.refresh_field("logbook_tenaga_kesehatan");
+}
+
+frappe.ui.form.on("Laporan Petugas", {
+	employee(frm) {
+		atur_petugas_logbook(frm);
+	},
+	nama(frm) {
+		atur_petugas_logbook(frm);
+	},
+	petugas_add(frm) {
+		atur_petugas_logbook(frm);
+	},
+	petugas_delete(frm) {
+		atur_petugas_logbook(frm);
+	},
+});
+
 frappe.ui.form.on("Logbook Tenaga Kesehatan", {
+	logbook_tenaga_kesehatan_add(frm) {
+		atur_petugas_logbook(frm);
+	},
 	no_rm(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
 		const cocok = (frm.doc.pasien || []).find(

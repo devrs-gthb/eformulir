@@ -218,6 +218,13 @@ class LaporanPekerjaan(Document):
 	def rapikan_logbook(self):
 		peta_rm = {}
 		peta_nama = {}
+		peta_petugas = {}
+		daftar_petugas = []
+		for petugas in self.petugas or []:
+			nama_petugas = (petugas.nama or "").strip() or (petugas.employee or "").strip()
+			if nama_petugas:
+				daftar_petugas.append(nama_petugas)
+				peta_petugas.setdefault(nama_petugas.lower(), nama_petugas)
 		for pasien in self.pasien or []:
 			no_rm = _teks(pasien.no_rm)
 			nama = (pasien.nama_pasien or "").strip()
@@ -249,6 +256,18 @@ class LaporanPekerjaan(Document):
 				)
 			baris.no_rm = no_rm
 			baris.nama_pasien = nama
+			petugas_logbook = (baris.petugas or "").strip()
+			if not petugas_logbook and daftar_petugas:
+				petugas_logbook = daftar_petugas[0]
+			if petugas_logbook:
+				if petugas_logbook.lower() not in peta_petugas:
+					frappe.throw(
+						_("Nama Petugas pada logbook ({0}) harus salah satu petugas pada dokumen ini.").format(
+							petugas_logbook
+						)
+					)
+				petugas_logbook = peta_petugas[petugas_logbook.lower()]
+			baris.petugas = petugas_logbook
 			if not baris.tindakan:
 				continue
 			info = frappe.db.get_value(

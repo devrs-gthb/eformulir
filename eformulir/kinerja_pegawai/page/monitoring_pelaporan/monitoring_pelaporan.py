@@ -58,21 +58,14 @@ def susun_monitoring(pegawai, dokumen, petugas, tanggal):
 	terkirim_per_pegawai = {}
 	draft_per_pegawai = {}
 	petugas_per_dokumen = {}
-	pelapor_per_dokumen = {}
 	for p in sorted(petugas, key=lambda x: (x.get("parent") or "", x.get("idx") or 0)):
 		doc = peta_dokumen.get(p.get("parent"))
 		nama = (p.get("nama") or "").strip() or p.get("employee") or ""
 		if doc and nama:
 			petugas_per_dokumen.setdefault(doc["name"], []).append(nama)
-		if not doc:
+		if not doc or not p.get("employee"):
 			continue
-		# Petugas pelapor adalah baris pertama tabel Petugas.
-		if doc["name"] not in pelapor_per_dokumen:
-			pelapor_per_dokumen[doc["name"]] = p
-	for parent, p in pelapor_per_dokumen.items():
-		doc = peta_dokumen[parent]
-		if not p.get("employee"):
-			continue
+		# Semua baris petugas dihitung sebagai pelapor.
 		if doc.get("docstatus") == 1:
 			terkirim_per_pegawai.setdefault(p["employee"], []).append(doc["name"])
 		else:

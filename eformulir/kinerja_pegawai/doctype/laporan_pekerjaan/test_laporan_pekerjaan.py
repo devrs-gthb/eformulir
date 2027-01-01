@@ -30,6 +30,12 @@ def get_value_palsu(doctype, filters=None, fieldname="name", *args, **kwargs):
 		if filters == "ITEM-NON-SERVICE":
 			return frappe._dict(item_name="Konsultasi", item_group="All Item Groups")
 		return None
+	if doctype == "Employee":
+		if filters == "EMP-001":
+			return "Emp Satu"
+		if filters == "EMP-002":
+			return "Emp Dua"
+		return None
 	return GET_VALUE_ASLI(doctype, filters, fieldname, *args, **kwargs)
 
 
@@ -191,16 +197,20 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				logbook=[
 					{"tindakan": "ITEM-001", "no_rm": " RM-001 "},
 					{"tindakan": "ITEM-001", "nama_pasien": "Pasien Dua"},
+					{"tindakan": "ITEM-001", "no_rm": "RM-001", "petugas": "Emp Dua"},
 				],
 			)
 		self.assertEqual(len(doc.petugas), 2)
-		self.assertEqual(len(doc.logbook_tenaga_kesehatan), 2)
+		self.assertEqual(len(doc.logbook_tenaga_kesehatan), 3)
 		baris = doc.logbook_tenaga_kesehatan
 		self.assertEqual(baris[0].no_rm, "RM-001")
 		self.assertEqual(baris[0].nama_pasien, "Pasien Uji")
 		self.assertEqual(baris[0].nama_tindakan, "Pasang Infus")
+		self.assertEqual(baris[0].petugas, "Emp Satu")
 		self.assertEqual(baris[1].no_rm, "RM-002")
 		self.assertEqual(baris[1].nama_pasien, "Pasien Dua")
+		self.assertEqual(baris[1].petugas, "Emp Satu")
+		self.assertEqual(baris[2].petugas, "Emp Dua")
 
 	def test_logbook_hanya_dari_pasien_dokumen(self):
 		with patch.object(frappe.db, "get_value", side_effect=get_value_palsu):
@@ -210,6 +220,11 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				self._buat(logbook=[{"tindakan": "ITEM-001"}])
 			with self.assertRaises(frappe.ValidationError):
 				self._buat(logbook=[{"tindakan": "ITEM-NON-SERVICE", "no_rm": "RM-001"}])
+			with self.assertRaises(frappe.ValidationError):
+				self._buat(
+					petugas=[{"employee": "EMP-001"}],
+					logbook=[{"tindakan": "ITEM-001", "no_rm": "RM-001", "petugas": "Emp Lain"}],
+				)
 
 	def test_meta_dan_master_tindakan(self):
 		pasien_meta = frappe.get_meta("Laporan Pekerjaan Pasien")
@@ -221,10 +236,11 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 
 		logbook_meta = frappe.get_meta("Logbook Tenaga Kesehatan")
 		self.assertIsNone(logbook_meta.get_field("waktu"))
-		self.assertIsNone(logbook_meta.get_field("petugas"))
 		self.assertEqual(logbook_meta.get_field("no_rm").fieldtype, "Autocomplete")
 		self.assertEqual(logbook_meta.get_field("nama_pasien").fieldtype, "Data")
 		self.assertTrue(logbook_meta.get_field("nama_pasien").read_only)
+		self.assertEqual(logbook_meta.get_field("petugas").fieldtype, "Select")
+		self.assertTrue(logbook_meta.get_field("petugas").in_list_view)
 		petugas_meta = frappe.get_meta("Laporan Petugas")
 		self.assertEqual(
 			petugas_meta.get_field("nama").fetch_from, "employee.employee_name"
@@ -311,15 +327,16 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		hasil = susun_monitoring(pegawai, dokumen, petugas, "2027-01-01")
 		self.assertEqual(
 			hasil["ringkasan"],
-			{"total_pegawai": 3, "sudah_melapor": 1, "belum_melapor": 2},
+			{"total_pegawai": 3, "sudah_melapor": 2, "belum_melapor": 1},
 		)
 		peta = {b["employee"]: b for b in hasil["pegawai"]}
 		self.assertEqual(peta["EMP-1"]["status"], "Sudah")
 		self.assertEqual(peta["EMP-1"]["dokumen"], ["LP-1"])
 		self.assertEqual(peta["EMP-2"]["status"], "Belum")
 		self.assertEqual(peta["EMP-2"]["draft"], ["LP-2"])
-		self.assertEqual(peta["EMP-3"]["status"], "Belum")
-		self.assertEqual(peta["EMP-3"]["draft"], [])
+		self.assertEqual(peta["EMP-3"]["status"], "Sudah")
+		self.assertEqual(peta["EMP-3"]["dokumen"], ["LP-1"])
+		self.assertEqual(peta["EMP-3"]["draft"], ["LP-2"])
 		self.assertEqual(len(hasil["dokumen_terkirim"]), 1)
 		self.assertEqual(len(hasil["dokumen_draft"]), 1)
 		self.assertEqual(hasil["dokumen_draft"][0]["petugas"], ["Fisio B", "Admin C"])
@@ -334,7 +351,8 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		)
 		self.assertEqual(rekap["Staf Fisioterapis"]["belum"], 1)
 		self.assertEqual(rekap["Staf Fisioterapis"]["nama_belum"], ["Fisio B"])
-		self.assertEqual(rekap["Staf Administrasi"]["nama_belum"], ["Admin C"])
+		self.assertEqual(rekap["Staf Administrasi"]["sudah"], 1)
+		self.assertEqual(rekap["Staf Administrasi"]["nama_belum"], [])
 		self.assertEqual(rekap["Staf Bidan"]["total"], 0)
 		self.assertEqual(rekap["Staf Bidan"]["nama_belum"], [])
 

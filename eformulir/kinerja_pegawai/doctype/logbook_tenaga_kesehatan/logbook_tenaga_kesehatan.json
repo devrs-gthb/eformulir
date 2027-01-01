@@ -10,6 +10,7 @@
   "nama_tindakan",
   "no_rm",
   "nama_pasien",
+  "petugas",
   "keterangan"
  ],
  "fields": [
@@ -50,6 +51,15 @@
    "width": 200
   },
   {
+   "description": "Otomatis dari baris pertama tabel Petugas; bisa diganti ke petugas lain sesuai pelaku tindakan.",
+   "fieldname": "petugas",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Nama Petugas",
+   "options": "",
+   "width": 140
+  },
+  {
    "fieldname": "keterangan",
    "fieldtype": "Small Text",
    "label": "Keterangan"
@@ -60,7 +70,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 04:00:00.000000",
+ "modified": "2027-01-02 06:10:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Logbook Tenaga Kesehatan",
