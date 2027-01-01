@@ -1,3 +1,12 @@
+import os as _os
+
+
+def _versioned_asset(path):
+	"""Asset URL versioned by file mtime so browsers do not use a stale cached copy."""
+	mtime = int(_os.path.getmtime(_os.path.join(_os.path.dirname(__file__), "public", path)))
+	return f"/assets/eformulir/{path}?v={mtime}"
+
+
 app_name = "eformulir"
 app_title = "eFormulir"
 app_publisher = "Instalasi Rawat Jalan"
@@ -22,12 +31,12 @@ app_license = "mit"
 # ]
 
 # Each item in the list will be shown as an app in the apps page
-app_logo_url = "/files/eformulir.svg"
+app_logo_url = _versioned_asset("images/eformulir-logo.svg")
 
 add_to_apps_screen = [
 	{
 		"name": "eformulir",
-		"logo": "/files/eformulir.svg",
+		"logo": _versioned_asset("images/eformulir-logo.svg"),
 		"title": "eFormulir",
 		"route": "/desk/eformulir",
 		"sequence_id": 20,
