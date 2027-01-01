@@ -4,5 +4,5 @@
 import frappe
 from frappe.model.document import Document
 
-class ShiftHandoverCodeRedAndCodeBlue(Document):
+class ShiftHandoverCodeRedandCodeBlue(Document):
     pass

@@ -262,13 +262,6 @@ fixtures = [
         "filters": [["name", "in", ["eFormulir"]]]
     },
     {
-        "dt": "DocType",
-        "filters": [
-            ["module", "=", "eFormulir"],
-            ["custom", "=", 1]
-        ]
-    },
-    {
         "dt": "Custom Field"
     },
     {

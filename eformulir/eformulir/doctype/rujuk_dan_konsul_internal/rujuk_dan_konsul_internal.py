@@ -4,5 +4,5 @@
 import frappe
 from frappe.model.document import Document
 
-class RujukDanKonsulInternal(Document):
+class RujukdanKonsulInternal(Document):
     pass
