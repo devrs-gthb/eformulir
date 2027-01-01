@@ -9,14 +9,17 @@
  "field_order": [
   "section_identitas",
   "tanggal_pelayanan",
-  "dokter",
-  "column_break_identitas",
+  "waktu_mulai_pelayanan",
   "waktu_selesai_praktik",
+  "column_break_identitas",
+  "dokter",
   "batas_sla",
   "status_sla",
+  "section_petugas",
   "petugas",
   "section_pasien",
   "pasien",
+  "catatan",
   "section_logbook",
   "logbook_tenaga_kesehatan",
   "section_status",
@@ -24,8 +27,7 @@
   "status_verifikasi",
   "column_break_status",
   "waktu_import",
-  "waktu_selesai_pekerjaan",
-  "catatan"
+  "waktu_selesai_pekerjaan"
  ],
  "fields": [
   {
@@ -44,26 +46,35 @@
    "reqd": 1
   },
   {
-   "description": "Terisi otomatis dari baris pertama Excel (dapat diubah manual).",
-   "fieldname": "dokter",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Dokter",
-   "reqd": 1
+   "description": "Waktu Daftar pasien pertama dari Excel (dasar estimasi selesai dokter).",
+   "fieldname": "waktu_mulai_pelayanan",
+   "fieldtype": "Datetime",
+   "label": "Jam Mulai Pelayanan",
+   "read_only": 1
+  },
+  {
+   "description": "Otomatis dari waktu import Excel. Jika upload terlambat, dibatasi estimasi: jam daftar pasien pertama + 1 jam + 6 menit x jumlah pasien.",
+   "fieldname": "waktu_selesai_praktik",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai Dokter",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_identitas",
    "fieldtype": "Column Break"
   },
   {
-   "description": "Diisi petugas pada form ini. Dasar batas SLA: waktu selesai dokter + 2 jam.",
-   "fieldname": "waktu_selesai_praktik",
-   "fieldtype": "Datetime",
-   "label": "Waktu Selesai Dokter"
+   "description": "Terisi otomatis dari baris pertama Excel.",
+   "fieldname": "dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Dokter",
+   "read_only": 1,
+   "reqd": 1
   },
   {
-   "description": "Otomatis: Waktu Selesai Dokter + 2 jam",
+   "description": "Otomatis: Waktu Selesai Dokter + 2 jam. Harus selesai maksimal 2 jam dari jam selesai dokter.",
    "fieldname": "batas_sla",
    "fieldtype": "Datetime",
    "label": "Batas SLA",
@@ -78,6 +89,11 @@
    "label": "Status SLA",
    "options": "Belum Dimulai\nDalam SLA\nMelewati SLA",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_petugas",
+   "fieldtype": "Section Break",
+   "label": "Petugas"
   },
   {
    "fieldname": "petugas",
@@ -95,6 +111,11 @@
    "fieldtype": "Table",
    "label": "Daftar Pasien",
    "options": "Laporan Pekerjaan Pasien"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
   },
   {
    "fieldname": "section_logbook",
@@ -145,18 +166,13 @@
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Pekerjaan",
    "read_only": 1
-  },
-  {
-   "fieldname": "catatan",
-   "fieldtype": "Small Text",
-   "label": "Catatan"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:30:00.000000",
+ "modified": "2027-01-01 23:50:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

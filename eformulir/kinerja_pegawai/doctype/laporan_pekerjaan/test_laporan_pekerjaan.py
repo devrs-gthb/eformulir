@@ -11,6 +11,8 @@ from frappe.utils import add_to_date, get_datetime, now_datetime
 from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan import (
 	cari_header,
 	dokter_sama,
+	estimasi_selesai_dokter,
+	hitung_waktu_selesai_dokter,
 )
 from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawai import susun_dasbor
 
@@ -33,7 +35,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 			"doctype": "Laporan Pekerjaan",
 			"tanggal_pelayanan": "2099-01-02",
 			"dokter": "dr. Uji",
-			"waktu_selesai_praktik": add_to_date(now_datetime(), hours=-3),
+			"waktu_import": add_to_date(now_datetime(), hours=-3),
 		}
 		data.update(kwargs)
 		doc = frappe.get_doc(data)
@@ -66,7 +68,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Dalam Proses")
 		self.assertFalse(doc.waktu_selesai_pekerjaan)
 
-		baris.bukti_tindakan = "Tidak Berlaku"
+		baris.bukti_tindakan = "Tidak Ada Tindakan"
 		doc.validate()
 		self.assertEqual(baris.kekurangan, "")
 		self.assertEqual(baris.status, "Selesai")
@@ -77,7 +79,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 
 	def test_selesai_dalam_sla(self):
 		doc = self._buat(
-			waktu_selesai_praktik=now_datetime(),
+			waktu_import=now_datetime(),
 			baris=[
 				{
 					"no_rm": "RM-002",
@@ -90,6 +92,37 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		)
 		self.assertEqual(doc.status_pekerjaan, "Selesai")
 		self.assertEqual(doc.status_sla, "Dalam SLA")
+
+	def test_sla_pengumpulan(self):
+		mulai = get_datetime("2027-01-01 07:00:00")
+		self.assertEqual(
+			estimasi_selesai_dokter(mulai, 8), get_datetime("2027-01-01 08:48:00")
+		)
+		self.assertIsNone(estimasi_selesai_dokter(None, 8))
+
+		import_cepat = get_datetime("2027-01-01 08:30:00")
+		self.assertEqual(hitung_waktu_selesai_dokter(import_cepat, mulai, 8), import_cepat)
+
+		import_terlambat = get_datetime("2027-01-01 10:00:00")
+		self.assertEqual(
+			hitung_waktu_selesai_dokter(import_terlambat, mulai, 8),
+			get_datetime("2027-01-01 08:48:00"),
+		)
+		self.assertEqual(hitung_waktu_selesai_dokter(import_terlambat, None, 8), import_terlambat)
+
+		baris = [{"no_rm": f"RM-{i:03d}", "nama_pasien": f"Pasien {i}"} for i in range(8)]
+		doc = self._buat(
+			waktu_import=import_terlambat,
+			waktu_mulai_pelayanan=mulai,
+			baris=baris,
+		)
+		self.assertEqual(doc.waktu_selesai_praktik, get_datetime("2027-01-01 08:48:00"))
+		self.assertEqual(doc.batas_sla, get_datetime("2027-01-01 10:48:00"))
+
+		doc.waktu_import = import_cepat
+		doc.validate()
+		self.assertEqual(doc.waktu_selesai_praktik, import_cepat)
+		self.assertEqual(doc.batas_sla, add_to_date(import_cepat, hours=2))
 
 	def test_verifikasi_dikembalikan(self):
 		doc = self._buat(
@@ -152,7 +185,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		logbook_meta = frappe.get_meta("Logbook Tenaga Kesehatan")
 		self.assertIsNone(logbook_meta.get_field("waktu"))
 		self.assertIsNone(logbook_meta.get_field("petugas"))
-		self.assertEqual(logbook_meta.get_field("no_rm").fieldtype, "Select")
+		self.assertEqual(logbook_meta.get_field("no_rm").fieldtype, "Autocomplete")
 		self.assertEqual(logbook_meta.get_field("nama_pasien").fieldtype, "Select")
 		tindakan = logbook_meta.get_field("tindakan")
 		self.assertEqual(tindakan.fieldtype, "Link")
@@ -164,6 +197,22 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertIsNone(parent_meta.get_field("naming_series"))
 		self.assertEqual(parent_meta.get_field("petugas").options, "Laporan Petugas")
 		self.assertEqual(parent_meta.get_field("logbook_tenaga_kesehatan").options, "Logbook Tenaga Kesehatan")
+		self.assertTrue(parent_meta.get_field("dokter").read_only)
+		self.assertTrue(parent_meta.get_field("status_pekerjaan").read_only)
+		self.assertTrue(parent_meta.get_field("status_sla").read_only)
+		self.assertTrue(parent_meta.get_field("waktu_mulai_pelayanan").read_only)
+		self.assertTrue(parent_meta.get_field("waktu_selesai_praktik").read_only)
+		self.assertTrue(parent_meta.get_field("batas_sla").read_only)
+		self.assertTrue(pasien_meta.get_field("status").read_only)
+		self.assertFalse(pasien_meta.get_field("no_antrian").in_list_view)
+		self.assertIn("Tidak Ada Tindakan", pasien_meta.get_field("bukti_tindakan").options)
+		self.assertNotIn("Tidak Berlaku", pasien_meta.get_field("bukti_tindakan").options)
+		self.assertIsNotNone(parent_meta.get_field("catatan"))
+
+		urutan = [f.fieldname for f in parent_meta.fields]
+		self.assertLess(urutan.index("section_petugas"), urutan.index("section_pasien"))
+		self.assertLess(urutan.index("pasien"), urutan.index("catatan"))
+		self.assertLess(urutan.index("catatan"), urutan.index("section_logbook"))
 
 	def test_dasbor(self):
 		sekarang = get_datetime("2027-01-01 15:00:00")

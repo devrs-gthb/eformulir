@@ -10,9 +10,11 @@ from frappe.model.document import Document
 from frappe.utils import add_to_date, get_datetime, getdate, now_datetime
 
 SLA_JAM = 2
+JEDA_PRAKTIK_JAM = 1
+MENIT_PER_PASIEN = 6
 ERM_LENGKAP = "Lengkap"
 BILLING_LENGKAP = "Sudah"
-BUKTI_LENGKAP = ("Ya", "Tidak Berlaku")
+BUKTI_LENGKAP = ("Ya", "Tidak Ada Tindakan")
 BELUM_DIPERIKSA = "Belum Diperiksa"
 
 ALIAS_KOLOM = {
@@ -41,6 +43,27 @@ def baris_lengkap(erm, billing, bukti_tindakan):
 	return not hitung_kekurangan(erm, billing, bukti_tindakan)
 
 
+def estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien):
+	"""Jam mulai praktik = jam daftar pasien pertama + 1 jam; selesai = mulai + 6 menit per pasien."""
+	if not waktu_mulai_pelayanan:
+		return None
+	return add_to_date(
+		get_datetime(waktu_mulai_pelayanan),
+		hours=JEDA_PRAKTIK_JAM,
+		minutes=MENIT_PER_PASIEN * int(jumlah_pasien or 0),
+	)
+
+
+def hitung_waktu_selesai_dokter(waktu_import, waktu_mulai_pelayanan, jumlah_pasien):
+	"""Waktu selesai dokter dari waktu import Excel; jika upload terlambat, pakai estimasi."""
+	perkiraan = estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien)
+	if not waktu_import:
+		return perkiraan
+	if not perkiraan:
+		return get_datetime(waktu_import)
+	return min(get_datetime(waktu_import), perkiraan)
+
+
 class LaporanPekerjaan(Document):
 	def validate(self):
 		self.cek_satu_dokter()
@@ -66,6 +89,9 @@ class LaporanPekerjaan(Document):
 
 	def hitung_status(self):
 		sekarang = now_datetime()
+		self.waktu_selesai_praktik = hitung_waktu_selesai_dokter(
+			self.waktu_import, self.waktu_mulai_pelayanan, len(self.pasien or [])
+		)
 		self.batas_sla = (
 			add_to_date(self.waktu_selesai_praktik, hours=SLA_JAM) if self.waktu_selesai_praktik else None
 		)
@@ -331,6 +357,9 @@ def impor_excel(file_url=None, file_name=None, name=None):
 		frappe.throw(_("Tidak ada baris pasien baru yang bisa diimpor dari Excel."))
 
 	doc.waktu_import = now_datetime()
+	mulai_baru = get_datetime(pertama["waktu_daftar"])
+	if not doc.waktu_mulai_pelayanan or mulai_baru < get_datetime(doc.waktu_mulai_pelayanan):
+		doc.waktu_mulai_pelayanan = mulai_baru
 	if doc.is_new():
 		doc.insert()
 	else:

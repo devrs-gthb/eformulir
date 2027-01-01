@@ -3,7 +3,7 @@
 
 const KP_IMPOR_EXCEL =
 	"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.impor_excel";
-const KP_BUKTI_LENGKAP = ["Ya", "Tidak Berlaku"];
+const KP_BUKTI_LENGKAP = ["Ya", "Tidak Ada Tindakan"];
 
 frappe.ui.form.on("Laporan Pekerjaan", {
 	refresh(frm) {
