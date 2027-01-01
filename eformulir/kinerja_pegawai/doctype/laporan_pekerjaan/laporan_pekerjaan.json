@@ -1,0 +1,328 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 22:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "section_pasien",
+  "tanggal_pelayanan",
+  "poli",
+  "column_break_pasien",
+  "no_rm",
+  "nama_pasien",
+  "no_antrian",
+  "section_pegawai",
+  "dokter",
+  "nama_dokter",
+  "petugas",
+  "nama_petugas",
+  "section_checklist",
+  "erm",
+  "billing",
+  "bukti_tindakan",
+  "lampiran_bukti",
+  "kekurangan",
+  "column_break_status",
+  "status_pekerjaan",
+  "status_verifikasi",
+  "catatan",
+  "section_sla",
+  "waktu_selesai_praktik",
+  "batas_sla",
+  "column_break_waktu",
+  "waktu_erm_lengkap",
+  "waktu_billing_selesai",
+  "waktu_bukti_tindakan",
+  "waktu_selesai_pekerjaan",
+  "status_sla"
+ ],
+ "fields": [
+  {
+   "default": "LP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "LP-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "section_pasien",
+   "fieldtype": "Section Break",
+   "label": "Data Pasien"
+  },
+  {
+   "default": "Today",
+   "fieldname": "tanggal_pelayanan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tanggal Pelayanan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "poli",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Poli",
+   "options": "Department"
+  },
+  {
+   "fieldname": "column_break_pasien",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_rm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No RM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien",
+   "reqd": 1
+  },
+  {
+   "fieldname": "no_antrian",
+   "fieldtype": "Data",
+   "label": "No Antrian"
+  },
+  {
+   "fieldname": "section_pegawai",
+   "fieldtype": "Section Break",
+   "label": "Dokter & Petugas"
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Dokter",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dokter.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Petugas",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_checklist",
+   "fieldtype": "Section Break",
+   "label": "Checklist Pekerjaan"
+  },
+  {
+   "default": "Belum Diperiksa",
+   "fieldname": "erm",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "ERM",
+   "options": "Belum Diperiksa\nLengkap\nTidak Lengkap"
+  },
+  {
+   "default": "Belum Diperiksa",
+   "fieldname": "billing",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Billing",
+   "options": "Belum Diperiksa\nSudah\nBelum"
+  },
+  {
+   "default": "Belum Diperiksa",
+   "fieldname": "bukti_tindakan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bukti Tindakan",
+   "options": "Belum Diperiksa\nYa\nTidak\nTidak Berlaku"
+  },
+  {
+   "fieldname": "lampiran_bukti",
+   "fieldtype": "Attach",
+   "label": "Lampiran Bukti Tindakan"
+  },
+  {
+   "description": "Otomatis dari komponen checklist yang belum lengkap.",
+   "fieldname": "kekurangan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kekurangan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Belum Dikerjakan",
+   "fieldname": "status_pekerjaan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status Pekerjaan",
+   "options": "Belum Dikerjakan\nDalam Proses\nSelesai\nPerlu Perbaikan",
+   "read_only": 1
+  },
+  {
+   "default": "Belum Diverifikasi",
+   "fieldname": "status_verifikasi",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status Verifikasi",
+   "options": "Belum Diverifikasi\nValid\nDikembalikan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "section_sla",
+   "fieldtype": "Section Break",
+   "label": "SLA"
+  },
+  {
+   "description": "Diisi petugas. Dasar batas SLA: waktu selesai praktik + 2 jam.",
+   "fieldname": "waktu_selesai_praktik",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai Praktik"
+  },
+  {
+   "description": "Otomatis: Waktu Selesai Praktik + 2 jam",
+   "fieldname": "batas_sla",
+   "fieldtype": "Datetime",
+   "label": "Batas SLA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_waktu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "waktu_erm_lengkap",
+   "fieldtype": "Datetime",
+   "label": "Waktu ERM Lengkap",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_billing_selesai",
+   "fieldtype": "Datetime",
+   "label": "Waktu Billing Selesai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_bukti_tindakan",
+   "fieldtype": "Datetime",
+   "label": "Waktu Bukti Tindakan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_selesai_pekerjaan",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai Pekerjaan",
+   "read_only": 1
+  },
+  {
+   "default": "Belum Dimulai",
+   "fieldname": "status_sla",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status SLA",
+   "options": "Belum Dimulai\nDalam SLA\nMelewati SLA",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 22:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kinerja Pegawai",
+ "name": "Laporan Pekerjaan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Staf Pelaksana",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nama_pasien,no_rm,nama_dokter,nama_petugas,tanggal_pelayanan",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_pasien",
+ "track_changes": 1
+}

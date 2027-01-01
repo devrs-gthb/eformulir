@@ -1,0 +1,34 @@
+{
+ "content": null,
+ "creation": "2027-01-01 22:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "gauge",
+ "idx": 0,
+ "modified": "2027-01-01 22:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kinerja Pegawai",
+ "name": "dasbor-kinerja-pegawai",
+ "owner": "Administrator",
+ "page_name": "dasbor-kinerja-pegawai",
+ "roles": [
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "Koordinator"
+  },
+  {
+   "role": "Kepala Instalasi"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Dasbor Kinerja Pegawai"
+}

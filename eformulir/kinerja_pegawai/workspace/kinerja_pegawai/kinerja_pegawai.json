@@ -1,0 +1,83 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"kp-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Kinerja Pegawai</span>\", \"col\": 12}}, {\"id\": \"kp-card-dasbor\", \"type\": \"card\", \"data\": {\"card_name\": \"Dasbor\", \"col\": 6}}, {\"id\": \"kp-card-checklist\", \"type\": \"card\", \"data\": {\"card_name\": \"Checklist\", \"col\": 6}}]",
+ "creation": "2027-01-01 22:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "chart-line",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Kinerja Pegawai",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dasbor",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dasbor Kinerja Pegawai",
+   "link_count": 0,
+   "link_to": "dasbor-kinerja-pegawai",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Checklist",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Laporan Pekerjaan",
+   "link_count": 0,
+   "link_to": "Laporan Pekerjaan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2027-01-01 22:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kinerja Pegawai",
+ "name": "Kinerja Pegawai",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "Kinerja Pegawai",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "Koordinator"
+  },
+  {
+   "role": "Kepala Instalasi"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Kinerja Pegawai",
+ "type": "Workspace"
+}
