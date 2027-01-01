@@ -41,10 +41,6 @@ frappe.ui.form.on("Laporan Pekerjaan", {
 		atur_opsi_pasien_logbook(frm);
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
-		refresh_tombol_submit(frm);
-	},
-	after_save(frm) {
-		refresh_tombol_submit(frm);
 	},
 	before_submit(frm) {
 		const ada = (frm.doc.petugas || []).some((p) => (p.employee || "").trim());
@@ -252,26 +248,6 @@ function atur_lebar_form(frm) {
 	wrapper.classList.add("kp-form");
 }
 
-function refresh_tombol_submit(frm) {
-	setTimeout(() => atur_tombol_submit(frm), 0);
-}
-
-function atur_tombol_submit(frm) {
-	if (!frm.page || frm.doc.docstatus !== 0) return;
-	const tombol = frm.page.btn_primary;
-	if (!tombol || !tombol.length) return;
-	const status = frm.toolbar && frm.toolbar.current_status;
-	if (status === "Save") {
-		tombol.prop("disabled", false).removeAttr("title");
-		return;
-	}
-	if (status !== "Submit") return;
-	const adaPetugas = (frm.doc.petugas || []).some((p) => (p.employee || "").trim());
-	tombol.prop("disabled", !adaPetugas);
-	if (adaPetugas) tombol.removeAttr("title");
-	else tombol.attr("title", __("Isi minimal 1 Petugas terlebih dahulu"));
-}
-
 function tambah_menu_form(frm) {
 	if (!frm.page || frm.__kp_menu_added) return;
 	frm.__kp_menu_added = true;
@@ -402,22 +378,18 @@ frappe.ui.form.on("Laporan Petugas", {
 	employee(frm) {
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
-		refresh_tombol_submit(frm);
 	},
 	nama(frm) {
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
-		refresh_tombol_submit(frm);
 	},
 	petugas_add(frm) {
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
-		refresh_tombol_submit(frm);
 	},
 	petugas_delete(frm) {
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
-		refresh_tombol_submit(frm);
 	},
 });
 
