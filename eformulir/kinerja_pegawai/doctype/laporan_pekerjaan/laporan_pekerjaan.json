@@ -10,6 +10,7 @@
   "section_identitas",
   "tanggal_pelayanan",
   "waktu_mulai_pelayanan",
+  "waktu_daftar_terakhir",
   "waktu_selesai_praktik",
   "column_break_identitas",
   "dokter",
@@ -52,7 +53,14 @@
    "read_only": 1
   },
   {
-   "description": "Otomatis dari waktu import Excel. Jika upload terlambat, dibatasi estimasi: jam daftar pasien pertama + 1 jam + 6 menit x jumlah pasien.",
+   "description": "Waktu Daftar paling akhir dari pasien yang diimpor; acuan estimasi praktik dokter sore dengan pasien terapi/pemeriksaan penunjang lebih awal.",
+   "fieldname": "waktu_daftar_terakhir",
+   "fieldtype": "Datetime",
+   "label": "Jam Daftar Pasien Terakhir",
+   "read_only": 1
+  },
+  {
+   "description": "Otomatis dari waktu import Excel. Jika upload terlambat, dibatasi estimasi: (jam daftar pasien pertama atau jam daftar pasien terakhir, mana yang lebih akhir) + 1 jam + 6 menit x jumlah pasien.",
    "fieldname": "waktu_selesai_praktik",
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Dokter",
@@ -171,7 +179,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 01:10:00.000000",
+ "modified": "2027-01-02 02:45:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

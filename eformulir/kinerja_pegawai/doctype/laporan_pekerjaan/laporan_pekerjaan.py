@@ -43,20 +43,33 @@ def baris_lengkap(erm, billing, bukti_tindakan):
 	return not hitung_kekurangan(erm, billing, bukti_tindakan)
 
 
-def estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien):
-	"""Jam mulai praktik = jam daftar pasien pertama + 1 jam; selesai = mulai + 6 menit per pasien."""
-	if not waktu_mulai_pelayanan:
+def estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien, waktu_daftar_terakhir=None):
+	"""Estimasi selesai dokter.
+
+	Acuan = jam daftar pasien pertama atau jam daftar pasien terakhir, mana yang lebih akhir
+	(pasien bisa mendaftar pagi untuk terapi/pemeriksaan penunjang meskipun dokter praktik
+	sore). Mulai praktik = acuan + 1 jam; selesai = mulai praktik + 6 menit per pasien.
+	"""
+	dasar = None
+	if waktu_mulai_pelayanan:
+		dasar = get_datetime(waktu_mulai_pelayanan)
+	if waktu_daftar_terakhir:
+		terakhir = get_datetime(waktu_daftar_terakhir)
+		dasar = max(dasar, terakhir) if dasar else terakhir
+	if not dasar:
 		return None
 	return add_to_date(
-		get_datetime(waktu_mulai_pelayanan),
+		dasar,
 		hours=JEDA_PRAKTIK_JAM,
 		minutes=MENIT_PER_PASIEN * int(jumlah_pasien or 0),
 	)
 
 
-def hitung_waktu_selesai_dokter(waktu_import, waktu_mulai_pelayanan, jumlah_pasien):
+def hitung_waktu_selesai_dokter(
+	waktu_import, waktu_mulai_pelayanan, jumlah_pasien, waktu_daftar_terakhir=None
+):
 	"""Waktu selesai dokter dari waktu import Excel; jika upload terlambat, pakai estimasi."""
-	perkiraan = estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien)
+	perkiraan = estimasi_selesai_dokter(waktu_mulai_pelayanan, jumlah_pasien, waktu_daftar_terakhir)
 	if not waktu_import:
 		return perkiraan
 	if not perkiraan:
@@ -97,7 +110,10 @@ class LaporanPekerjaan(Document):
 	def hitung_status(self):
 		sekarang = now_datetime()
 		self.waktu_selesai_praktik = hitung_waktu_selesai_dokter(
-			self.waktu_import, self.waktu_mulai_pelayanan, len(self.pasien or [])
+			self.waktu_import,
+			self.waktu_mulai_pelayanan,
+			len(self.pasien or []),
+			self.waktu_daftar_terakhir,
 		)
 		self.batas_sla = (
 			add_to_date(self.waktu_selesai_praktik, hours=SLA_JAM) if self.waktu_selesai_praktik else None
@@ -367,6 +383,9 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	mulai_baru = get_datetime(pertama["waktu_daftar"])
 	if not doc.waktu_mulai_pelayanan or mulai_baru < get_datetime(doc.waktu_mulai_pelayanan):
 		doc.waktu_mulai_pelayanan = mulai_baru
+	terakhir_baru = max(get_datetime(baris["waktu_daftar"]) for baris in dipilih)
+	if not doc.waktu_daftar_terakhir or terakhir_baru > get_datetime(doc.waktu_daftar_terakhir):
+		doc.waktu_daftar_terakhir = terakhir_baru
 	if doc.is_new():
 		doc.insert()
 	else:

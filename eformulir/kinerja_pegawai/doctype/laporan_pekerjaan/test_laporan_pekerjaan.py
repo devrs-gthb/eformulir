@@ -109,7 +109,40 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		)
 		self.assertEqual(hitung_waktu_selesai_dokter(import_terlambat, None, 8), import_terlambat)
 
+		# dokter praktik sore: pasien pertama mendaftar pagi untuk terapi, pasien terakhir 15.00
+		terakhir = get_datetime("2027-01-01 15:00:00")
+		self.assertEqual(
+			estimasi_selesai_dokter(mulai, 8, terakhir), get_datetime("2027-01-01 16:48:00")
+		)
+		self.assertEqual(
+			estimasi_selesai_dokter(mulai, 8, get_datetime("2027-01-01 07:30:00")),
+			get_datetime("2027-01-01 09:18:00"),
+		)
+		self.assertEqual(
+			hitung_waktu_selesai_dokter(import_terlambat, mulai, 8, terakhir),
+			import_terlambat,
+		)
+		import_sore = get_datetime("2027-01-01 17:00:00")
+		self.assertEqual(
+			hitung_waktu_selesai_dokter(import_sore, mulai, 8, terakhir),
+			get_datetime("2027-01-01 16:48:00"),
+		)
+		self.assertEqual(
+			hitung_waktu_selesai_dokter(import_sore, mulai, 8, get_datetime("2027-01-01 14:00:00")),
+			get_datetime("2027-01-01 15:48:00"),
+		)
+
 		baris = [{"no_rm": f"RM-{i:03d}", "nama_pasien": f"Pasien {i}"} for i in range(8)]
+
+		doc_sore = self._buat(
+			waktu_import=import_sore,
+			waktu_mulai_pelayanan=mulai,
+			waktu_daftar_terakhir=terakhir,
+			baris=baris,
+		)
+		self.assertEqual(doc_sore.waktu_selesai_praktik, get_datetime("2027-01-01 16:48:00"))
+		self.assertEqual(doc_sore.batas_sla, get_datetime("2027-01-01 18:48:00"))
+
 		doc = self._buat(
 			waktu_import=import_terlambat,
 			waktu_mulai_pelayanan=mulai,
@@ -208,6 +241,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertTrue(parent_meta.get_field("status_pekerjaan").read_only)
 		self.assertTrue(parent_meta.get_field("status_sla").read_only)
 		self.assertTrue(parent_meta.get_field("waktu_mulai_pelayanan").read_only)
+		self.assertTrue(parent_meta.get_field("waktu_daftar_terakhir").read_only)
 		self.assertTrue(parent_meta.get_field("waktu_selesai_praktik").read_only)
 		self.assertTrue(parent_meta.get_field("batas_sla").read_only)
 		self.assertTrue(pasien_meta.get_field("status").read_only)
