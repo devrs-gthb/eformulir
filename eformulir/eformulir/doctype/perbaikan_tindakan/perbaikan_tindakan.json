@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.113193",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "jenis_tindakan",
+  "uraian_tindakan",
+  "penanggung_jawab",
+  "nama_penanggung_jawab",
+  "tanggal_target",
+  "tanggal_realisasi",
+  "status",
+  "hasil",
+  "bukti",
+  "catatan"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "default": "Korektif",
+   "fieldname": "jenis_tindakan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Jenis",
+   "options": "\nKorektif\nPreventif\nPeningkatan (Opportunity)"
+  },
+  {
+   "columns": 6,
+   "fieldname": "uraian_tindakan",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Uraian Tindakan",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "penanggung_jawab",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Penanggung Jawab",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "penanggung_jawab.employee_name",
+   "fieldname": "nama_penanggung_jawab",
+   "fieldtype": "Data",
+   "label": "Nama Penanggung Jawab",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "tanggal_target",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Target Selesai"
+  },
+  {
+   "fieldname": "tanggal_realisasi",
+   "fieldtype": "Date",
+   "label": "Tanggal Realisasi"
+  },
+  {
+   "columns": 3,
+   "default": "Belum Dilaksanakan",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nBelum Dilaksanakan\nSedang Dilaksanakan\nSelesai\nTidak Dilanjutkan"
+  },
+  {
+   "fieldname": "hasil",
+   "fieldtype": "Small Text",
+   "label": "Hasil Pelaksanaan"
+  },
+  {
+   "fieldname": "bukti",
+   "fieldtype": "Attach",
+   "label": "Bukti Pelaksanaan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.113193",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Perbaikan Tindakan",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

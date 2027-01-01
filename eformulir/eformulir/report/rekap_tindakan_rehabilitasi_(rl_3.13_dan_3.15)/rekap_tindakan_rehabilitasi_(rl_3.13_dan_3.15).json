@@ -1,0 +1,47 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.131029",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Dari Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Sampai Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-03 10:37:23.498668",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rekap Tindakan Rehabilitasi (RL 3.13 dan 3.15)",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Uji Appointment Rehabilitasi Medik",
+ "report_name": "Rekap Tindakan Rehabilitasi (RL 3.13 dan 3.15)",
+ "report_script": "# Rekap Tindakan Rehabilitasi Medik sesuai RL 3.13 dan RL 3.15 (Kesehatan Jiwa)\n# Satu baris = satu kode tindakan: berapa kali dikerjakan, pada berapa kunjungan\n# dan berapa pasien. Kode KJ.x berasal dari RL 3.15, sisanya RL 3.13.\n\nf = filters or {}\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\nsampai = frappe.utils.getdate(f.get(\"to_date\") or hari_ini)\nif f.get(\"from_date\"):\n\tdari = frappe.utils.getdate(f.get(\"from_date\"))\nelse:\n\tdari = frappe.utils.get_first_day(sampai)\n\nkelompok_kode = {\n\t\"1\": \"Medis\", \"2\": \"Fisioterapi\", \"3\": \"Okupasiterapi\", \"4\": \"Terapi Wicara\",\n\t\"5\": \"Psikologi\", \"6\": \"Sosial Medik\", \"7\": \"Ortotik Prostetik\", \"KJ\": \"Kesehatan Jiwa\",\n}\n\nkunjungan = frappe.get_list(\n\t\"Uji Appointment Rehabilitasi Medik\",\n\tfields=[\"name\", \"data_pasien\", \"tanggal_kunjungan\"],\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(dari)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(sampai)],\n\t\t[\"status_reservasi\", \"not in\", [\"Cancelled\", \"Abandoned\"]],\n\t\t[\"data_pasien\", \"!=\", \"\"],\n\t],\n\tlimit=0,\n)\n\npeta = {}\ntotal_tindakan = 0\nfor r in kunjungan:\n\tdoc = frappe.get_doc(\"Uji Appointment Rehabilitasi Medik\", r[\"name\"])\n\tfor b in (doc.get(\"detail_terapi\") or []):\n\t\tteks = str(b.nama_tindakan or \"\").strip()\n\t\tif not teks:\n\t\t\tcontinue\n\t\tkode = teks.split(\" \")[0]\n\t\td = peta.get(kode)\n\t\tif not d:\n\t\t\td = {\"kode\": kode, \"tindakan\": teks, \"jumlah\": 0, \"kunjungan\": {}, \"pasien\": {}}\n\t\t\tpeta[kode] = d\n\t\td[\"jumlah\"] = d[\"jumlah\"] + 1\n\t\td[\"kunjungan\"][r[\"name\"]] = 1\n\t\td[\"pasien\"][r[\"data_pasien\"]] = 1\n\t\ttotal_tindakan = total_tindakan + 1\n\nbaris = []\nsemua_pasien = {}\njumlah_kunjungan = 0\nfor kode in peta:\n\td = peta[kode]\n\tawalan = d[\"kode\"].split(\".\")[0]\n\tbaris.append({\n\t\t\"kode\": d[\"kode\"],\n\t\t\"tindakan\": d[\"tindakan\"],\n\t\t\"kelompok\": kelompok_kode.get(awalan, \"Lain-lain\"),\n\t\t\"jumlah\": d[\"jumlah\"],\n\t\t\"kunjungan\": len(d[\"kunjungan\"]),\n\t\t\"pasien\": len(d[\"pasien\"]),\n\t})\n\tfor p in d[\"pasien\"]:\n\t\tsemua_pasien[p] = 1\n\nbaris = sorted(baris, key=lambda x: (-x[\"jumlah\"], x[\"tindakan\"] or \"\"))\nfor b in baris:\n\tjumlah_kunjungan = jumlah_kunjungan + b[\"kunjungan\"]\n\ncolumns = [\n\t{\"label\": \"Kelompok\", \"fieldname\": \"kelompok\", \"fieldtype\": \"Data\", \"width\": 130},\n\t{\"label\": \"Kode\", \"fieldname\": \"kode\", \"fieldtype\": \"Data\", \"width\": 70},\n\t{\"label\": \"Tindakan\", \"fieldname\": \"tindakan\", \"fieldtype\": \"Data\", \"width\": 280},\n\t{\"label\": \"Jumlah Tindakan\", \"fieldname\": \"jumlah\", \"fieldtype\": \"Int\", \"width\": 110},\n\t{\"label\": \"Jumlah Kunjungan\", \"fieldname\": \"kunjungan\", \"fieldtype\": \"Int\", \"width\": 115},\n\t{\"label\": \"Jumlah Pasien\", \"fieldname\": \"pasien\", \"fieldtype\": \"Int\", \"width\": 105},\n]\n\natas = baris[:10]\nchart = {\n\t\"data\": {\n\t\t\"labels\": [b[\"kode\"] for b in atas],\n\t\t\"datasets\": [{\"name\": \"Jumlah Tindakan\", \"values\": [b[\"jumlah\"] for b in atas]}],\n\t},\n\t\"type\": \"bar\",\n}\n\nreport_summary = [\n\t{\"label\": \"Total Tindakan\", \"value\": total_tindakan, \"datatype\": \"Int\"},\n\t{\"label\": \"Jenis Tindakan\", \"value\": len(baris), \"datatype\": \"Int\"},\n\t{\"label\": \"Pasien Unik\", \"value\": len(semua_pasien), \"datatype\": \"Int\"},\n\t{\"label\": \"Kunjungan\", \"value\": len(kunjungan), \"datatype\": \"Int\"},\n\t{\"label\": \"Periode\", \"value\": str(dari) + \" s/d \" + str(sampai), \"datatype\": \"Data\"},\n]\n\ndata = [columns, baris, None, chart, report_summary, 0]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

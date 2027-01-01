@@ -1,0 +1,62 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.083404",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Dari Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Sampai Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "30",
+   "fieldname": "ambang_hari",
+   "fieldtype": "Int",
+   "label": "Ambang Drop Out (hari)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "hanya_bermasalah",
+   "fieldtype": "Check",
+   "label": "Hanya Sesi Bermasalah",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-03 10:49:06.456563",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Mutu per Sesi Terapi Rehabilitasi",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Uji Appointment Rehabilitasi Medik",
+ "report_name": "Mutu per Sesi Terapi Rehabilitasi",
+ "report_script": "# Mutu per Sesi Terapi Rehabilitasi\n# Satu baris = satu sesi (appointment). Menampilkan kehadiran sesi, kesalahan\n# tindakan pada sesi itu, dan status programnya (drop out / selesai / berjalan).\n# Kehadiran memakai Status Reservasi: Abandoned = tidak hadir, Cancelled = batal.\n\nf = filters or {}\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\nsampai = frappe.utils.getdate(f.get(\"to_date\") or hari_ini)\nif f.get(\"from_date\"):\n\tdari = frappe.utils.getdate(f.get(\"from_date\"))\nelse:\n\tdari = frappe.utils.get_first_day(sampai)\nambang = frappe.utils.cint(f.get(\"ambang_hari\") or 30)\nif ambang <= 0:\n\tambang = 30\nhanya_bermasalah = frappe.utils.cint(f.get(\"hanya_bermasalah\") or 0)\n\nkolom_sesi = [\"name\", \"data_pasien\", \"nama_pasien\", \"tanggal_kunjungan\", \"kode_program\",\n\t\"sesi_program\", \"program_target_sesi\", \"program_selesai\", \"status_reservasi\",\n\t\"kesalahan_tindakan\", \"jenis_kesalahan\", \"program_tindakan\", \"ringkasan_service\"]\n\nsesi = frappe.get_list(\n\t\"Uji Appointment Rehabilitasi Medik\",\n\tfields=kolom_sesi,\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(dari)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(sampai)],\n\t\t[\"data_pasien\", \"!=\", \"\"],\n\t],\n\torder_by=\"tanggal_kunjungan asc\",\n\tlimit=0,\n)\n\n# hitung status program dari seluruh sesi pasien\npasien_list = []\nfor r in sesi:\n\tif r[\"data_pasien\"] not in pasien_list:\n\t\tpasien_list.append(r[\"data_pasien\"])\n\nsemua = []\nif pasien_list:\n\tsemua = frappe.get_list(\n\t\t\"Uji Appointment Rehabilitasi Medik\",\n\t\tfields=[\"name\", \"data_pasien\", \"tanggal_kunjungan\", \"kode_program\", \"program_target_sesi\",\n\t\t\t\"program_selesai\", \"status_reservasi\"],\n\t\tfilters=[[\"data_pasien\", \"in\", pasien_list]],\n\t\tlimit=0,\n\t)\n\nprogram = {}\nfor r in semua:\n\tkunci = r[\"kode_program\"] or (\"TANPA|\" + str(r[\"data_pasien\"]))\n\tp = program.get(kunci)\n\tif not p:\n\t\tp = {\"target\": 0, \"selesai\": 0, \"hadir\": {}, \"tanggal\": [], \"berikut\": \"\"}\n\t\tprogram[kunci] = p\n\tif frappe.utils.cint(r[\"program_target_sesi\"]) > p[\"target\"]:\n\t\tp[\"target\"] = frappe.utils.cint(r[\"program_target_sesi\"])\n\tif frappe.utils.cint(r[\"program_selesai\"]):\n\t\tp[\"selesai\"] = 1\n\ttgl = frappe.utils.getdate(r[\"tanggal_kunjungan\"])\n\tstatus_res = r[\"status_reservasi\"] or \"\"\n\tp[\"tanggal\"].append(tgl)\n\tif str(tgl) <= str(hari_ini) and status_res not in (\"Abandoned\", \"Cancelled\"):\n\t\tp[\"hadir\"][str(tgl)] = 1\n\tif str(tgl) > str(hari_ini) and status_res not in (\"Abandoned\", \"Cancelled\"):\n\t\tif not p[\"berikut\"] or tgl < p[\"berikut\"]:\n\t\t\tp[\"berikut\"] = tgl\n\nstatus_program = {}\nfor kunci in program:\n\tp = program[kunci]\n\thadir = len(p[\"hadir\"])\n\ttanggal = sorted(p[\"tanggal\"])\n\tterakhir = tanggal[len(tanggal) - 1] if tanggal else \"\"\n\tjarak = 0\n\tif terakhir:\n\t\tjarak = frappe.utils.date_diff(hari_ini, terakhir)\n\t\tif jarak < 0:\n\t\t\tjarak = 0\n\ttuntas = 1 if (p[\"selesai\"] or (p[\"target\"] and hadir >= p[\"target\"])) else 0\n\tif tuntas:\n\t\tstatus_program[kunci] = \"Selesai\"\n\telif p[\"berikut\"]:\n\t\tstatus_program[kunci] = \"Berjalan\"\n\telif p[\"target\"] and hadir < p[\"target\"] and jarak >= ambang:\n\t\tstatus_program[kunci] = \"Drop Out\"\n\telse:\n\t\tstatus_program[kunci] = \"Berjalan\"\n\nbaris = []\nhitung = {\"Hadir\": 0, \"Tidak Hadir\": 0, \"Batal\": 0}\njumlah_kesalahan = 0\nprogram_do = {}\nfor r in sesi:\n\tkunci = r[\"kode_program\"] or (\"TANPA|\" + str(r[\"data_pasien\"]))\n\tstatus_res = r[\"status_reservasi\"] or \"\"\n\tif status_res == \"Abandoned\":\n\t\tkehadiran = \"Tidak Hadir\"\n\telif status_res == \"Cancelled\":\n\t\tkehadiran = \"Batal\"\n\telse:\n\t\tkehadiran = \"Hadir\"\n\tada_kesalahan = frappe.utils.cint(r[\"kesalahan_tindakan\"])\n\n\thitung[kehadiran] = hitung.get(kehadiran, 0) + 1\n\tif ada_kesalahan:\n\t\tjumlah_kesalahan = jumlah_kesalahan + 1\n\tstatus_p = status_program.get(kunci, \"Berjalan\")\n\tif status_p == \"Drop Out\":\n\t\tprogram_do[kunci] = 1\n\n\tif hanya_bermasalah and kehadiran == \"Hadir\" and not ada_kesalahan:\n\t\tcontinue\n\n\tbaris.append({\n\t\t\"tanggal\": str(frappe.utils.getdate(r[\"tanggal_kunjungan\"])),\n\t\t\"pasien\": r[\"data_pasien\"],\n\t\t\"nama\": r[\"nama_pasien\"] or \"\",\n\t\t\"sesi\": frappe.utils.cint(r[\"sesi_program\"]),\n\t\t\"target\": frappe.utils.cint(r[\"program_target_sesi\"]),\n\t\t\"terapi\": r[\"program_tindakan\"] or \"\",\n\t\t\"layanan\": r[\"ringkasan_service\"] or \"\",\n\t\t\"kehadiran\": kehadiran,\n\t\t\"kesalahan\": ada_kesalahan,\n\t\t\"jenis_kesalahan\": r[\"jenis_kesalahan\"] or \"\",\n\t\t\"status_program\": status_p,\n\t})\n\ncolumns = [\n\t{\"label\": \"Tanggal\", \"fieldname\": \"tanggal\", \"fieldtype\": \"Date\", \"width\": 105},\n\t{\"label\": \"Pasien\", \"fieldname\": \"pasien\", \"fieldtype\": \"Link\", \"options\": \"Data Pasien\", \"width\": 130},\n\t{\"label\": \"Nama Pasien\", \"fieldname\": \"nama\", \"fieldtype\": \"Data\", \"width\": 200},\n\t{\"label\": \"Sesi Ke\", \"fieldname\": \"sesi\", \"fieldtype\": \"Int\", \"width\": 75},\n\t{\"label\": \"Target Sesi\", \"fieldname\": \"target\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Terapi (SIRS)\", \"fieldname\": \"terapi\", \"fieldtype\": \"Data\", \"width\": 170},\n\t{\"label\": \"Layanan\", \"fieldname\": \"layanan\", \"fieldtype\": \"Data\", \"width\": 150},\n\t{\"label\": \"Kehadiran\", \"fieldname\": \"kehadiran\", \"fieldtype\": \"Data\", \"width\": 100},\n\t{\"label\": \"Kesalahan Tindakan\", \"fieldname\": \"kesalahan\", \"fieldtype\": \"Check\", \"width\": 115},\n\t{\"label\": \"Jenis Kesalahan\", \"fieldname\": \"jenis_kesalahan\", \"fieldtype\": \"Data\", \"width\": 190},\n\t{\"label\": \"Status Program\", \"fieldname\": \"status_program\", \"fieldtype\": \"Data\", \"width\": 120},\n]\n\nchart = {\n\t\"data\": {\n\t\t\"labels\": [\"Hadir\", \"Tidak Hadir\", \"Batal\", \"Kesalahan Tindakan\"],\n\t\t\"datasets\": [{\"name\": \"Sesi\", \"values\": [hitung.get(\"Hadir\", 0), hitung.get(\"Tidak Hadir\", 0),\n\t\t\thitung.get(\"Batal\", 0), jumlah_kesalahan]}],\n\t},\n\t\"type\": \"bar\",\n}\n\nreport_summary = [\n\t{\"label\": \"Jumlah Sesi\", \"value\": len(sesi), \"datatype\": \"Int\"},\n\t{\"label\": \"Hadir\", \"value\": hitung.get(\"Hadir\", 0), \"datatype\": \"Int\"},\n\t{\"label\": \"Tidak Hadir\", \"value\": hitung.get(\"Tidak Hadir\", 0), \"datatype\": \"Int\"},\n\t{\"label\": \"Sesi dengan Kesalahan Tindakan\", \"value\": jumlah_kesalahan, \"datatype\": \"Int\"},\n\t{\"label\": \"Program Drop Out\", \"value\": len(program_do), \"datatype\": \"Int\"},\n\t{\"label\": \"Periode\", \"value\": str(dari) + \" s/d \" + str(sampai), \"datatype\": \"Data\"},\n]\n\ndata = [columns, baris, None, chart, report_summary, 0]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

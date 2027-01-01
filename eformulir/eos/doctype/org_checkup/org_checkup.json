@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "ORG-CHECK-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:34.209312",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vision_section",
+  "org_checkup_q1",
+  "org_checkup_q2",
+  "org_checkup_q3",
+  "org_checkup_q4",
+  "org_checkup_q5",
+  "org_checkup_q6",
+  "org_checkup_q7",
+  "people_section",
+  "org_checkup_q8",
+  "org_checkup_q9",
+  "org_checkup_q10",
+  "org_checkup_q11",
+  "traction_section",
+  "org_checkup_q12",
+  "org_checkup_q13",
+  "org_checkup_q14",
+  "org_checkup_q15",
+  "process_section",
+  "org_checkup_q16",
+  "org_checkup_q17",
+  "data_section",
+  "org_checkup_q18",
+  "org_checkup_q19",
+  "org_checkup_q20"
+ ],
+ "fields": [
+  {
+   "fieldname": "vision_section",
+   "fieldtype": "Section Break",
+   "label": "Vision"
+  },
+  {
+   "description": "This measures clarity of your company vision and core values.",
+   "fieldname": "org_checkup_q1",
+   "fieldtype": "Rating",
+   "label": "Does everyone in your organization clearly understand where you are going as a company and what you stand for?"
+  },
+  {
+   "description": "Your long-term vision should inspire and motivate your team.",
+   "fieldname": "org_checkup_q2",
+   "fieldtype": "Rating",
+   "label": "Do you have a clear, specific, and measurable 10-year target that creates excitement and energy?"
+  },
+  {
+   "description": "Core values should guide decision-making at every level.",
+   "fieldname": "org_checkup_q3",
+   "fieldtype": "Rating",
+   "label": "Are your core values clearly defined and truly lived by everyone in the organization?"
+  },
+  {
+   "description": "Everyone should know what business you are really in.",
+   "fieldname": "org_checkup_q4",
+   "fieldtype": "Rating",
+   "label": "Is your core focus (sweet spot) clearly defined and consistently communicated?"
+  },
+  {
+   "description": "Your medium-term vision should provide clear direction.",
+   "fieldname": "org_checkup_q5",
+   "fieldtype": "Rating",
+   "label": "Do you have a clear 3-year picture that is specific, measurable, and achievable?"
+  },
+  {
+   "description": "Annual planning should translate vision into actionable goals.",
+   "fieldname": "org_checkup_q6",
+   "fieldtype": "Rating",
+   "label": "Do you have a clear 1-year plan with specific, measurable priorities?"
+  },
+  {
+   "description": "Quarterly execution drives progress toward annual goals.",
+   "fieldname": "org_checkup_q7",
+   "fieldtype": "Rating",
+   "label": "Do you have clear 90-day priorities (Rocks) that everyone knows and are consistently achieved?"
+  },
+  {
+   "fieldname": "people_section",
+   "fieldtype": "Section Break",
+   "label": "People"
+  },
+  {
+   "description": "Right people share your values; right seats means they have the capacity and capability",
+   "fieldname": "org_checkup_q8",
+   "fieldtype": "Rating",
+   "label": "Do you have the right people in the right seats throughout your organization?"
+  },
+  {
+   "description": "Alignment and performance are key indicators of organizational health.",
+   "fieldname": "org_checkup_q9",
+   "fieldtype": "Rating",
+   "label": "Are all of your people rowing in the same direction and performing well?"
+  },
+  {
+   "description": "Everyone should know exactly what is expected of them.",
+   "fieldname": "org_checkup_q10",
+   "fieldtype": "Rating",
+   "label": "Does everyone have clearly defined roles and responsibilities?"
+  },
+  {
+   "description": "A healthy organization surfaces and solves problems quickly.",
+   "fieldname": "org_checkup_q11",
+   "fieldtype": "Rating",
+   "label": "Are issues regularly identified, discussed, and solved at every level?"
+  },
+  {
+   "fieldname": "traction_section",
+   "fieldtype": "Section Break",
+   "label": "Traction"
+  },
+  {
+   "description": "Regular, productive meetings drive accountability and progress.",
+   "fieldname": "org_checkup_q12",
+   "fieldtype": "Rating",
+   "label": "Do you have an effective meeting pulse at all levels in your organization?"
+  },
+  {
+   "description": "Focus and execution on key priorities drives results.",
+   "fieldname": "org_checkup_q13",
+   "fieldtype": "Rating",
+   "label": "Do you have clear priorities that everyone knows and are consistently achieved?"
+  },
+  {
+   "description": "What gets measured gets managed and improved.",
+   "fieldname": "org_checkup_q14",
+   "fieldtype": "Rating",
+   "label": "Do you have a consistent way of measuring and tracking progress?"
+  },
+  {
+   "description": "Effective problem-solving prevents issues from recurring.",
+   "fieldname": "org_checkup_q15",
+   "fieldtype": "Rating",
+   "label": "Do you consistently solve problems and remove obstacles?"
+  },
+  {
+   "fieldname": "process_section",
+   "fieldtype": "Section Break",
+   "label": "Process"
+  },
+  {
+   "description": "Systematized processes create consistency and scalability.",
+   "fieldname": "org_checkup_q16",
+   "fieldtype": "Rating",
+   "label": "Do you have documented core processes that are consistently followed?"
+  },
+  {
+   "description": "Standardized operations enable predictable results.",
+   "fieldname": "org_checkup_q17",
+   "fieldtype": "Rating",
+   "label": "Do you have a consistent way of doing business that everyone follows?"
+  },
+  {
+   "fieldname": "data_section",
+   "fieldtype": "Section Break",
+   "label": "Data"
+  },
+  {
+   "description": "Key metrics should provide early warning signals about your business health.",
+   "fieldname": "org_checkup_q18",
+   "fieldtype": "Rating",
+   "label": "Do you have a handful of numbers that give you an absolute pulse on your business?"
+  },
+  {
+   "description": "Each person should own specific, measurable outcomes.",
+   "fieldname": "org_checkup_q19",
+   "fieldtype": "Rating",
+   "label": "Does everyone know their numbers and have clear accountability for results?"
+  },
+  {
+   "description": "Data should drive action, not just reporting.",
+   "fieldname": "org_checkup_q20",
+   "fieldtype": "Rating",
+   "label": "Are your numbers reviewed weekly and used to make better decisions?"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.209312",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "Org Checkup",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

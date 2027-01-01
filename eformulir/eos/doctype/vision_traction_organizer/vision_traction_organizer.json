@@ -1,0 +1,295 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:35.217489",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vision_tab",
+  "core_values_section",
+  "core_value",
+  "notes_for_your_core_values_speech",
+  "core_focus_section",
+  "purpose",
+  "passion",
+  "column_break_prid",
+  "niche",
+  "10_year_target_section",
+  "text_editor_uvwj",
+  "target_date",
+  "marketing_strategy_section",
+  "target_market",
+  "3_uniques",
+  "proven_process",
+  "guarantee",
+  "3_year_picture_section",
+  "what_does_it_look_like_column",
+  "future_date_3_years",
+  "goal_3_years",
+  "target_3_years",
+  "measureable",
+  "what_does_it_look_like",
+  "traction_tab",
+  "1_year_plan_section",
+  "future_date_1_year_plan",
+  "target_1_year_plan",
+  "goal_1_year_plan",
+  "measureables",
+  "goal_for_the_year",
+  "rocks_section",
+  "rocks_future_date",
+  "rock_vto_target",
+  "goal_vto_rocks",
+  "rock_measureable",
+  "issues_section",
+  "issues"
+ ],
+ "fields": [
+  {
+   "fieldname": "vision_tab",
+   "fieldtype": "Tab Break",
+   "label": "Vision"
+  },
+  {
+   "fieldname": "core_values_section",
+   "fieldtype": "Section Break",
+   "label": "Core Values"
+  },
+  {
+   "description": "Define 3-7 timeless guiding principles that define who you are and how you operate. Core Values are not aspirational; they are the behaviors you will hire by, fire by, review by, reward by, and recognize by.",
+   "fieldname": "core_value",
+   "fieldtype": "Table",
+   "label": "Core Value",
+   "options": "VTO - Core Values"
+  },
+  {
+   "description": "What stories or examples bring these Core Values to life?",
+   "fieldname": "notes_for_your_core_values_speech",
+   "fieldtype": "Small Text",
+   "label": "Notes for your Core Values speech"
+  },
+  {
+   "description": "Name the company's purpose (why you exist) and your niche (what you do better than anyone). Core Focus is the filter that says no to work that pulls you off course.",
+   "fieldname": "core_focus_section",
+   "fieldtype": "Section Break",
+   "label": "Core Focus"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "\nPurpose\nCause\nPassion"
+  },
+  {
+   "fieldname": "passion",
+   "fieldtype": "Small Text",
+   "label": "Passion"
+  },
+  {
+   "fieldname": "column_break_prid",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "niche",
+   "fieldtype": "Small Text",
+   "label": "Niche"
+  },
+  {
+   "description": "A single long-range goal big enough to pull every decision in one direction. EOS calls this the BHAG: audacious enough to require courage, specific enough to know if you missed.",
+   "fieldname": "10_year_target_section",
+   "fieldtype": "Section Break",
+   "label": "10 Year Target"
+  },
+  {
+   "description": "Where will Your Company be in 10 years?",
+   "fieldname": "text_editor_uvwj",
+   "fieldtype": "Text Editor",
+   "label": "10 Year Target"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date"
+  },
+  {
+   "fieldname": "marketing_strategy_section",
+   "fieldtype": "Section Break",
+   "label": "Marketing Strategy"
+  },
+  {
+   "description": "Who is Your Company's ideal customer?",
+   "fieldname": "target_market",
+   "fieldtype": "Small Text",
+   "label": "Target Market"
+  },
+  {
+   "description": "A way Your Company stands apart from competitors",
+   "fieldname": "3_uniques",
+   "fieldtype": "Table",
+   "label": "3 Uniques",
+   "options": "VTO - 3 Uniques"
+  },
+  {
+   "description": "How does Your Company consistently deliver?",
+   "fieldname": "proven_process",
+   "fieldtype": "Small Text",
+   "label": "Proven Process"
+  },
+  {
+   "description": "What does Your Company promise every customer?",
+   "fieldname": "guarantee",
+   "fieldtype": "Small Text",
+   "label": "Guarantee"
+  },
+  {
+   "description": "Set a date, the numbers you expect, and what the company looks like when everything's working. Numbers anchor it; the picture makes people want it.",
+   "fieldname": "3_year_picture_section",
+   "fieldtype": "Section Break",
+   "label": "3 Year Picture"
+  },
+  {
+   "fieldname": "what_does_it_look_like_column",
+   "fieldtype": "Column Break",
+   "label": "What does it look like?"
+  },
+  {
+   "fieldname": "future_date_3_years",
+   "fieldtype": "Date",
+   "label": "Future Date"
+  },
+  {
+   "fieldname": "goal_3_years",
+   "fieldtype": "Data",
+   "label": "Goal",
+   "placeholder": "Revenue"
+  },
+  {
+   "fieldname": "target_3_years",
+   "fieldtype": "Data",
+   "label": "Target",
+   "placeholder": "Profit"
+  },
+  {
+   "fieldname": "measureable",
+   "fieldtype": "Table",
+   "label": "Measureable",
+   "options": "VTO - Measureable 3 Year"
+  },
+  {
+   "description": "Something that will be true about Your Company in 3 years",
+   "fieldname": "what_does_it_look_like",
+   "fieldtype": "Small Text",
+   "label": "What does it look like?"
+  },
+  {
+   "fieldname": "traction_tab",
+   "fieldtype": "Tab Break",
+   "label": "Traction"
+  },
+  {
+   "description": "Pick a date, set revenue and profit targets, and define 3-7 goals to hit by then. Without it, leadership runs on instinct.",
+   "fieldname": "1_year_plan_section",
+   "fieldtype": "Section Break",
+   "label": "1 Year Plan"
+  },
+  {
+   "fieldname": "future_date_1_year_plan",
+   "fieldtype": "Date",
+   "label": "Future Date"
+  },
+  {
+   "fieldname": "target_1_year_plan",
+   "fieldtype": "Data",
+   "label": "Target",
+   "placeholder": "Revenue"
+  },
+  {
+   "fieldname": "goal_1_year_plan",
+   "fieldtype": "Data",
+   "label": "Goal",
+   "placeholder": "Profit"
+  },
+  {
+   "description": "A key metric Your Company tracks",
+   "fieldname": "measureables",
+   "fieldtype": "Table",
+   "label": "Measureables",
+   "options": "VTO - Measureable 1 Year"
+  },
+  {
+   "description": "A priority you must hit this year",
+   "fieldname": "goal_for_the_year",
+   "fieldtype": "Table",
+   "label": "Goal for the Year",
+   "options": "VTO - Goal"
+  },
+  {
+   "fieldname": "rocks_section",
+   "fieldtype": "Section Break",
+   "label": "Rocks"
+  },
+  {
+   "fieldname": "rocks_future_date",
+   "fieldtype": "Date",
+   "label": "Future Date"
+  },
+  {
+   "fieldname": "rock_vto_target",
+   "fieldtype": "Data",
+   "label": "Target",
+   "placeholder": "Revenue"
+  },
+  {
+   "fieldname": "goal_vto_rocks",
+   "fieldtype": "Data",
+   "label": "Goal",
+   "placeholder": "Profit"
+  },
+  {
+   "fieldname": "rock_measureable",
+   "fieldtype": "Table",
+   "label": "Measureable",
+   "options": "VTO - Measureable Rocks"
+  },
+  {
+   "fieldname": "issues_section",
+   "fieldtype": "Section Break",
+   "label": "Issues"
+  },
+  {
+   "fieldname": "issues",
+   "fieldtype": "Table",
+   "label": "Issues",
+   "options": "VTO - Issues"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:35.217489",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "Vision Traction Organizer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:31.751532",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "hari",
+  "jam_umum_mulai",
+  "jam_umum_selesai",
+  "kolom_break_1",
+  "jam_hfis_mulai",
+  "jam_hfis_selesai",
+  "kolom_break_2",
+  "jam_by_app_mulai",
+  "jam_by_app_selesai",
+  "aktif",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "hari",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hari",
+   "options": "Senin\nSelasa\nRabu\nKamis\nJumat\nSabtu\nMinggu",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_umum_mulai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "UMUM Mulai"
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_umum_selesai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "UMUM Selesai"
+  },
+  {
+   "fieldname": "kolom_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_hfis_mulai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "HFIS Mulai"
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_hfis_selesai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "HFIS Selesai"
+  },
+  {
+   "fieldname": "kolom_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_by_app_mulai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "BY APP Mulai"
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_by_app_selesai",
+   "fieldtype": "Time",
+   "label": "BY APP Selesai"
+  },
+  {
+   "default": "1",
+   "fieldname": "aktif",
+   "fieldtype": "Check",
+   "label": "Aktif"
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Data",
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.751532",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Jadwal Praktik Slot",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

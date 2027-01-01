@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 20:14:31.915583",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "nama"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Petugas",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "nama",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.915583",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Laporan Petugas",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

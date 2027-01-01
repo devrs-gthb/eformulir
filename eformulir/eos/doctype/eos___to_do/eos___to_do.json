@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "EOS-TODO-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:31.685440",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "add_a_to_do_section",
+  "title_eos_todo",
+  "due_date_eos_todo",
+  "eos_todo_owner",
+  "column_break_paak",
+  "employee_eos_todo",
+  "notes_eos_todo"
+ ],
+ "fields": [
+  {
+   "description": "To-Dos are seven-day action items.\nThe items on this list are weekly commitments, 90% of which should drop off every week. No To-Do should remain on the list for longer than two weeks.",
+   "fieldname": "add_a_to_do_section",
+   "fieldtype": "Section Break",
+   "label": "Add a To-Do"
+  },
+  {
+   "fieldname": "title_eos_todo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "To Do"
+  },
+  {
+   "fieldname": "due_date_eos_todo",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "eos_todo_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_paak",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "eos_todo_owner.employee_name",
+   "fieldname": "employee_eos_todo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_eos_todo",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.685440",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - To-Do",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

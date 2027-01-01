@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "EOS-HDL-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:31.173214",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "add_a_headline_section",
+  "headline",
+  "headline_owner_eos",
+  "employee_name",
+  "column_break_fyrf",
+  "notes"
+ ],
+ "fields": [
+  {
+   "description": "Share news about customers and team members.\nImportant news about a customer, client, team member, or another important person. These are good FYIs for the meeting.",
+   "fieldname": "add_a_headline_section",
+   "fieldtype": "Section Break",
+   "label": " Add a Headline"
+  },
+  {
+   "fieldname": "headline",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Headline"
+  },
+  {
+   "fieldname": "headline_owner_eos",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "headline_owner_eos.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fyrf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Add more context about this headline",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.173214",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Headline",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

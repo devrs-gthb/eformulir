@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:31.501810",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "atendees",
+  "full_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "atendees",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Atendees",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "atendees.employee_name",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.501810",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Meeting Attendees",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

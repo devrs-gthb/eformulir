@@ -1,0 +1,63 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:24.996649",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Dari Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Sampai Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "30",
+   "fieldname": "ambang_hari",
+   "fieldtype": "Int",
+   "label": "Ambang Drop Out (hari)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "50",
+   "fieldname": "standar",
+   "fieldtype": "Float",
+   "label": "Standar (%)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-03 10:45:04.689400",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Angka Kejadian Drop Out Rehabilitasi Medik",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Uji Appointment Rehabilitasi Medik",
+ "report_name": "Angka Kejadian Drop Out Rehabilitasi Medik",
+ "report_script": "# Angka Kejadian Drop Out Pasien terhadap Pelayanan Rehabilitasi yang Direncanakan\n# Dasar: profil indikator mutu Kemenkes - IX. Rehabilitasi Medik (butir 1)\n# Denominator : seluruh pasien yang menjalani program rehabilitasi medik pada periode\n# Numerator   : pasien yang drop out, yaitu programnya tidak tuntas:\n#               jumlah sesi HADIR < Target Sesi, tidak ada jadwal berikutnya,\n#               dan sudah lewat ambang hari dari sesi terakhir.\n# Status Reservasi \"Abandoned\" = pasien tidak hadir, tidak dihitung terlaksana.\n# Program yang ditandai selesai, atau sesi hadir sudah mencapai target,\n# tidak dihitung drop out.\n\nf = filters or {}\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\n\nsampai = frappe.utils.getdate(f.get(\"to_date\") or hari_ini)\nif f.get(\"from_date\"):\n\tdari = frappe.utils.getdate(f.get(\"from_date\"))\nelse:\n\tdari = frappe.utils.get_first_day(frappe.utils.add_months(sampai, -2))\n\nambang = frappe.utils.cint(f.get(\"ambang_hari\") or 30)\nif ambang <= 0:\n\tambang = 30\nstandar = frappe.utils.flt(f.get(\"standar\") or 50)\n\nkunjungan = frappe.get_list(\n\t\"Uji Appointment Rehabilitasi Medik\",\n\tfields=[\"name\", \"data_pasien\", \"nama_pasien\", \"tanggal_kunjungan\", \"kode_program\",\n\t\t\"program_target_sesi\", \"program_selesai\", \"status_reservasi\", \"program_protokol\", \"program_tindakan\"],\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(dari)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(sampai)],\n\t\t[\"status_reservasi\", \"!=\", \"Cancelled\"],\n\t\t[\"data_pasien\", \"!=\", \"\"],\n\t],\n\tlimit=0,\n)\n\nprogram = {}\npasien_set = {}\npasien_nama = {}\nfor r in kunjungan:\n\tkunci = r[\"kode_program\"] or (\"TANPA|\" + str(r[\"data_pasien\"]))\n\tp = program.get(kunci)\n\tif not p:\n\t\tp = {\"kode\": r[\"kode_program\"] or \"\", \"pasien\": r[\"data_pasien\"], \"nama\": r[\"nama_pasien\"] or \"\",\n\t\t\t\"target\": 0, \"selesai\": 0, \"hadir\": {}, \"tidak_hadir\": 0, \"tanggal\": [],\n\t\t\t\"protokol\": \"\", \"terapi\": \"\"}\n\t\tprogram[kunci] = p\n\tif r[\"nama_pasien\"] and not p[\"nama\"]:\n\t\tp[\"nama\"] = r[\"nama_pasien\"]\n\tif frappe.utils.cint(r[\"program_target_sesi\"]) > p[\"target\"]:\n\t\tp[\"target\"] = frappe.utils.cint(r[\"program_target_sesi\"])\n\tif frappe.utils.cint(r[\"program_selesai\"]):\n\t\tp[\"selesai\"] = 1\n\tif r[\"program_protokol\"] and not p[\"protokol\"]:\n\t\tp[\"protokol\"] = r[\"program_protokol\"]\n\tif r[\"program_tindakan\"] and not p[\"terapi\"]:\n\t\tp[\"terapi\"] = r[\"program_tindakan\"]\n\n\ttgl = frappe.utils.getdate(r[\"tanggal_kunjungan\"])\n\t# Status Reservasi = Abandoned berarti pasien tidak hadir pada sesi itu\n\tstatus_res = r[\"status_reservasi\"] or \"\"\n\tif str(tgl) <= str(hari_ini):\n\t\tif status_res == \"Abandoned\":\n\t\t\tp[\"tidak_hadir\"] = p[\"tidak_hadir\"] + 1\n\t\telse:\n\t\t\tp[\"hadir\"][str(tgl)] = 1\n\tp[\"tanggal\"].append(tgl)\n\n\tpasien_set[r[\"data_pasien\"]] = 1\n\tpasien_nama[r[\"data_pasien\"]] = p[\"nama\"]\n\n# jadwal yang akan datang per program\nberikut = {}\nif pasien_set:\n\tdaftar_pasien = []\n\tfor p in pasien_set:\n\t\tdaftar_pasien.append(p)\n\tmendatang = frappe.get_list(\n\t\t\"Uji Appointment Rehabilitasi Medik\",\n\t\tfields=[\"data_pasien\", \"kode_program\", \"tanggal_kunjungan\"],\n\t\tfilters=[\n\t\t\t[\"data_pasien\", \"in\", daftar_pasien],\n\t\t\t[\"tanggal_kunjungan\", \">\", str(hari_ini)],\n\t\t\t[\"status_reservasi\", \"not in\", [\"Cancelled\", \"Abandoned\"]],\n\t\t],\n\t\tlimit=0,\n\t)\n\tfor r in mendatang:\n\t\tkunci = r[\"kode_program\"] or (\"TANPA|\" + str(r[\"data_pasien\"]))\n\t\tt = frappe.utils.getdate(r[\"tanggal_kunjungan\"])\n\t\tlama = berikut.get(kunci)\n\t\tif lama is None or t < lama:\n\t\t\tberikut[kunci] = t\n\npasien_drop = {}\nprogram_drop = 0\nprogram_selesai = 0\nbaris = []\nfor kunci in program:\n\tp = program[kunci]\n\thadir = len(p[\"hadir\"])\n\ttarget = p[\"target\"]\n\ttanggal = sorted(p[\"tanggal\"])\n\tterakhir = \"\"\n\tif tanggal:\n\t\tterakhir = tanggal[len(tanggal) - 1]\n\tjadwal = berikut.get(kunci)\n\tjarak = 0\n\tif terakhir:\n\t\tjarak = frappe.utils.date_diff(hari_ini, terakhir)\n\t\tif jarak < 0:\n\t\t\tjarak = 0\n\n\ttuntas = 0\n\tif p[\"selesai\"]:\n\t\ttuntas = 1\n\telif target and hadir >= target:\n\t\ttuntas = 1\n\n\tif tuntas:\n\t\tstatus = \"Program Selesai\"\n\t\tprogram_selesai = program_selesai + 1\n\telif jadwal:\n\t\tstatus = \"Masih Berjalan\"\n\telif target and hadir < target and jarak >= ambang:\n\t\tstatus = \"Drop Out\"\n\t\tprogram_drop = program_drop + 1\n\t\tpasien_drop[p[\"pasien\"]] = 1\n\telse:\n\t\tstatus = \"Masih Berjalan\"\n\n\tsisa = 0\n\tif target:\n\t\tsisa = target - hadir\n\t\tif sisa < 0:\n\t\t\tsisa = 0\n\n\tbaris.append({\n\t\t\"status\": status,\n\t\t\"pasien\": p[\"pasien\"],\n\t\t\"nama\": p[\"nama\"],\n\t\t\"kode_program\": p[\"kode\"],\n\t\t\"terapi\": p[\"terapi\"],\n\t\t\"target\": target,\n\t\t\"hadir\": hadir,\n\t\t\"tidak_hadir\": p[\"tidak_hadir\"],\n\t\t\"sisa\": sisa,\n\t\t\"mulai\": str(tanggal[0]) if tanggal else \"\",\n\t\t\"terakhir\": str(terakhir),\n\t\t\"jadwal\": str(jadwal) if jadwal else \"\",\n\t})\n\nbaris = sorted(baris, key=lambda x: (0 if x[\"status\"] == \"Drop Out\" else 1, x[\"nama\"] or \"\", x[\"mulai\"] or \"\"))\n\ndenominator = len(pasien_set)\nnumerator = len(pasien_drop)\nangka = 0\nif denominator:\n\tangka = round(frappe.utils.flt(numerator) * 100.0 / denominator, 2)\n\ncolumns = [\n\t{\"label\": \"Status Program\", \"fieldname\": \"status\", \"fieldtype\": \"Data\", \"width\": 145},\n\t{\"label\": \"Pasien\", \"fieldname\": \"pasien\", \"fieldtype\": \"Link\", \"options\": \"Data Pasien\", \"width\": 130},\n\t{\"label\": \"Nama Pasien\", \"fieldname\": \"nama\", \"fieldtype\": \"Data\", \"width\": 210},\n\t{\"label\": \"Terapi\", \"fieldname\": \"terapi\", \"fieldtype\": \"Data\", \"width\": 180},\n\t{\"label\": \"Target Sesi\", \"fieldname\": \"target\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Sesi Hadir\", \"fieldname\": \"hadir\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Tidak Hadir\", \"fieldname\": \"tidak_hadir\", \"fieldtype\": \"Int\", \"width\": 95},\n\t{\"label\": \"Sisa Sesi\", \"fieldname\": \"sisa\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Kunjungan Pertama\", \"fieldname\": \"mulai\", \"fieldtype\": \"Date\", \"width\": 115},\n\t{\"label\": \"Kunjungan Terakhir\", \"fieldname\": \"terakhir\", \"fieldtype\": \"Date\", \"width\": 115},\n\t{\"label\": \"Jadwal Berikutnya\", \"fieldname\": \"jadwal\", \"fieldtype\": \"Date\", \"width\": 115},\n]\n\nchart = {\n\t\"data\": {\n\t\t\"labels\": [\"Drop Out\", \"Tidak Drop Out\"],\n\t\t\"datasets\": [{\"name\": \"Pasien\", \"values\": [numerator, max(denominator - numerator, 0)]}],\n\t},\n\t\"type\": \"bar\",\n}\n\nreport_summary = [\n\t{\"label\": \"Denominator (Pasien Program)\", \"value\": denominator, \"datatype\": \"Int\"},\n\t{\"label\": \"Numerator (Pasien Drop Out)\", \"value\": numerator, \"datatype\": \"Int\"},\n\t{\"label\": \"Program Drop Out\", \"value\": program_drop, \"datatype\": \"Int\"},\n\t{\"label\": \"Program Selesai\", \"value\": program_selesai, \"datatype\": \"Int\"},\n\t{\"label\": \"Angka Kejadian Drop Out (%)\", \"value\": angka, \"datatype\": \"Float\",\n\t \"indicator\": \"Green\" if angka <= standar else \"Red\"},\n\t{\"label\": \"Standar (%)\", \"value\": standar, \"datatype\": \"Float\"},\n\t{\"label\": \"Ambang (hari)\", \"value\": ambang, \"datatype\": \"Int\"},\n\t{\"label\": \"Periode\", \"value\": str(dari) + \" s/d \" + str(sampai), \"datatype\": \"Data\"},\n]\n\ndata = [columns, baris, None, chart, report_summary, 0]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

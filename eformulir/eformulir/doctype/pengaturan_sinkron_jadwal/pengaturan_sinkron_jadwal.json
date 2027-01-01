@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 20:15:09.042846",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "aktif",
+  "token",
+  "bagian_info",
+  "url_sheet",
+  "kolom_break_1",
+  "waktu_terakhir",
+  "bagian_catatan",
+  "catatan_terakhir"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "aktif",
+   "fieldtype": "Check",
+   "label": "Sinkron Aktif"
+  },
+  {
+   "description": "Rahasia yang dipakai Google Apps Script untuk mengirim data. Jangan dibagikan.",
+   "fieldname": "token",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Token API",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bagian_info",
+   "fieldtype": "Section Break",
+   "label": "Informasi"
+  },
+  {
+   "fieldname": "url_sheet",
+   "fieldtype": "Data",
+   "label": "URL Google Sheet"
+  },
+  {
+   "fieldname": "kolom_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "waktu_terakhir",
+   "fieldtype": "Datetime",
+   "label": "Sinkron Terakhir",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_catatan",
+   "fieldtype": "Section Break",
+   "label": "Catatan Sinkron Terakhir"
+  },
+  {
+   "fieldname": "catatan_terakhir",
+   "fieldtype": "Small Text",
+   "label": "Catatan",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-24 16:30:37.332361",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Pengaturan Sinkron Jadwal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

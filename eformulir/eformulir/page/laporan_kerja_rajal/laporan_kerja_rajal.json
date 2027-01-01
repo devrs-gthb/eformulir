@@ -1,0 +1,31 @@
+{
+ "content": null,
+ "creation": "2027-01-01 20:19:25.285467",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "file",
+ "idx": 0,
+ "modified": "2026-12-31 09:00:00",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "laporan-kerja-rajal",
+ "owner": "Administrator",
+ "page_name": "laporan-kerja-rajal",
+ "roles": [
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "Koordinator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Laporan Hasil Kerja Rawat Jalan"
+}

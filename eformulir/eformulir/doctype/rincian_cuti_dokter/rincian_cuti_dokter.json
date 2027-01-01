@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.510798",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal",
+  "jam",
+  "kegiatan",
+  "status_kegiatan",
+  "kolom_break_1",
+  "waktu_eksekusi",
+  "petugas",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Jam"
+  },
+  {
+   "columns": 3,
+   "fieldname": "kegiatan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kegiatan",
+   "options": "Nonaktifkan Jadwal Praktik / Liburkan HFIS\nPengajuan HFIS",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Belum",
+   "fieldname": "status_kegiatan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Belum\nSudah\nDilewati"
+  },
+  {
+   "fieldname": "kolom_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "waktu_eksekusi",
+   "fieldtype": "Datetime",
+   "label": "Waktu Eksekusi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "label": "Petugas",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.510798",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rincian Cuti Dokter",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,79 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.255574",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Dari Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Sampai Tanggal",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "tindakan",
+   "fieldtype": "Data",
+   "label": "Terapi (mengandung)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "protokol",
+   "fieldtype": "Link",
+   "label": "Protokol",
+   "mandatory": 0,
+   "options": "Protokol Terapi Rehabilitasi",
+   "wildcard_filter": 0
+  },
+  {
+   "default": "Semua",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "mandatory": 0,
+   "options": "\nSemua\nBerjalan\nTarget Tercapai\nSelesai\nDrop Out",
+   "wildcard_filter": 0
+  },
+  {
+   "default": "30",
+   "fieldname": "ambang_hari",
+   "fieldtype": "Int",
+   "label": "Ambang Drop Out (hari)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-03 10:21:55.099169",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Tracking Program Terapi Rehabilitasi",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Uji Appointment Rehabilitasi Medik",
+ "report_name": "Tracking Program Terapi Rehabilitasi",
+ "report_script": "# Tracking Program Terapi Rehabilitasi Medik\n# Satu baris = satu program pasien (kode_program): protokol yang dijalani,\n# target sesi, sesi terlaksana, sisa sesi, dan status program.\n\nf = filters or {}\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\n\nsampai = frappe.utils.getdate(f.get(\"to_date\") or frappe.utils.add_months(hari_ini, 3))\ndari = frappe.utils.getdate(f.get(\"from_date\") or frappe.utils.add_months(hari_ini, -6))\nambang = frappe.utils.cint(f.get(\"ambang_hari\") or 30)\nif ambang <= 0:\n\tambang = 30\nsaring_status = str(f.get(\"status\") or \"Semua\").strip()\nsaring_protokol = str(f.get(\"protokol\") or \"\").strip()\nsaring_tindakan = str(f.get(\"tindakan\") or \"\").strip()\n\nrows = frappe.get_list(\n\t\"Uji Appointment Rehabilitasi Medik\",\n\tfields=[\"name\", \"data_pasien\", \"nama_pasien\", \"tanggal_kunjungan\", \"kode_program\",\n\t\t\"program_protokol\", \"program_tindakan\", \"program_target_sesi\", \"program_selesai\"],\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(dari)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(sampai)],\n\t\t[\"status_reservasi\", \"not in\", [\"Cancelled\", \"Abandoned\"]],\n\t\t[\"data_pasien\", \"!=\", \"\"],\n\t],\n\tlimit=0,\n)\n\nprogram = {}\nfor r in rows:\n\tkunci = r[\"kode_program\"] or (\"TANPA-KODE|\" + str(r[\"data_pasien\"]))\n\tp = program.get(kunci)\n\tif not p:\n\t\tp = {\"kode\": r[\"kode_program\"] or \"\", \"pasien\": r[\"data_pasien\"], \"nama\": r[\"nama_pasien\"] or \"\",\n\t\t\t\"protokol\": \"\", \"tindakan\": \"\", \"target\": 0, \"tanggal\": [], \"selesai\": 0, \"sesi_terakhir\": 0}\n\t\tprogram[kunci] = p\n\tif r[\"nama_pasien\"] and not p[\"nama\"]:\n\t\tp[\"nama\"] = r[\"nama_pasien\"]\n\tif r[\"program_protokol\"] and not p[\"protokol\"]:\n\t\tp[\"protokol\"] = r[\"program_protokol\"]\n\tif r[\"program_tindakan\"] and not p[\"tindakan\"]:\n\t\tp[\"tindakan\"] = r[\"program_tindakan\"]\n\tif frappe.utils.cint(r[\"program_target_sesi\"]) > p[\"target\"]:\n\t\tp[\"target\"] = frappe.utils.cint(r[\"program_target_sesi\"])\n\tif frappe.utils.cint(r[\"program_selesai\"]):\n\t\tp[\"selesai\"] = 1\n\tp[\"tanggal\"].append(frappe.utils.getdate(r[\"tanggal_kunjungan\"]))\n\n# kunjungan yang akan datang per program\nberikut = {}\nif program:\n\tdaftar_pasien = []\n\tfor k in program:\n\t\tif program[k][\"pasien\"] not in daftar_pasien:\n\t\t\tdaftar_pasien.append(program[k][\"pasien\"])\n\tmendatang = frappe.get_list(\n\t\t\"Uji Appointment Rehabilitasi Medik\",\n\t\tfields=[\"data_pasien\", \"kode_program\", \"tanggal_kunjungan\"],\n\t\tfilters=[\n\t\t\t[\"data_pasien\", \"in\", daftar_pasien],\n\t\t\t[\"tanggal_kunjungan\", \">\", str(hari_ini)],\n\t\t\t[\"status_reservasi\", \"not in\", [\"Cancelled\", \"Abandoned\"]],\n\t\t],\n\t\tlimit=0,\n\t)\n\tfor r in mendatang:\n\t\tkunci = r[\"kode_program\"] or (\"TANPA-KODE|\" + str(r[\"data_pasien\"]))\n\t\tt = frappe.utils.getdate(r[\"tanggal_kunjungan\"])\n\t\tlama = berikut.get(kunci)\n\t\tif lama is None or t < lama:\n\t\t\tberikut[kunci] = t\n\nbaris = []\nhitung = {\"Berjalan\": 0, \"Selesai\": 0, \"Drop Out\": 0, \"Target Tercapai\": 0}\ntotal_sesi = 0\nfor kunci in program:\n\tp = program[kunci]\n\ttanggal = sorted(set(p[\"tanggal\"]))\n\tmulai = str(tanggal[0])\n\tdilakukan = []\n\takan_datang = []\n\tfor t in tanggal:\n\t\tif str(t) <= str(hari_ini):\n\t\t\tdilakukan.append(t)\n\t\telse:\n\t\t\takan_datang.append(t)\n\t# sesi yang belum terjadi tidak dihitung terlaksana\n\tterlaksana = len(dilakukan)\n\tterakhir = \"\"\n\tif dilakukan:\n\t\tterakhir = dilakukan[len(dilakukan) - 1]\n\ttarget = p[\"target\"]\n\tsisa = 0\n\tif target:\n\t\tsisa = target - terlaksana\n\t\tif sisa < 0:\n\t\t\tsisa = 0\n\tjadwal = berikut.get(kunci)\n\tif not jadwal and akan_datang:\n\t\tjadwal = akan_datang[0]\n\tjarak = 0\n\tif terakhir:\n\t\tjarak = frappe.utils.date_diff(hari_ini, terakhir)\n\t\tif jarak < 0:\n\t\t\tjarak = 0\n\n\tif p[\"selesai\"]:\n\t\tstatus = \"Selesai\"\n\telif target and terlaksana >= target:\n\t\tstatus = \"Target Tercapai\"\n\telif jadwal:\n\t\tstatus = \"Berjalan\"\n\telif terakhir and jarak >= ambang:\n\t\tstatus = \"Drop Out\"\n\telse:\n\t\tstatus = \"Berjalan\"\n\n\tif saring_status != \"Semua\" and status != saring_status:\n\t\tcontinue\n\tif saring_protokol and p[\"protokol\"] != saring_protokol:\n\t\tcontinue\n\tif saring_tindakan and saring_tindakan.lower() not in str(p[\"tindakan\"]).lower():\n\t\tcontinue\n\n\thitung[status] = hitung.get(status, 0) + 1\n\ttotal_sesi = total_sesi + terlaksana\n\n\tbaris.append({\n\t\t\"kode_program\": p[\"kode\"],\n\t\t\"pasien\": p[\"pasien\"],\n\t\t\"nama\": p[\"nama\"],\n\t\t\"protokol\": p[\"protokol\"],\n\t\t\"terapi\": p[\"tindakan\"],\n\t\t\"target\": target,\n\t\t\"terlaksana\": terlaksana,\n\t\t\"sisa\": sisa,\n\t\t\"mulai\": mulai,\n\t\t\"terakhir\": str(terakhir),\n\t\t\"jadwal\": str(jadwal) if jadwal else \"\",\n\t\t\"status\": status,\n\t})\n\nbaris = sorted(baris, key=lambda x: (0 if x[\"status\"] == \"Berjalan\" else 1, x[\"mulai\"] or \"\", x[\"nama\"] or \"\"))\n\ncolumns = [\n\t{\"label\": \"Status\", \"fieldname\": \"status\", \"fieldtype\": \"Data\", \"width\": 130},\n\t{\"label\": \"Protokol\", \"fieldname\": \"protokol\", \"fieldtype\": \"Link\", \"options\": \"Protokol Terapi Rehabilitasi\", \"width\": 170},\n\t{\"label\": \"Terapi Diresepkan\", \"fieldname\": \"terapi\", \"fieldtype\": \"Data\", \"width\": 180},\n\t{\"label\": \"Pasien\", \"fieldname\": \"pasien\", \"fieldtype\": \"Link\", \"options\": \"Data Pasien\", \"width\": 130},\n\t{\"label\": \"Nama Pasien\", \"fieldname\": \"nama\", \"fieldtype\": \"Data\", \"width\": 210},\n\t{\"label\": \"Kode Program\", \"fieldname\": \"kode_program\", \"fieldtype\": \"Data\", \"width\": 180},\n\t{\"label\": \"Target Sesi\", \"fieldname\": \"target\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Sesi Terlaksana\", \"fieldname\": \"terlaksana\", \"fieldtype\": \"Int\", \"width\": 105},\n\t{\"label\": \"Sisa Sesi\", \"fieldname\": \"sisa\", \"fieldtype\": \"Int\", \"width\": 90},\n\t{\"label\": \"Program Dimulai\", \"fieldname\": \"mulai\", \"fieldtype\": \"Date\", \"width\": 105},\n\t{\"label\": \"Kunjungan Terakhir\", \"fieldname\": \"terakhir\", \"fieldtype\": \"Date\", \"width\": 115},\n\t{\"label\": \"Kunjungan Berikutnya\", \"fieldname\": \"jadwal\", \"fieldtype\": \"Date\", \"width\": 120},\n]\n\nchart = {\n\t\"data\": {\n\t\t\"labels\": [\"Berjalan\", \"Target Tercapai\", \"Selesai\", \"Drop Out\"],\n\t\t\"datasets\": [{\"name\": \"Program\", \"values\": [\n\t\t\thitung.get(\"Berjalan\", 0), hitung.get(\"Target Tercapai\", 0),\n\t\t\thitung.get(\"Selesai\", 0), hitung.get(\"Drop Out\", 0),\n\t\t]}],\n\t},\n\t\"type\": \"bar\",\n}\n\nreport_summary = [\n\t{\"label\": \"Jumlah Program\", \"value\": len(baris), \"datatype\": \"Int\"},\n\t{\"label\": \"Berjalan\", \"value\": hitung.get(\"Berjalan\", 0), \"datatype\": \"Int\"},\n\t{\"label\": \"Selesai\", \"value\": hitung.get(\"Selesai\", 0) + hitung.get(\"Target Tercapai\", 0), \"datatype\": \"Int\"},\n\t{\"label\": \"Drop Out\", \"value\": hitung.get(\"Drop Out\", 0), \"datatype\": \"Int\"},\n\t{\"label\": \"Total Sesi Terlaksana\", \"value\": total_sesi, \"datatype\": \"Int\"},\n\t{\"label\": \"Periode\", \"value\": str(dari) + \" s/d \" + str(sampai), \"datatype\": \"Data\"},\n]\n\ndata = [columns, baris, None, chart, report_summary, 0]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

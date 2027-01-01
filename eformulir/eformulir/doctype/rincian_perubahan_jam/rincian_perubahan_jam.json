@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.586265",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal",
+  "jam",
+  "kegiatan",
+  "status_kegiatan",
+  "waktu_eksekusi",
+  "petugas",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Jam"
+  },
+  {
+   "columns": 3,
+   "fieldname": "kegiatan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kegiatan",
+   "options": "Ubah Jam Praktik (di luar reguler)\nAktifkan Jam Khusus / Buka HFIS\nKembalikan Jam Reguler",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "Belum",
+   "fieldname": "status_kegiatan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Belum\nSudah\nDilewati"
+  },
+  {
+   "fieldname": "waktu_eksekusi",
+   "fieldtype": "Datetime",
+   "label": "Waktu Eksekusi"
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "label": "Petugas",
+   "options": "User"
+  },
+  {
+   "columns": 3,
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.586265",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rincian Perubahan Jam",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

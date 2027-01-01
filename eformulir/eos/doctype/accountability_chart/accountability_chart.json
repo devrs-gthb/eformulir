@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:33.386754",
+ "default_view": "Tree",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "seat_name",
+  "seat_holder",
+  "nama_pegawai",
+  "role_1",
+  "role_2",
+  "role_3",
+  "role_4",
+  "role_5",
+  "role_6",
+  "role_7",
+  "section_break_yhhq",
+  "lft",
+  "rgt",
+  "is_group",
+  "old_parent",
+  "parent_accountability_chart"
+ ],
+ "fields": [
+  {
+   "description": "Seats are major functions within the organization",
+   "fieldname": "seat_name",
+   "fieldtype": "Data",
+   "label": "Seat Name",
+   "show_description_on_click": 1
+  },
+  {
+   "fieldname": "seat_holder",
+   "fieldtype": "Link",
+   "label": "Seat Holder",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "seat_holder.employee_name",
+   "fieldname": "nama_pegawai",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "role_1",
+   "fieldtype": "Data",
+   "label": "Role 1",
+   "placeholder": "Role 1"
+  },
+  {
+   "fieldname": "role_2",
+   "fieldtype": "Data",
+   "label": "Role 2",
+   "placeholder": "Role 2"
+  },
+  {
+   "fieldname": "role_3",
+   "fieldtype": "Data",
+   "label": "Role 3",
+   "placeholder": "Role 3"
+  },
+  {
+   "fieldname": "role_4",
+   "fieldtype": "Data",
+   "label": "Role 4",
+   "placeholder": "Role 4"
+  },
+  {
+   "fieldname": "role_5",
+   "fieldtype": "Data",
+   "label": "Role 5",
+   "placeholder": "Role 5"
+  },
+  {
+   "fieldname": "role_6",
+   "fieldtype": "Data",
+   "label": "Role 6",
+   "placeholder": "Role 6"
+  },
+  {
+   "fieldname": "role_7",
+   "fieldtype": "Data",
+   "label": "Role 7",
+   "placeholder": "Role 7"
+  },
+  {
+   "fieldname": "section_break_yhhq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Old Parent",
+   "options": "Accountability Chart"
+  },
+  {
+   "fieldname": "parent_accountability_chart",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Accountability Chart",
+   "options": "Accountability Chart"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_tree": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.386754",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "Accountability Chart",
+ "nsm_parent_field": "parent_accountability_chart",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_pegawai"
+}

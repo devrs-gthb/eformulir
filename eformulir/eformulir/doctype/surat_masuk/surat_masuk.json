@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "SMK-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:35.025364",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nomor_surat",
+  "tanggal_surat",
+  "tanggal_agenda",
+  "pengirim",
+  "direksi",
+  "perihal",
+  "sifat_surat",
+  "file_sura",
+  "status_disposisi"
+ ],
+ "fields": [
+  {
+   "fieldname": "nomor_surat",
+   "fieldtype": "Data",
+   "label": "Nomor Surat"
+  },
+  {
+   "fieldname": "tanggal_surat",
+   "fieldtype": "Date",
+   "label": "Tanggal Surat"
+  },
+  {
+   "fieldname": "tanggal_agenda",
+   "fieldtype": "Date",
+   "label": "Tanggal Agenda"
+  },
+  {
+   "fieldname": "pengirim",
+   "fieldtype": "Data",
+   "label": "Pengirim"
+  },
+  {
+   "default": "Kepala Instalasi Rawat Jalan",
+   "fieldname": "direksi",
+   "fieldtype": "Data",
+   "label": "Direksi"
+  },
+  {
+   "fieldname": "perihal",
+   "fieldtype": "Small Text",
+   "label": "Perihal"
+  },
+  {
+   "fieldname": "sifat_surat",
+   "fieldtype": "Select",
+   "label": "Sifat Surat",
+   "options": "\nSegera\nPenting\nBiasa\nRahasia"
+  },
+  {
+   "fieldname": "file_sura",
+   "fieldtype": "Attach",
+   "label": "File Sura"
+  },
+  {
+   "fieldname": "status_disposisi",
+   "fieldtype": "Select",
+   "label": "Status Disposisi",
+   "options": "\nDraft\nMenunggu Penerimaan\nDiterima\nDalam Proses\nDiteruskan\nSelesai\nDikembalikan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:35.025364",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Surat Masuk",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,787 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:33.474590",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "identifikasi_section",
+  "naming_series",
+  "judul_perbaikan",
+  "unit_kerja",
+  "tanggal_laporan",
+  "tanggal_kejadian",
+  "sumber_masalah",
+  "referensi_insiden",
+  "referensi_indikator",
+  "referensi_lain",
+  "kategori_masalah",
+  "grading_risiko",
+  "deskripsi_masalah",
+  "dampak_masalah",
+  "lampiran_masalah",
+  "rca_section",
+  "metode_analisis",
+  "analisis_oleh",
+  "tanggal_analisis",
+  "five_why_section",
+  "five_why",
+  "fishbone_section",
+  "fishbone",
+  "akar_masalah",
+  "plan_section",
+  "rencana_perbaikan",
+  "tindakan",
+  "target_penyelesaian",
+  "do_section",
+  "tanggal_mulai_pelaksanaan",
+  "tanggal_selesai_pelaksanaan",
+  "catatan_pelaksanaan",
+  "kendala",
+  "check_section",
+  "verifikasi",
+  "efektivitas",
+  "tanggal_evaluasi",
+  "catatan_evaluasi",
+  "act_section",
+  "apakah_distandarisasi",
+  "dokumen_standar",
+  "standarisasi",
+  "sosialisasi",
+  "rekomendasi",
+  "perbaikan_lanjutan",
+  "pengesahan_penyusun_section",
+  "disusun_oleh",
+  "nama_disusun_oleh",
+  "nip_disusun_oleh",
+  "qr_disusun",
+  "ttd_disusun",
+  "col_ttd_1",
+  "tanggal_disusun",
+  "pengesahan_pj_section",
+  "diverifikasi_oleh",
+  "nama_diverifikasi_oleh",
+  "nip_diverifikasi_oleh",
+  "qr_diverifikasi",
+  "ttd_diverifikasi",
+  "col_ttd_2",
+  "tanggal_diverifikasi",
+  "pengesahan_ki_section",
+  "disetujui_oleh",
+  "nama_disetujui_oleh",
+  "nip_disetujui_oleh",
+  "qr_disetujui",
+  "ttd_disetujui",
+  "col_ttd_3",
+  "tanggal_disetujui",
+  "catatan_pengesahan",
+  "status_section",
+  "workflow_state",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "identifikasi_section",
+   "fieldtype": "Section Break",
+   "label": "Identifikasi Masalah"
+  },
+  {
+   "default": "CI-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "CI-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "description": "Tulis singkat dan spesifik, contoh: Ketidaklengkapan pengisian formulir asesmen awal pasien rawat jalan",
+   "fieldname": "judul_perbaikan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Judul Perbaikan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_kerja",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Kerja",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "tanggal_laporan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Laporan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tanggal_kejadian",
+   "fieldtype": "Datetime",
+   "label": "Tanggal / Waktu Kejadian"
+  },
+  {
+   "fieldname": "sumber_masalah",
+   "fieldtype": "Select",
+   "label": "Sumber Masalah",
+   "options": "\nAudit Internal\nAudit Eksternal\nSupervisi / Observasi\nSurveilans Indikator Mutu\nInsiden Keselamatan Pasien\nKeluhan Pasien\nHasil Rapat / RTL\nLainnya",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.sumber_masalah=='Insiden Keselamatan Pasien'",
+   "fieldname": "referensi_insiden",
+   "fieldtype": "Link",
+   "label": "Referensi Insiden",
+   "options": "Insiden Keselamatan Pasien"
+  },
+  {
+   "depends_on": "eval:doc.sumber_masalah=='Surveilans Indikator Mutu'",
+   "fieldname": "referensi_indikator",
+   "fieldtype": "Link",
+   "label": "Referensi Indikator Mutu",
+   "options": "Profil Indikator Mutu"
+  },
+  {
+   "fieldname": "referensi_lain",
+   "fieldtype": "Data",
+   "label": "Referensi / Nomor Dokumen Sumber"
+  },
+  {
+   "fieldname": "kategori_masalah",
+   "fieldtype": "Select",
+   "label": "Kategori Masalah",
+   "options": "\nKlinis\nManajemen\nAdministrasi\nSarana Prasarana\nSDM\nKeuangan\nLainnya"
+  },
+  {
+   "fieldname": "grading_risiko",
+   "fieldtype": "Select",
+   "label": "Grading Risiko",
+   "options": "\nBiru (Rendah)\nHijau (Sedang)\nKuning (Tinggi)\nMerah (Ekstrem)"
+  },
+  {
+   "fieldname": "deskripsi_masalah",
+   "fieldtype": "Text Editor",
+   "label": "Deskripsi Masalah",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dampak_masalah",
+   "fieldtype": "Small Text",
+   "label": "Dampak / Risiko Bila Tidak Diperbaiki"
+  },
+  {
+   "fieldname": "lampiran_masalah",
+   "fieldtype": "Attach",
+   "label": "Bukti / Lampiran Pendukung"
+  },
+  {
+   "fieldname": "rca_section",
+   "fieldtype": "Section Break",
+   "label": "Analisis Akar Masalah (RCA)"
+  },
+  {
+   "default": "5 Why + Fishbone",
+   "fieldname": "metode_analisis",
+   "fieldtype": "Select",
+   "label": "Metode Analisis",
+   "options": "5 Why\nFishbone\n5 Why + Fishbone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "analisis_oleh",
+   "fieldtype": "Link",
+   "label": "Dianalisis Oleh",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "tanggal_analisis",
+   "fieldtype": "Date",
+   "label": "Tanggal Analisis"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.metode_analisis!='Fishbone'",
+   "fieldname": "five_why_section",
+   "fieldtype": "Section Break",
+   "label": "5 Why"
+  },
+  {
+   "depends_on": "eval:doc.metode_analisis!='Fishbone'",
+   "fieldname": "five_why",
+   "fieldtype": "Table",
+   "label": "5 Why",
+   "options": "Perbaikan 5 Why"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.metode_analisis!='5 Why'",
+   "fieldname": "fishbone_section",
+   "fieldtype": "Section Break",
+   "label": "Fishbone (Diagram Tulang Ikan)"
+  },
+  {
+   "depends_on": "eval:doc.metode_analisis!='5 Why'",
+   "fieldname": "fishbone",
+   "fieldtype": "Table",
+   "label": "Fishbone",
+   "options": "Perbaikan Fishbone"
+  },
+  {
+   "fieldname": "akar_masalah",
+   "fieldtype": "Text",
+   "label": "Kesimpulan Akar Masalah",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan_section",
+   "fieldtype": "Section Break",
+   "label": "PLAN - Rencana Perbaikan (CAPA)"
+  },
+  {
+   "fieldname": "rencana_perbaikan",
+   "fieldtype": "Text",
+   "label": "Rencana Perbaikan"
+  },
+  {
+   "fieldname": "tindakan",
+   "fieldtype": "Table",
+   "label": "Rencana Tindakan (CAPA)",
+   "options": "Perbaikan Tindakan"
+  },
+  {
+   "fieldname": "target_penyelesaian",
+   "fieldtype": "Date",
+   "label": "Target Penyelesaian"
+  },
+  {
+   "fieldname": "do_section",
+   "fieldtype": "Section Break",
+   "label": "DO - Pelaksanaan"
+  },
+  {
+   "fieldname": "tanggal_mulai_pelaksanaan",
+   "fieldtype": "Date",
+   "label": "Tanggal Mulai Pelaksanaan"
+  },
+  {
+   "fieldname": "tanggal_selesai_pelaksanaan",
+   "fieldtype": "Date",
+   "label": "Tanggal Selesai Pelaksanaan"
+  },
+  {
+   "fieldname": "catatan_pelaksanaan",
+   "fieldtype": "Small Text",
+   "label": "Catatan Pelaksanaan"
+  },
+  {
+   "fieldname": "kendala",
+   "fieldtype": "Small Text",
+   "label": "Kendala / Hambatan"
+  },
+  {
+   "fieldname": "check_section",
+   "fieldtype": "Section Break",
+   "label": "CHECK - Verifikasi dan Evaluasi (diisi Penanggung Jawab)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "verifikasi",
+   "fieldtype": "Table",
+   "label": "Verifikasi",
+   "options": "Perbaikan Verifikasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "efektivitas",
+   "fieldtype": "Select",
+   "label": "Efektivitas Tindakan",
+   "options": "\nEfektif\nSebagian Efektif\nBelum Efektif\nTidak Dapat Dinilai",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tanggal_evaluasi",
+   "fieldtype": "Date",
+   "label": "Tanggal Evaluasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "catatan_evaluasi",
+   "fieldtype": "Small Text",
+   "label": "Catatan Evaluasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "act_section",
+   "fieldtype": "Section Break",
+   "label": "ACT - Standarisasi dan Tindak Lanjut (diisi Penanggung Jawab)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "apakah_distandarisasi",
+   "fieldtype": "Select",
+   "label": "Apakah Dijadikan Standar?",
+   "options": "\nYa\nTidak",
+   "permlevel": 1
+  },
+  {
+   "depends_on": "eval:doc.apakah_distandarisasi=='Ya'",
+   "fieldname": "dokumen_standar",
+   "fieldtype": "Data",
+   "label": "Dokumen Standar (SPO / AP / Pedoman)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "standarisasi",
+   "fieldtype": "Text",
+   "label": "Bentuk Standarisasi / Perubahan yang Dilakukan",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "sosialisasi",
+   "fieldtype": "Text",
+   "label": "Sosialisasi / Diseminasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "rekomendasi",
+   "fieldtype": "Small Text",
+   "label": "Rekomendasi / Rencana Perbaikan Berikutnya",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "perbaikan_lanjutan",
+   "fieldtype": "Link",
+   "label": "Siklus PDCA Berikutnya",
+   "options": "Continuous Improvement",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "pengesahan_penyusun_section",
+   "fieldtype": "Section Break",
+   "label": "Pengesahan - Penyusun (Koordinator)"
+  },
+  {
+   "fieldname": "disusun_oleh",
+   "fieldtype": "Link",
+   "label": "Nama Penyusun",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "disusun_oleh.employee_name",
+   "fieldname": "nama_disusun_oleh",
+   "fieldtype": "Data",
+   "label": "Nama Lengkap Penyusun",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "disusun_oleh.attendance_device_id",
+   "fieldname": "nip_disusun_oleh",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "NIP Penyusun",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_disusun",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "QR Tanda Tangan Penyusun",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ttd_disusun",
+   "fieldtype": "Signature",
+   "label": "Tanda Tangan Basah (opsional)"
+  },
+  {
+   "fieldname": "col_ttd_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_disusun",
+   "fieldtype": "Date",
+   "label": "Tanggal Disusun"
+  },
+  {
+   "fieldname": "pengesahan_pj_section",
+   "fieldtype": "Section Break",
+   "label": "Pengesahan - Penanggung Jawab",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "diverifikasi_oleh",
+   "fieldtype": "Link",
+   "label": "Nama Penanggung Jawab",
+   "options": "Employee",
+   "permlevel": 1
+  },
+  {
+   "fetch_from": "diverifikasi_oleh.employee_name",
+   "fieldname": "nama_diverifikasi_oleh",
+   "fieldtype": "Data",
+   "label": "Nama Lengkap Penanggung Jawab",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "diverifikasi_oleh.attendance_device_id",
+   "fieldname": "nip_diverifikasi_oleh",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "NIP Verifikator",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_diverifikasi",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "QR Tanda Tangan Verifikator",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ttd_diverifikasi",
+   "fieldtype": "Signature",
+   "label": "Tanda Tangan Basah (opsional)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "col_ttd_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_diverifikasi",
+   "fieldtype": "Date",
+   "label": "Tanggal Verifikasi",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "pengesahan_ki_section",
+   "fieldtype": "Section Break",
+   "label": "Pengesahan - Kepala Instalasi",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "disetujui_oleh",
+   "fieldtype": "Link",
+   "label": "Nama Kepala Instalasi",
+   "options": "Employee",
+   "permlevel": 2
+  },
+  {
+   "fetch_from": "disetujui_oleh.employee_name",
+   "fieldname": "nama_disetujui_oleh",
+   "fieldtype": "Data",
+   "label": "Nama Lengkap Kepala Instalasi",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "disetujui_oleh.attendance_device_id",
+   "fieldname": "nip_disetujui_oleh",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "NIP Penyetuju",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_disetujui",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "QR Tanda Tangan Penyetuju",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ttd_disetujui",
+   "fieldtype": "Signature",
+   "label": "Tanda Tangan Basah (opsional)",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "col_ttd_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal_disetujui",
+   "fieldtype": "Date",
+   "label": "Tanggal Disetujui",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "catatan_pengesahan",
+   "fieldtype": "Small Text",
+   "label": "Catatan Pengesahan",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Status Dokumen"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tahap Persetujuan",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "default": "Identifikasi Masalah",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tahap PDCA",
+   "options": "Identifikasi Masalah\nAnalisis Akar Masalah\nPelaksanaan (Do)\nVerifikasi (Check)\nStandarisasi (Act)"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Continuous Improvement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.474590",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Continuous Improvement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab",
+   "share": 1
+  },
+  {
+   "amend": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab Data Unit",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab Data Unit",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Penanggung Jawab Data Unit",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "judul_perbaikan,unit_kerja,kategori_masalah",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "judul_perbaikan",
+ "track_changes": 1
+}

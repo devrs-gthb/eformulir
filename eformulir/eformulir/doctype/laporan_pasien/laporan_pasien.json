@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 20:14:31.820500",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal",
+  "no_antrian",
+  "no_rm",
+  "nama_pasien",
+  "penanggung_jawab",
+  "erm_perawat",
+  "diagnosa_ada",
+  "tindak_lanjut",
+  "bukti_tindakan",
+  "billing",
+  "status_erm_dokter",
+  "status",
+  "diisi_oleh",
+  "waktu_selesai"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal"
+  },
+  {
+   "columns": 1,
+   "fieldname": "no_antrian",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No Antrian"
+  },
+  {
+   "columns": 1,
+   "fieldname": "no_rm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No RM"
+  },
+  {
+   "columns": 2,
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien"
+  },
+  {
+   "fieldname": "penanggung_jawab",
+   "fieldtype": "Link",
+   "label": "Penanggung Jawab",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "description": "ERM Perawat sesuai dan lengkap",
+   "fieldname": "erm_perawat",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "ERM Perawat"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "diagnosa_ada",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Diagnosa Ada"
+  },
+  {
+   "columns": 1,
+   "fieldname": "tindak_lanjut",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tindak Lanjut",
+   "options": "Kontrol\nAlih Rawat\nKonsul"
+  },
+  {
+   "columns": 1,
+   "fieldname": "bukti_tindakan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bukti Tindakan",
+   "options": "Ada Tindakan - Bukti Ada\nAda Tindakan - Bukti Belum Ada\nTidak Ada Tindakan"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "description": "Billing sesuai dan lengkap",
+   "fieldname": "billing",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Billing"
+  },
+  {
+   "fieldname": "status_erm_dokter",
+   "fieldtype": "Data",
+   "label": "Status ERM Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "diisi_oleh",
+   "fieldtype": "Link",
+   "label": "Diisi Oleh",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_selesai",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.820500",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Laporan Pasien",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 20:14:32.674320",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nama_tindakan",
+  "service",
+  "jam_mulai",
+  "durasi_menit",
+  "jam_selesai",
+  "data_petugas",
+  "nama_petugas",
+  "mulai",
+  "selesai",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "nama_tindakan",
+   "fieldtype": "Autocomplete",
+   "in_list_view": 1,
+   "label": "Tindakan",
+   "options": "1. Medis\n1.1 Gait Analyzer\n1.2 Elektromiografi (EMG)\n1.3 Uro Dinamic\n1.4 Side Back\n1.5 E N Tree\n1.6 Spyrometer\n1.7 Static Bycicle\n1.9 Body Platysmograf\n1.10 Lain-lain\n2.1 Latihan Fisik\n2.2 Aktinoterapi\n2.3 Elektroterapi\n2.4 Hidroterapi\n2.5 Traksi Lumbal dan Cervical\n2.6 Fisioterapi Anak\n4.1 Fungsi Bicara\n4.2 Fungsi Bahasa/Laku\n4.3 Fungsi Menelan\n4.4 Terapi Wicara Anak\n4.5 Lain-Lain",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "service",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Service / Ruang",
+   "options": "\nBed 01\nBed 02\nBed 03\nBed 04\nBed 05\nBed 06\nBed 07\nBed 08\nFisio Anak\nRawat Inap\nRuang Gym\nRuang Terapi Wicara",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_mulai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Jam Mulai",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "15",
+   "description": "Kelipatan 5 menit, 5-240 menit.",
+   "fieldname": "durasi_menit",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Durasi (menit)",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "jam_selesai",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Jam Selesai",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "data_petugas",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Terapis / Petugas",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mulai",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Mulai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "selesai",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Selesai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.674320",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Uji Detail Terapi Rehabilitasi",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "jam_mulai",
+ "sort_order": "ASC",
+ "states": []
+}

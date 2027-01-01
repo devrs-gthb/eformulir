@@ -1,0 +1,315 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.911391",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tab_laporan",
+  "sb_identitas",
+  "tanggal_jam",
+  "unit_ruang",
+  "shift",
+  "cb_identitas",
+  "pengirim",
+  "pengirim_nama",
+  "jabatan_pengirim",
+  "sb_pasien",
+  "pasien",
+  "nama_pasien",
+  "cb_pasien",
+  "nomor_rm",
+  "tab_isi",
+  "sb_isi",
+  "situation",
+  "background",
+  "assessment",
+  "recommendation",
+  "tab_kirim",
+  "sb_tujuan",
+  "penerima",
+  "penerima_nama",
+  "cb_tujuan",
+  "no_whatsapp",
+  "sb_status",
+  "status_kirim",
+  "waktu_kirim",
+  "whatsapp_message",
+  "cb_status",
+  "catatan",
+  "sb_pesan",
+  "pesan_terkirim"
+ ],
+ "fields": [
+  {
+   "default": "SBAR-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SBAR-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tab_laporan",
+   "fieldtype": "Tab Break",
+   "label": "Laporan SBAR"
+  },
+  {
+   "fieldname": "sb_identitas",
+   "fieldtype": "Section Break",
+   "label": "Identitas Laporan"
+  },
+  {
+   "default": "now",
+   "fieldname": "tanggal_jam",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Tanggal dan Jam",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_ruang",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit / Ruang",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nPagi\nSiang\nMalam"
+  },
+  {
+   "fieldname": "cb_identitas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pengirim",
+   "fieldtype": "Link",
+   "label": "Pengirim (Petugas)",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "pengirim.employee_name",
+   "fieldname": "pengirim_nama",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pengirim",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pengirim.designation",
+   "fieldname": "jabatan_pengirim",
+   "fieldtype": "Data",
+   "label": "Jabatan Pengirim",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_pasien",
+   "fieldtype": "Section Break",
+   "label": "Data Pasien"
+  },
+  {
+   "fieldname": "pasien",
+   "fieldtype": "Link",
+   "label": "Pasien",
+   "options": "Data Pasien"
+  },
+  {
+   "fetch_from": "pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien"
+  },
+  {
+   "fieldname": "cb_pasien",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "pasien.nomor_rm",
+   "fieldname": "nomor_rm",
+   "fieldtype": "Data",
+   "label": "Nomor Rekam Medis"
+  },
+  {
+   "fieldname": "tab_isi",
+   "fieldtype": "Tab Break",
+   "label": "Isi SBAR"
+  },
+  {
+   "fieldname": "sb_isi",
+   "fieldtype": "Section Break",
+   "label": "Isi Laporan SBAR"
+  },
+  {
+   "description": "Keadaan saat ini yang perlu dilaporkan: keluhan utama, kondisi klinis penting, hal yang mengancam keselamatan pasien.",
+   "fieldname": "situation",
+   "fieldtype": "Text",
+   "label": "S \u2014 Situation",
+   "reqd": 1
+  },
+  {
+   "description": "Latar belakang: diagnosis, riwayat penyakit, terapi yang sudah diberikan, hasil pemeriksaan penunjang.",
+   "fieldname": "background",
+   "fieldtype": "Text",
+   "label": "B \u2014 Background"
+  },
+  {
+   "description": "Penilaian: analisis kondisi pasien, masalah keperawatan atau klinis, kesimpulan sementara.",
+   "fieldname": "assessment",
+   "fieldtype": "Text",
+   "label": "A \u2014 Assessment"
+  },
+  {
+   "description": "Rekomendasi atau tindakan yang perlu dilakukan penerima laporan.",
+   "fieldname": "recommendation",
+   "fieldtype": "Text",
+   "label": "R \u2014 Recommendation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tab_kirim",
+   "fieldtype": "Tab Break",
+   "label": "Kirim WhatsApp"
+  },
+  {
+   "fieldname": "sb_tujuan",
+   "fieldtype": "Section Break",
+   "label": "Tujuan Pengiriman"
+  },
+  {
+   "fieldname": "penerima",
+   "fieldtype": "Link",
+   "label": "Penerima (Petugas)",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "penerima.employee_name",
+   "fieldname": "penerima_nama",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Penerima"
+  },
+  {
+   "fieldname": "cb_tujuan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Format internasional tanpa tanda plus, contoh 6281234567890.",
+   "fetch_from": "penerima.cell_number",
+   "fieldname": "no_whatsapp",
+   "fieldtype": "Data",
+   "label": "Nomor WhatsApp Tujuan"
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status Pengiriman"
+  },
+  {
+   "default": "Belum Dikirim",
+   "fieldname": "status_kirim",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status Kirim",
+   "options": "\nBelum Dikirim\nTerkirim\nGagal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_kirim",
+   "fieldtype": "Datetime",
+   "label": "Waktu Kirim",
+   "read_only": 1
+  },
+  {
+   "fieldname": "whatsapp_message",
+   "fieldtype": "Link",
+   "label": "Pesan WhatsApp",
+   "options": "WhatsApp Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan Pengiriman",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_pesan",
+   "fieldtype": "Section Break",
+   "label": "Isi Pesan Terakhir"
+  },
+  {
+   "fieldname": "pesan_terkirim",
+   "fieldtype": "Text",
+   "label": "Isi Pesan",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.911391",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "SBAR",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nama_pasien,unit_ruang,penerima_nama,pengirim_nama",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_pasien",
+ "track_changes": 1
+}

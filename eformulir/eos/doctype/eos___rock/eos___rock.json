@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "EOS-ROCK-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:31.572042",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "add_a_rock_section",
+  "title",
+  "due_date",
+  "type",
+  "status",
+  "column_break_aijv",
+  "rock_owner",
+  "employee_name",
+  "notes"
+ ],
+ "fields": [
+  {
+   "description": "A rock is a quarterly commitment.\nA set of the most important objectives that need to be met this quarter.",
+   "fieldname": "add_a_rock_section",
+   "fieldtype": "Section Break",
+   "label": "Add a Rock"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "\nIndividual\nCompany\nDepartmental\nTeam"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nOn Track\nOff Track\nDone\nNot Done"
+  },
+  {
+   "fieldname": "column_break_aijv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rock_owner",
+   "fieldtype": "Link",
+   "label": "Rock Owner",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "rock_owner.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "description": "Describe the rock and success criteria",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.572042",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Rock",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

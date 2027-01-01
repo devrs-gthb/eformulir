@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.186646",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tanggal_verifikasi",
+  "verifikator",
+  "nama_verifikator",
+  "cara_verifikasi",
+  "hasil",
+  "catatan"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "tanggal_verifikasi",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Verifikasi"
+  },
+  {
+   "columns": 4,
+   "fieldname": "verifikator",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Verifikator",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "verifikator.employee_name",
+   "fieldname": "nama_verifikator",
+   "fieldtype": "Data",
+   "label": "Nama Verifikator",
+   "read_only": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "cara_verifikasi",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Cara Verifikasi",
+   "options": "\nTelaah Dokumen\nObservasi Langsung\nWawancara\nAudit Ulang\nAnalisis Data Indikator"
+  },
+  {
+   "columns": 3,
+   "fieldname": "hasil",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hasil",
+   "options": "\nEfektif\nSebagian Efektif\nBelum Efektif"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan / Rekomendasi"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.186646",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Perbaikan Verifikasi",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

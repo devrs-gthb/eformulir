@@ -1,0 +1,56 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.056837",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "sampai_bulan",
+   "fieldtype": "Date",
+   "label": "Sampai Bulan",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "3",
+   "fieldname": "periode_bulan",
+   "fieldtype": "Int",
+   "label": "Periode Analisa (bulan)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "100",
+   "fieldname": "standar",
+   "fieldtype": "Float",
+   "label": "Standar (%)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-03 09:54:09.226570",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Kesalahan Tindakan Rehabilitasi Medik",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Uji Appointment Rehabilitasi Medik",
+ "report_name": "Kesalahan Tindakan Rehabilitasi Medik",
+ "report_script": "# Tidak Adanya Kejadian Kesalahan Tindakan Rehabilitasi Medik\n# Dasar: profil indikator mutu Kemenkes - IX. Rehabilitasi Medik (butir 2)\n# Denominator : jumlah seluruh pasien yang di program rehabilitasi medik dalam 1 bulan\n# Numerator   : denominator dikurangi jumlah pasien yang mengalami kesalahan\n#               tindakan rehabilitasi medik dalam 1 bulan\n# Standar     : 100% (frekuensi pengumpulan 1 bulan, periode analisa 3 bulan)\n\nf = filters or {}\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\nsampai = frappe.utils.getdate(f.get(\"sampai_bulan\") or hari_ini)\njumlah_bulan = frappe.utils.cint(f.get(\"periode_bulan\") or 3)\nif jumlah_bulan <= 0:\n\tjumlah_bulan = 3\nstandar = frappe.utils.flt(f.get(\"standar\") or 100)\n\nNAMA_BULAN = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"Mei\", \"Jun\", \"Jul\", \"Agu\", \"Sep\", \"Okt\", \"Nov\", \"Des\"]\n\ndaftar = []\ni = jumlah_bulan - 1\nwhile i >= 0:\n\td = frappe.utils.add_months(frappe.utils.get_first_day(sampai), -i)\n\tdaftar.append((d.year, d.month))\n\ti = i - 1\n\nawal = frappe.utils.getdate(str(daftar[0][0]) + \"-\" + (\"0\" + str(daftar[0][1]))[-2:] + \"-01\")\nbulan_akhir = daftar[len(daftar) - 1]\nakhir = frappe.utils.get_last_day(\n\tfrappe.utils.getdate(str(bulan_akhir[0]) + \"-\" + (\"0\" + str(bulan_akhir[1]))[-2:] + \"-01\")\n)\n\nrows = frappe.get_list(\n\t\"Uji Appointment Rehabilitasi Medik\",\n\tfields=[\"name\", \"data_pasien\", \"nama_pasien\", \"tanggal_kunjungan\", \"kesalahan_tindakan\",\n\t\t\"jenis_kesalahan\", \"keterangan_kesalahan\", \"ringkasan_service\"],\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(awal)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(akhir)],\n\t\t[\"status_reservasi\", \"not in\", [\"Cancelled\", \"Abandoned\"]],\n\t\t[\"data_pasien\", \"!=\", \"\"],\n\t],\n\tlimit=0,\n)\n\nper_bulan = {}\nfor r in rows:\n\tb = str(r[\"tanggal_kunjungan\"])[:7]\n\td = per_bulan.get(b)\n\tif not d:\n\t\td = {\"pasien\": {}, \"salah\": {}, \"kejadian\": 0}\n\t\tper_bulan[b] = d\n\tif r[\"data_pasien\"]:\n\t\td[\"pasien\"][r[\"data_pasien\"]] = 1\n\t\tif frappe.utils.cint(r[\"kesalahan_tindakan\"]):\n\t\t\tif r[\"data_pasien\"] not in d[\"salah\"]:\n\t\t\t\td[\"salah\"][r[\"data_pasien\"]] = 1\n\t\t\td[\"kejadian\"] = d[\"kejadian\"] + 1\n\nbaris = []\ntotal_den = 0\ntotal_salah = 0\nfor (tahun, bulan) in daftar:\n\tkunci = str(tahun) + \"-\" + (\"0\" + str(bulan))[-2:]\n\td = per_bulan.get(kunci)\n\tif not d:\n\t\td = {\"pasien\": {}, \"salah\": {}, \"kejadian\": 0}\n\tden = len(d[\"pasien\"])\n\tsalah = len(d[\"salah\"])\n\tnumerator = den - salah\n\tif den:\n\t\tangka = round(frappe.utils.flt(numerator) * 100.0 / den, 2)\n\telse:\n\t\tangka = 0\n\tif not den:\n\t\tstatus = \"Belum ada data\"\n\telif salah == 0:\n\t\tstatus = \"Memenuhi\"\n\telse:\n\t\tstatus = \"Tidak memenuhi\"\n\tbaris.append({\n\t\t\"bulan\": NAMA_BULAN[bulan - 1] + \" \" + str(tahun),\n\t\t\"denominator\": den,\n\t\t\"pasien_kesalahan\": salah,\n\t\t\"kejadian\": d[\"kejadian\"],\n\t\t\"numerator\": numerator,\n\t\t\"angka\": angka,\n\t\t\"standar\": standar,\n\t\t\"status\": status,\n\t})\n\ttotal_den = total_den + den\n\ttotal_salah = total_salah + salah\n\nangka_terakhir = baris[len(baris) - 1][\"angka\"] if baris else 0\ntercapai = \"Ya\" if (total_den and total_salah == 0) else (\"Belum ada data\" if not total_den else \"Tidak\")\n\ncolumns = [\n\t{\"label\": \"Bulan\", \"fieldname\": \"bulan\", \"fieldtype\": \"Data\", \"width\": 110},\n\t{\"label\": \"Denominator (Pasien Program)\", \"fieldname\": \"denominator\", \"fieldtype\": \"Int\", \"width\": 130},\n\t{\"label\": \"Pasien dengan Kesalahan Tindakan\", \"fieldname\": \"pasien_kesalahan\", \"fieldtype\": \"Int\", \"width\": 150},\n\t{\"label\": \"Jumlah Kejadian\", \"fieldname\": \"kejadian\", \"fieldtype\": \"Int\", \"width\": 110},\n\t{\"label\": \"Numerator (Tanpa Kesalahan)\", \"fieldname\": \"numerator\", \"fieldtype\": \"Int\", \"width\": 140},\n\t{\"label\": \"Angka (%)\", \"fieldname\": \"angka\", \"fieldtype\": \"Float\", \"width\": 100},\n\t{\"label\": \"Standar (%)\", \"fieldname\": \"standar\", \"fieldtype\": \"Float\", \"width\": 100},\n\t{\"label\": \"Status\", \"fieldname\": \"status\", \"fieldtype\": \"Data\", \"width\": 130},\n]\n\nchart = {\n\t\"data\": {\n\t\t\"labels\": [b[\"bulan\"] for b in baris],\n\t\t\"datasets\": [{\"name\": \"Angka (%)\", \"values\": [b[\"angka\"] for b in baris]}],\n\t},\n\t\"type\": \"bar\",\n}\n\nreport_summary = [\n\t{\"label\": \"Denominator Total\", \"value\": total_den, \"datatype\": \"Int\"},\n\t{\"label\": \"Pasien dengan Kesalahan\", \"value\": total_salah, \"datatype\": \"Int\"},\n\t{\"label\": \"Angka Bulan Terakhir (%)\", \"value\": angka_terakhir, \"datatype\": \"Float\",\n\t \"indicator\": \"Green\" if angka_terakhir >= standar else \"Red\"},\n\t{\"label\": \"Standar (%)\", \"value\": standar, \"datatype\": \"Float\"},\n\t{\"label\": \"Tercapai\", \"value\": tercapai, \"datatype\": \"Data\"},\n]\n\nrincian = []\nfor r in rows:\n\tif frappe.utils.cint(r[\"kesalahan_tindakan\"]):\n\t\trincian.append(\n\t\t\tstr(r[\"tanggal_kunjungan\"]) + \" | \" + (r[\"nama_pasien\"] or r[\"data_pasien\"] or \"\")\n\t\t\t+ \" | \" + (r[\"jenis_kesalahan\"] or \"-\") + \" | \" + (r[\"keterangan_kesalahan\"] or \"-\")\n\t\t)\n\npesan = None\nif rincian:\n\tpesan = \"<b>Rincian kejadian kesalahan tindakan (\" + str(len(rincian)) + \"):</b><ul>\"\n\tfor x in rincian:\n\t\tpesan = pesan + \"<li>\" + frappe.utils.escape_html(x) + \"</li>\"\n\tpesan = pesan + \"</ul>\"\n\ndata = [columns, baris, pesan, chart, report_summary, 0]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

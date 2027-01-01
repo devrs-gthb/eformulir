@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:33.756593",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "bagian_data_cuti",
+  "dokter",
+  "nama_dokter",
+  "kolom_break_1",
+  "status",
+  "bagian_periode",
+  "cuti_mulai",
+  "cuti_sampai",
+  "jumlah_hari",
+  "kolom_break_2",
+  "dokter_pengganti",
+  "praktik_kembali",
+  "bagian_pengingat",
+  "buat_pengingat_bpjs",
+  "tanggal_pengingat",
+  "kolom_break_3",
+  "jam_pengingat",
+  "bagian_jadwal",
+  "hari_praktik",
+  "bagian_rincian",
+  "rincian",
+  "bagian_catatan",
+  "catatan"
+ ],
+ "fields": [
+  {
+   "default": "CD-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "CD-.YYYY.-"
+  },
+  {
+   "fieldname": "bagian_data_cuti",
+   "fieldtype": "Section Break",
+   "label": "Data Cuti"
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Dokter",
+   "options": "Dokter Penanggung Jawab Pelayanan",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dokter.full_name_with_tittle",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Terjadwal",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Terjadwal\nBerjalan\nSelesai\nDibatalkan"
+  },
+  {
+   "fieldname": "bagian_periode",
+   "fieldtype": "Section Break",
+   "label": "Periode Cuti"
+  },
+  {
+   "fieldname": "cuti_mulai",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Cuti Mulai",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cuti_sampai",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Cuti Sampai",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jumlah_hari",
+   "fieldtype": "Int",
+   "label": "Jumlah Hari",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dokter_pengganti",
+   "fieldtype": "Link",
+   "label": "Dokter Pengganti (Opsional)",
+   "options": "Dokter Penanggung Jawab Pelayanan"
+  },
+  {
+   "fieldname": "praktik_kembali",
+   "fieldtype": "Date",
+   "label": "Praktik Kembali (Otomatis)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_pengingat",
+   "fieldtype": "Section Break",
+   "label": "Pengingat BPJS / HFIS"
+  },
+  {
+   "default": "1",
+   "fieldname": "buat_pengingat_bpjs",
+   "fieldtype": "Check",
+   "label": "Buat pengingat ajukan jadwal ke BPJS pada hari terakhir cuti"
+  },
+  {
+   "depends_on": "buat_pengingat_bpjs",
+   "fieldname": "tanggal_pengingat",
+   "fieldtype": "Date",
+   "label": "Tanggal Pengingat",
+   "mandatory_depends_on": "buat_pengingat_bpjs"
+  },
+  {
+   "fieldname": "kolom_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "08:00:00",
+   "depends_on": "buat_pengingat_bpjs",
+   "fieldname": "jam_pengingat",
+   "fieldtype": "Time",
+   "label": "Jam"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "bagian_jadwal",
+   "fieldtype": "Section Break",
+   "label": "Pengaturan Jadwal"
+  },
+  {
+   "default": "Senin, Selasa, Rabu, Kamis, Jumat, Sabtu",
+   "description": "Pisahkan dengan koma. Dipakai untuk menentukan hari praktik yang dinonaktifkan selama cuti.",
+   "fieldname": "hari_praktik",
+   "fieldtype": "Data",
+   "label": "Hari Praktik Dokter"
+  },
+  {
+   "fieldname": "bagian_rincian",
+   "fieldtype": "Section Break",
+   "label": "Yang Akan Terjadi"
+  },
+  {
+   "fieldname": "rincian",
+   "fieldtype": "Table",
+   "label": "Rincian Kegiatan",
+   "options": "Rincian Cuti Dokter"
+  },
+  {
+   "fieldname": "bagian_catatan",
+   "fieldtype": "Section Break",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.756593",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Cuti Dokter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nama_dokter,dokter,cuti_mulai,cuti_sampai",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_dokter",
+ "track_changes": 1
+}

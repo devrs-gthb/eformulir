@@ -1,0 +1,38 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.244789",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{\"filters\":[[\"Pemesanan BMHP\",\"kelompok_staf_medis\",\"in\",[\"Dokter Spesialis Mata\",\"Dokter Sub Spesialis Vitreo Retina\"]]],\"fields\":[[\"name\",\"Pemesanan BMHP\"],[\"docstatus\",\"Pemesanan BMHP\"],[\"nomor_rm\",\"Pemesanan BMHP\"],[\"modified\",\"Pemesanan BMHP\"],[\"modified_by\",\"Pemesanan BMHP\"],[\"nama_dokter\",\"Pemesanan BMHP\"],[\"nama_pasien\",\"Pemesanan BMHP\"],[\"rencana_tindakan\",\"Pemesanan BMHP\"],[\"tanggal_mrs\",\"Pemesanan BMHP\"]],\"order_by\":\"`tabPemesanan BMHP`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"nomor_rm\":120,\"modified\":120,\"modified_by\":120,\"nama_dokter\":120,\"nama_pasien\":120,\"rencana_tindakan\":120,\"tanggal_mrs\":120},\"group_by\":null}",
+ "letter_head": null,
+ "modified": "2026-10-29 14:47:37.314777",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Sultan Agung Eye Center",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Pemesanan BMHP",
+ "report_name": "Sultan Agung Eye Center",
+ "report_type": "Report Builder",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Staf Farmasi"
+  },
+  {
+   "role": "Staf Pelaksana"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

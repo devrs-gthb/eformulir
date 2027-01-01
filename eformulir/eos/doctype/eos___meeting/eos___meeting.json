@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_auto_repeat": 1,
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "EOS-MEETING-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:33.874903",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meeting_section",
+  "meeting_type",
+  "meeting_name",
+  "meeting_schedule",
+  "meeting_by",
+  "column_break_kpgg",
+  "atendess",
+  "section_break_wdwn",
+  "meeting_agenda",
+  "total_meetings_time"
+ ],
+ "fields": [
+  {
+   "fieldname": "meeting_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting"
+  },
+  {
+   "fieldname": "meeting_type",
+   "fieldtype": "Select",
+   "label": "Meeting Type",
+   "options": "\nLevel 10 Meeting\u2122 - 90 minutes\nEOS Planning - 355 minutes\nSame Page - 120 minutes\nCustom Agenda - Length TBD"
+  },
+  {
+   "fieldname": "meeting_name",
+   "fieldtype": "Data",
+   "label": "Meeting Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "meeting_schedule",
+   "fieldtype": "Datetime",
+   "label": "Meeting Schedule"
+  },
+  {
+   "fieldname": "meeting_by",
+   "fieldtype": "Link",
+   "label": "Meeting By",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_kpgg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "atendess",
+   "fieldtype": "Table",
+   "label": "Atendess",
+   "options": "EOS - Meeting Attendees"
+  },
+  {
+   "fieldname": "section_break_wdwn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "meeting_agenda",
+   "fieldtype": "Table",
+   "label": "Meeting Agenda",
+   "options": "EOS - Meeting Agenda"
+  },
+  {
+   "fieldname": "total_meetings_time",
+   "fieldtype": "Data",
+   "label": "Total Meetings Time",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.874903",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Meeting",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

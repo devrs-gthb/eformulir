@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:33.254182",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "priority",
+  "owner_vto_priority",
+  "employee_name",
+  "date_vto_rocks",
+  "meeting"
+ ],
+ "fields": [
+  {
+   "description": "Priority Must Hit This Quarter",
+   "fieldname": "priority",
+   "fieldtype": "Data",
+   "label": "Priority"
+  },
+  {
+   "fieldname": "owner_vto_priority",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "owner_vto_priority.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "date_vto_rocks",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "meeting",
+   "fieldtype": "Data",
+   "label": "Meeting"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.254182",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "VTO - Rocks Priority",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

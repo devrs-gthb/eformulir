@@ -1,0 +1,304 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.333017",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dokter",
+  "nama_dokter",
+  "unit",
+  "jadwal",
+  "kolom_1",
+  "tanggal",
+  "hari",
+  "status",
+  "bagian_reguler",
+  "jam_reguler",
+  "bagian_khusus",
+  "jam_umum_mulai",
+  "jam_umum_selesai",
+  "kolom_2",
+  "jam_hfis_mulai",
+  "jam_hfis_selesai",
+  "kolom_3",
+  "jam_by_app_mulai",
+  "jam_by_app_selesai",
+  "alasan",
+  "bagian_kembali",
+  "tanggal_kembali",
+  "hari_kembali",
+  "jam_reguler_kembali",
+  "kolom_4",
+  "sudah_dikembalikan",
+  "dikembalikan_pada",
+  "dikembalikan_oleh",
+  "bagian_catatan",
+  "catatan",
+  "bagian_rincian",
+  "rincian"
+ ],
+ "fields": [
+  {
+   "default": "PJP-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "PJP-.YYYY.-"
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dokter",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dokter.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Link",
+   "label": "Unit / Poli",
+   "options": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jadwal",
+   "fieldtype": "Link",
+   "label": "Jadwal Praktik Dokter",
+   "options": "Jadwal Praktik Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Perubahan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hari",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Hari",
+   "read_only": 1
+  },
+  {
+   "default": "Terjadwal",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Terjadwal\nBerjalan\nSelesai\nDikembalikan\nDibatalkan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_reguler",
+   "fieldtype": "Section Break",
+   "label": "Jadwal Reguler Hari Tersebut (otomatis)"
+  },
+  {
+   "fieldname": "jam_reguler",
+   "fieldtype": "Small Text",
+   "label": "Jam Reguler",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_khusus",
+   "fieldtype": "Section Break",
+   "label": "Jam Khusus Di Luar Reguler"
+  },
+  {
+   "fieldname": "jam_umum_mulai",
+   "fieldtype": "Time",
+   "label": "UMUM Mulai"
+  },
+  {
+   "fieldname": "jam_umum_selesai",
+   "fieldtype": "Time",
+   "label": "UMUM Selesai"
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "jam_hfis_mulai",
+   "fieldtype": "Time",
+   "label": "HFIS Mulai"
+  },
+  {
+   "fieldname": "jam_hfis_selesai",
+   "fieldtype": "Time",
+   "label": "HFIS Selesai"
+  },
+  {
+   "fieldname": "kolom_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "jam_by_app_mulai",
+   "fieldtype": "Time",
+   "label": "BY APP Mulai"
+  },
+  {
+   "fieldname": "jam_by_app_selesai",
+   "fieldtype": "Time",
+   "label": "BY APP Selesai"
+  },
+  {
+   "fieldname": "alasan",
+   "fieldtype": "Small Text",
+   "label": "Alasan / Keterangan Perubahan"
+  },
+  {
+   "fieldname": "bagian_kembali",
+   "fieldtype": "Section Break",
+   "label": "Pengembalian ke Jadwal Reguler (H+1)"
+  },
+  {
+   "fieldname": "tanggal_kembali",
+   "fieldtype": "Date",
+   "label": "Tanggal Kembali (H+1)"
+  },
+  {
+   "fieldname": "hari_kembali",
+   "fieldtype": "Data",
+   "label": "Hari Kembali",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jam_reguler_kembali",
+   "fieldtype": "Small Text",
+   "label": "Jam Reguler H+1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "sudah_dikembalikan",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Sudah Dikembalikan ke Jam Reguler"
+  },
+  {
+   "fieldname": "dikembalikan_pada",
+   "fieldtype": "Datetime",
+   "label": "Dikembalikan Pada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dikembalikan_oleh",
+   "fieldtype": "Link",
+   "label": "Dikembalikan Oleh",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_catatan",
+   "fieldtype": "Section Break",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan Tampil di Board",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_rincian",
+   "fieldtype": "Section Break",
+   "label": "Rincian Kegiatan"
+  },
+  {
+   "fieldname": "rincian",
+   "fieldtype": "Table",
+   "label": "Rincian Kegiatan",
+   "options": "Rincian Perubahan Jam"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.333017",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Perubahan Jam Praktik",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Staf Pelaksana",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nama_dokter,dokter",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_dokter",
+ "track_changes": 1
+}

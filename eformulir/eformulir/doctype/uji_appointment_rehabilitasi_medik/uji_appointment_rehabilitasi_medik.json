@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:35.116497",
+ "description": "Form uji coba rancangan cara 3: satu record berisi banyak terapi dengan durasi berbeda. Tidak dipakai di produksi.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_jadwal",
+  "tanggal_kunjungan",
+  "status_reservasi",
+  "cb_jadwal",
+  "program_terapi_ke",
+  "terapi_sesuai_program",
+  "sb_pasien",
+  "data_pasien",
+  "nama_pasien",
+  "data_dpjp",
+  "nama_dpjp",
+  "cb_pasien",
+  "jenis_kunjungan",
+  "jaminan_pasien",
+  "keterangan",
+  "sb_terapi",
+  "detail_terapi",
+  "sb_ringkasan",
+  "rentang_jam",
+  "total_durasi",
+  "ringkasan_service",
+  "judul_kalender",
+  "tanggal_mulai",
+  "tanggal_selesai",
+  "naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_jadwal",
+   "fieldtype": "Section Break",
+   "label": "Jadwal & Reservasi"
+  },
+  {
+   "columns": 2,
+   "fieldname": "tanggal_kunjungan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Rencana Kunjungan",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Reservation",
+   "fieldname": "status_reservasi",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status Reservasi",
+   "options": "\nPending\nReservation\nAbandoned\nCancelled\nConfirmed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_jadwal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Terapi ke-1",
+   "fieldname": "program_terapi_ke",
+   "fieldtype": "Select",
+   "label": "Program Terapi Ke",
+   "options": "\nTerapi ke-1\nTerapi ke-2\nTerapi ke-3\nTerapi ke-4\nTerapi ke-5\nTerapi ke-6\nTerapi ke-7\nTerapi ke-8\nTerapi ke-9\nTerapi ke-10\nTerapi ke-11\nTerapi ke-12",
+   "reqd": 1
+  },
+  {
+   "default": "Ya",
+   "fieldname": "terapi_sesuai_program",
+   "fieldtype": "Select",
+   "label": "Terapi Sesuai Program Dokter",
+   "options": "\nYa\nTidak",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_pasien",
+   "fieldtype": "Section Break",
+   "label": "Pasien & Program Terapi"
+  },
+  {
+   "columns": 2,
+   "description": "Cari nomor rekam medis atau nama pasien.",
+   "fieldname": "data_pasien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Data Pasien",
+   "options": "Data Pasien",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fetch_from": "data_pasien.nama_lengkap",
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien",
+   "read_only": 1
+  },
+  {
+   "fieldname": "data_dpjp",
+   "fieldtype": "Link",
+   "label": "Data DPJP",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "data_dpjp.employee_name",
+   "fieldname": "nama_dpjp",
+   "fieldtype": "Data",
+   "label": "Nama DPJP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_pasien",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Terapi - Rawat Jalan",
+   "fieldname": "jenis_kunjungan",
+   "fieldtype": "Select",
+   "label": "Jenis Kunjungan",
+   "options": "\nTerapi - Rawat Jalan\nReasesmen - Rawat Jalan\nTerapi dan Evaluasi - Rawat Jalan\nTerapi - Rawat Inap",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jaminan_pasien",
+   "fieldtype": "Select",
+   "label": "Jaminan Pasien",
+   "options": "\nBPJS\nUmum\nAsuransi\nPerusahaan"
+  },
+  {
+   "description": "Masukan program terapi dari dokter",
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  },
+  {
+   "description": "Satu baris = satu terapi. Jam mulai bebas, durasi dalam menit (kelipatan 5).",
+   "fieldname": "sb_terapi",
+   "fieldtype": "Section Break",
+   "label": "Rincian Terapi (Uji Coba)"
+  },
+  {
+   "fieldname": "detail_terapi",
+   "fieldtype": "Table",
+   "label": "Daftar Terapi",
+   "options": "Uji Detail Terapi Rehabilitasi",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_ringkasan",
+   "fieldtype": "Section Break",
+   "label": "Ringkasan Otomatis"
+  },
+  {
+   "columns": 2,
+   "fieldname": "rentang_jam",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rentang Jam",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_durasi",
+   "fieldtype": "Int",
+   "label": "Total Durasi (menit)",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "ringkasan_service",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Ringkasan Service",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judul_kalender",
+   "fieldtype": "Data",
+   "label": "Judul",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanggal_mulai",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Jam Mulai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tanggal_selesai",
+   "fieldtype": "Datetime",
+   "label": "Tanggal dan Jam Selesai",
+   "read_only": 1
+  },
+  {
+   "default": "UJI-RHB-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "UJI-RHB-.YYYY.-",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:35.116497",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Uji Appointment Rehabilitasi Medik",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "tanggal_kunjungan",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "judul_kalender",
+ "track_changes": 1
+}

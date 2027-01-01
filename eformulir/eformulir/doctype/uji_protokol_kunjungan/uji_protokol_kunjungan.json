@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.749929",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "protokol",
+  "jumlah_sesi",
+  "interval_hari",
+  "ringkasan"
+ ],
+ "fields": [
+  {
+   "columns": 4,
+   "fieldname": "protokol",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Protokol",
+   "options": "Protokol Terapi Rehabilitasi",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "4",
+   "fieldname": "jumlah_sesi",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Jumlah Sesi",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "7",
+   "fieldname": "interval_hari",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Jarak (hari)",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "ringkasan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Isi Protokol",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.749929",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Uji Protokol Kunjungan",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

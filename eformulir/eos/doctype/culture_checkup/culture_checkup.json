@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "CLTR-CHECKUP-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:33.647833",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "values_alignment_section",
+  "culture_checkup_q1",
+  "culture_checkup_q3",
+  "culture_checkup_q6",
+  "culture_checkup_q9",
+  "leadership_section",
+  "culture_checkup_q2",
+  "culture_checkup_q4",
+  "culture_checkup_q7",
+  "culture_checkup_q10",
+  "communication_section",
+  "culture_checkup_q5",
+  "culture_checkup_q8",
+  "culture_checkup_q12",
+  "culture_checkup_q18",
+  "trust_and_safety_section",
+  "culture_checkup_q11",
+  "culture_checkup_q13",
+  "culture_checkup_q15",
+  "engagement_section",
+  "culture_checkup_q14",
+  "culture_checkup_q17",
+  "culture_checkup_q20",
+  "adaptability_section",
+  "culture_checkup_q16",
+  "culture_checkup_q19"
+ ],
+ "fields": [
+  {
+   "fieldname": "values_alignment_section",
+   "fieldtype": "Section Break",
+   "label": "Values Alignment"
+  },
+  {
+   "description": "Assesses how well team members embody organizational values",
+   "fieldname": "culture_checkup_q1",
+   "fieldtype": "Rating",
+   "label": "Our team consistently demonstrates our core values in daily actions and decisions."
+  },
+  {
+   "description": "Measures the intentionality of organizational processes",
+   "fieldname": "culture_checkup_q3",
+   "fieldtype": "Rating",
+   "label": "We have clear, documented processes for how work gets done in our organization."
+  },
+  {
+   "description": "Measures intentionality in talent management",
+   "fieldname": "culture_checkup_q6",
+   "fieldtype": "Rating",
+   "label": "Our hiring and promotion practices actively reinforce our cultural values."
+  },
+  {
+   "description": "Measures integration of culture in performance management",
+   "fieldname": "culture_checkup_q9",
+   "fieldtype": "Rating",
+   "label": "Our performance evaluation system includes assessment of cultural fit and values demonstration."
+  },
+  {
+   "fieldname": "leadership_section",
+   "fieldtype": "Section Break",
+   "label": "Leadership"
+  },
+  {
+   "description": "Evaluates the clarity and consistency of leadership communication",
+   "fieldname": "culture_checkup_q2",
+   "fieldtype": "Rating",
+   "label": "Leadership regularly communicates the vision and direction clearly to all team members."
+  },
+  {
+   "description": "Assesses values-based decision making",
+   "fieldname": "culture_checkup_q4",
+   "fieldtype": "Rating",
+   "label": "Decisions are made based on our established principles and values, not just convenience."
+  },
+  {
+   "description": "Assesses leadership behavioral consistency",
+   "fieldname": "culture_checkup_q7",
+   "fieldtype": "Rating",
+   "label": "Leaders model the behavior and culture they expect from others."
+  },
+  {
+   "description": "Assesses active culture management",
+   "fieldname": "culture_checkup_q10",
+   "fieldtype": "Rating",
+   "label": "We proactively address behaviors that don't align with our desired culture."
+  },
+  {
+   "fieldname": "communication_section",
+   "fieldtype": "Section Break",
+   "label": "Communication"
+  },
+  {
+   "description": "Evaluates intentional communication systems",
+   "fieldname": "culture_checkup_q5",
+   "fieldtype": "Rating",
+   "label": "We have structured systems for sharing information and updates across the organization."
+  },
+  {
+   "description": "Evaluates ongoing cultural reinforcement",
+   "fieldname": "culture_checkup_q8",
+   "fieldtype": "Rating",
+   "label": "We regularly discuss and reinforce our cultural expectations with all team members."
+  },
+  {
+   "description": "Evaluates communication openness and honesty",
+   "fieldname": "culture_checkup_q12",
+   "fieldtype": "Rating",
+   "label": "People communicate openly and honestly, even about difficult topics."
+  },
+  {
+   "description": "Evaluates team learning and celebration culture",
+   "fieldname": "culture_checkup_q18",
+   "fieldtype": "Rating",
+   "label": "We celebrate successes and learn from failures together as a team."
+  },
+  {
+   "fieldname": "trust_and_safety_section",
+   "fieldtype": "Section Break",
+   "label": "Trust and Safety"
+  },
+  {
+   "description": "Measures psychological safety in the workplace",
+   "fieldname": "culture_checkup_q11",
+   "fieldtype": "Rating",
+   "label": "Team members feel safe to express their opinions and ideas without fear of negative consequences."
+  },
+  {
+   "description": "Assesses healthy conflict resolution",
+   "fieldname": "culture_checkup_q13",
+   "fieldtype": "Rating",
+   "label": "Conflicts are addressed constructively and lead to better outcomes."
+  },
+  {
+   "description": "Evaluates trust levels within the organization",
+   "fieldname": "culture_checkup_q15",
+   "fieldtype": "Rating",
+   "label": "Team members trust each other and leadership to make good decisions."
+  },
+  {
+   "fieldname": "engagement_section",
+   "fieldtype": "Section Break",
+   "label": "Engagement"
+  },
+  {
+   "description": "Measures employee engagement and enthusiasm",
+   "fieldname": "culture_checkup_q14",
+   "fieldtype": "Rating",
+   "label": "People are genuinely excited about their work and the organization's mission."
+  },
+  {
+   "description": "Measures autonomy and ownership",
+   "fieldname": "culture_checkup_q17",
+   "fieldtype": "Rating",
+   "label": "People take initiative and ownership of their work without being micromanaged."
+  },
+  {
+   "description": "Measures overall satisfaction and advocacy",
+   "fieldname": "culture_checkup_q20",
+   "fieldtype": "Rating",
+   "label": "People would recommend this organization as a great place to work."
+  },
+  {
+   "fieldname": "adaptability_section",
+   "fieldtype": "Section Break",
+   "label": "Adaptability"
+  },
+  {
+   "description": "Assesses organizational adaptability and resilience",
+   "fieldname": "culture_checkup_q16",
+   "fieldtype": "Rating",
+   "label": "We respond well to change and see it as an opportunity for growth."
+  },
+  {
+   "description": "Assesses continuous improvement mindset",
+   "fieldname": "culture_checkup_q19",
+   "fieldtype": "Rating",
+   "label": "We regularly seek feedback and make improvements based on what we learn."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:33.647833",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "Culture Checkup",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.804756",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dokter",
+  "nama_dokter",
+  "kolom_break_1",
+  "waktu",
+  "jenis_perubahan",
+  "bagian_detail",
+  "jadwal",
+  "hari",
+  "kolom_break_2",
+  "petugas",
+  "nama_petugas",
+  "bagian_uraian",
+  "uraian",
+  "nilai_lama",
+  "nilai_baru"
+ ],
+ "fields": [
+  {
+   "default": "RJPD-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "RJPD-.YYYY.-"
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Dokter",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "dokter.employee_name",
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "now",
+   "fieldname": "waktu",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Waktu Perubahan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jenis_perubahan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Jenis Perubahan",
+   "options": "Ubah Jam\nHapus Jam\nCatatan\nImpor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_detail",
+   "fieldtype": "Section Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "jadwal",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Jadwal Praktik Dokter",
+   "options": "Jadwal Praktik Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hari",
+   "fieldtype": "Data",
+   "label": "Hari",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "label": "Dilakukan Oleh",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "petugas.full_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pelaku",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bagian_uraian",
+   "fieldtype": "Section Break",
+   "label": "Uraian Perubahan"
+  },
+  {
+   "fieldname": "uraian",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Uraian",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nilai_lama",
+   "fieldtype": "Small Text",
+   "label": "Nilai Sebelum",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nilai_baru",
+   "fieldtype": "Small Text",
+   "label": "Nilai Sesudah",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.804756",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Riwayat Jadwal Praktik Dokter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "nama_dokter,dokter,jadwal,jenis_perubahan",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_dokter"
+}

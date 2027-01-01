@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.093825",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tanggal_pelayanan",
+  "dokter",
+  "nama_dokter",
+  "column_break_identitas",
+  "penanggung_jawab",
+  "nama_penanggung_jawab",
+  "waktu_selesai_praktik",
+  "batas_sla",
+  "section_petugas",
+  "petugas",
+  "section_pasien",
+  "pasien",
+  "section_status",
+  "status",
+  "waktu_import"
+ ],
+ "fields": [
+  {
+   "default": "LKR-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "LKR-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tanggal_pelayanan",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tanggal Pelayanan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Dokter",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Dokter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_identitas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "penanggung_jawab",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Penanggung Jawab",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nama_penanggung_jawab",
+   "fieldtype": "Data",
+   "label": "Nama Penanggung Jawab",
+   "read_only": 1
+  },
+  {
+   "description": "Diisi petugas. Dasar batas SLA (waktu selesai praktik + 2 jam).",
+   "fieldname": "waktu_selesai_praktik",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai Praktik"
+  },
+  {
+   "description": "Otomatis: Waktu Selesai Praktik + 2 jam",
+   "fieldname": "batas_sla",
+   "fieldtype": "Datetime",
+   "label": "Batas SLA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_petugas",
+   "fieldtype": "Section Break",
+   "label": "Petugas"
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Table",
+   "label": "Petugas",
+   "options": "Laporan Petugas",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_pasien",
+   "fieldtype": "Section Break",
+   "label": "Daftar Pasien"
+  },
+  {
+   "fieldname": "pasien",
+   "fieldtype": "Table",
+   "label": "Pasien",
+   "options": "Laporan Pasien"
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "Status Form"
+  },
+  {
+   "default": "Terbuka",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Terbuka\nDiimpor\nSelesai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_import",
+   "fieldtype": "Datetime",
+   "label": "Waktu Impor",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.093825",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Laporan Hasil Kerja Rawat Jalan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Staf Pelaksana",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Koordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "tanggal_pelayanan,dokter,nama_dokter,penanggung_jawab",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nama_dokter",
+ "track_changes": 1
+}

@@ -1,0 +1,42 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2027-01-01 20:19:25.115773",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "javascript": "frappe.query_reports[\"Rekap Pasien per Petugas per Bulan\"] = {\n\tfilters: [\n\t\t{\n\t\t\tfieldname: \"bulan_terakhir\",\n\t\t\tlabel: __(\"Bulan Terakhir\"),\n\t\t\tfieldtype: \"Select\",\n\t\t\toptions: [\"3\", \"6\", \"12\", \"18\", \"24\"],\n\t\t\tdefault: \"12\",\n\t\t\treqd: 1,\n\t\t},\n\t],\n};\n",
+ "letter_head": null,
+ "modified": "2026-12-02 13:47:22.428603",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rekap Pasien per Petugas per Bulan",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Appointment Rehabilitasi Medik",
+ "report_name": "Rekap Pasien per Petugas per Bulan",
+ "report_script": "# Rekap jumlah pasien (unik) per petugas per bulan.\n# Dipakai tabel Query Report sekaligus sumber chart Dashboard\n# \"Jumlah Pasien per Petugas per Bulan\".\nNAMA_BULAN = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"Mei\", \"Jun\", \"Jul\", \"Agu\", \"Sep\", \"Okt\", \"Nov\", \"Des\"]\n\nf = filters or {}\njumlah_bulan = frappe.utils.cint(f.get(\"bulan_terakhir\") or 12)\nif jumlah_bulan <= 0:\n\tjumlah_bulan = 12\n\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\nakhir = frappe.utils.get_last_day(hari_ini)\nmulai = frappe.utils.get_first_day(frappe.utils.add_months(hari_ini, 1 - jumlah_bulan))\n\nrows = frappe.get_list(\n\t\"Appointment Rehabilitasi Medik\",\n\tfields=[\"data_petugas\", \"nama_petugas\", \"tanggal_kunjungan\", \"data_pasien\"],\n\tfilters=[\n\t\t[\"tanggal_kunjungan\", \">=\", str(mulai)],\n\t\t[\"tanggal_kunjungan\", \"<=\", str(akhir)],\n\t],\n\tlimit=0,\n)\n\n# daftar bulan (tahun, bulan) dari mulai s/d akhir\nbulan_list = []\ntahun_ke = mulai.year\nbulan_ke = mulai.month\nwhile (tahun_ke, bulan_ke) <= (akhir.year, akhir.month):\n\tbulan_list.append((tahun_ke, bulan_ke))\n\tbulan_ke = bulan_ke + 1\n\tif bulan_ke > 12:\n\t\tbulan_ke = 1\n\t\ttahun_ke = tahun_ke + 1\n\n# nama petugas dari Employee\nids = []\nfor r in rows:\n\tkunci = r[\"data_petugas\"] or \"\"\n\tif kunci and kunci not in ids:\n\t\tids.append(kunci)\n\npeta_nama = {}\nif ids:\n\tfor e in frappe.get_list(\n\t\t\"Employee\", filters=[[\"name\", \"in\", ids]], fields=[\"name\", \"employee_name\"], limit=0\n\t):\n\t\tpeta_nama[e[\"name\"]] = e[\"employee_name\"] or e[\"name\"]\n\n# grup[label][(tahun, bulan)] = {pasien: set(), kunjungan: int}\ngrup = {}\ntotal = {}\nfor r in rows:\n\tkunci = r[\"data_petugas\"] or \"\"\n\tlabel = peta_nama.get(kunci) if kunci else None\n\tif not label:\n\t\tlabel = r[\"nama_petugas\"] or \"(Belum Diisi)\"\n\n\td = frappe.utils.getdate(r[\"tanggal_kunjungan\"])\n\tidx = (d.year, d.month)\n\tif idx not in bulan_list:\n\t\tcontinue\n\n\tg = grup.setdefault(label, {})\n\tsel = g.setdefault(idx, {\"pasien\": set(), \"kunjungan\": 0})\n\tsel[\"kunjungan\"] = sel[\"kunjungan\"] + 1\n\n\tt = total.setdefault(label, {\"pasien\": set(), \"kunjungan\": 0})\n\tt[\"kunjungan\"] = t[\"kunjungan\"] + 1\n\n\tpasien = r[\"data_pasien\"]\n\tif pasien:\n\t\tsel[\"pasien\"].add(pasien)\n\t\tt[\"pasien\"].add(pasien)\n\n# urutkan petugas: pasien terbanyak dulu\nurutan = []\nfor label in total:\n\turutan.append((len(total[label][\"pasien\"]), total[label][\"kunjungan\"], label))\nurutan = sorted(urutan, reverse=True)\n\nlabels_bulan = []\nfor (tahun_ke, bulan_ke) in bulan_list:\n\tlabels_bulan.append(\"%s %s\" % (NAMA_BULAN[bulan_ke - 1], tahun_ke))\n\ncolumns = [{\"label\": \"Petugas\", \"fieldname\": \"petugas\", \"fieldtype\": \"Data\", \"width\": 240}]\nfor (tahun_ke, bulan_ke) in bulan_list:\n\tcolumns.append(\n\t\t{\n\t\t\t\"label\": \"%s %s\" % (NAMA_BULAN[bulan_ke - 1], tahun_ke),\n\t\t\t\"fieldname\": \"b_%s_%02d\" % (tahun_ke, bulan_ke),\n\t\t\t\"fieldtype\": \"Int\",\n\t\t\t\"width\": 95,\n\t\t}\n\t)\ncolumns.append(\n\t{\"label\": \"Total Pasien\", \"fieldname\": \"total_pasien\", \"fieldtype\": \"Int\", \"width\": 110}\n)\ncolumns.append(\n\t{\n\t\t\"label\": \"Total Kunjungan\",\n\t\t\"fieldname\": \"total_kunjungan\",\n\t\t\"fieldtype\": \"Int\",\n\t\t\"width\": 130,\n\t}\n)\n\nbaris_hasil = []\ndatasets = []\nsemua_pasien = set()\ntotal_kunjungan = 0\nfor (jumlah_pasien, jumlah_kunjungan, label) in urutan:\n\tbaris = {\"petugas\": label}\n\tnilai = []\n\tfor (tahun_ke, bulan_ke) in bulan_list:\n\t\tsel = grup.get(label, {}).get((tahun_ke, bulan_ke))\n\t\tn = len(sel[\"pasien\"]) if sel else 0\n\t\tbaris[\"b_%s_%02d\" % (tahun_ke, bulan_ke)] = n\n\t\tnilai.append(n)\n\tbaris[\"total_pasien\"] = jumlah_pasien\n\tbaris[\"total_kunjungan\"] = jumlah_kunjungan\n\tbaris_hasil.append(baris)\n\ttotal_kunjungan = total_kunjungan + jumlah_kunjungan\n\n\tfor p in total[label][\"pasien\"]:\n\t\tsemua_pasien.add(p)\n\n\tif len(datasets) < 12:\n\t\tdatasets.append({\"name\": label, \"values\": nilai})\n\nchart = {\"data\": {\"labels\": labels_bulan, \"datasets\": datasets}}\n\nreport_summary = [\n\t{\"label\": \"Total Pasien (unik)\", \"value\": len(semua_pasien), \"datatype\": \"Int\"},\n\t{\"label\": \"Total Kunjungan\", \"value\": total_kunjungan, \"datatype\": \"Int\"},\n\t{\"label\": \"Jumlah Petugas\", \"value\": len(urutan), \"datatype\": \"Int\"},\n]\n\ndata = [columns, baris_hasil, None, chart, report_summary, 1]\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Staf Pelaksana"
+  },
+  {
+   "role": "Koordinator"
+  },
+  {
+   "role": "Staf Rawat Inap"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

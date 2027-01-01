@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:32.320274",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sumber_data",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 6,
+   "fieldname": "sumber_data",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sumber Data",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "keterangan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:32.320274",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Profil Indikator Sumber Data",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

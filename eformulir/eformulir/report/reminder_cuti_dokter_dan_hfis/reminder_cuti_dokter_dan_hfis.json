@@ -1,0 +1,128 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [
+  {
+   "fieldname": "tanggal",
+   "fieldtype": "Data",
+   "label": "Tanggal",
+   "width": 105
+  },
+  {
+   "fieldname": "jam",
+   "fieldtype": "Data",
+   "label": "Jam",
+   "width": 70
+  },
+  {
+   "fieldname": "nama_dokter",
+   "fieldtype": "Data",
+   "label": "Dokter",
+   "width": 220
+  },
+  {
+   "fieldname": "kegiatan",
+   "fieldtype": "Data",
+   "label": "Kegiatan",
+   "width": 260
+  },
+  {
+   "fieldname": "status_kegiatan",
+   "fieldtype": "Data",
+   "label": "Status",
+   "width": 105
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Data",
+   "label": "Keterangan",
+   "width": 340
+  },
+  {
+   "fieldname": "periode_cuti",
+   "fieldtype": "Data",
+   "label": "Periode Cuti",
+   "width": 160
+  },
+  {
+   "fieldname": "dokter_pengganti",
+   "fieldtype": "Data",
+   "label": "Dokter Pengganti",
+   "width": 180
+  },
+  {
+   "fieldname": "nama_cuti",
+   "fieldtype": "Data",
+   "label": "No. Cuti",
+   "width": 130
+  }
+ ],
+ "creation": "2027-01-01 20:19:25.212886",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "default": "Today",
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "label": "Tanggal Kegiatan",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "Belum",
+   "fieldname": "status_kegiatan",
+   "fieldtype": "Select",
+   "label": "Status",
+   "mandatory": 0,
+   "options": "Belum\nSudah\nSemua",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "dokter",
+   "fieldtype": "Link",
+   "label": "Dokter",
+   "mandatory": 0,
+   "options": "Dokter Penanggung Jawab Pelayanan",
+   "wildcard_filter": 0
+  },
+  {
+   "default": "0",
+   "fieldname": "tampilkan_terlewat",
+   "fieldtype": "Check",
+   "label": "Tampilkan yang terlewat (sebelum tanggal)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "javascript": "frappe.query_reports[\"Reminder Cuti Dokter dan HFIS\"] = {\n\tformatter: function (value, row, column, data, format_cell) {\n\t\tif (!data) {\n\t\t\treturn value;\n\t\t}\n\n\t\tlet teks = value === null || value === undefined ? \"\" : value;\n\n\t\tif (data.status_kegiatan === \"TERLAMBAT\") {\n\t\t\treturn `<span style=\"color:#c0392b;font-weight:700\">${teks}</span>`;\n\t\t}\n\t\tif (data.kegiatan && String(data.kegiatan).indexOf(\"Nonaktifkan\") === 0) {\n\t\t\treturn `<span style=\"color:#c0392b\">${teks}</span>`;\n\t\t}\n\t\tif (data.kegiatan && String(data.kegiatan).indexOf(\"Pengingat\") === 0) {\n\t\t\treturn `<span style=\"color:#b9770e\">${teks}</span>`;\n\t\t}\n\t\tif (data.kegiatan && String(data.kegiatan).indexOf(\"Aktifkan\") === 0) {\n\t\t\treturn `<span style=\"color:#1e8449\">${teks}</span>`;\n\t\t}\n\n\t\treturn format_cell ? format_cell(value, row, column, data) : teks;\n\t},\n};\n",
+ "letter_head": null,
+ "modified": "2026-11-24 13:50:18.984531",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Reminder Cuti Dokter dan HFIS",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Cuti Dokter",
+ "report_name": "Reminder Cuti Dokter dan HFIS",
+ "report_script": "tanggal = filters.get(\"tanggal\") or frappe.utils.nowdate()\nstatus = filters.get(\"status_kegiatan\") or \"Belum\"\ndokter = filters.get(\"dokter\")\nterlewat = frappe.utils.cint(filters.get(\"tampilkan_terlewat\"))\n\nparam = {\"tanggal\": tanggal}\nsyarat = \"r.tanggal = %(tanggal)s\"\nif status != \"Semua\":\n    syarat = syarat + \" and ifnull(r.status_kegiatan, 'Belum') = %(status)s\"\n    param[\"status\"] = status\nif dokter:\n    syarat = syarat + \" and p.dokter = %(dokter)s\"\n    param[\"dokter\"] = dokter\nif terlewat and status == \"Belum\":\n    syarat = \"r.tanggal <= %(tanggal)s and ifnull(r.status_kegiatan, 'Belum') = 'Belum'\"\n    if dokter:\n        syarat = syarat + \" and p.dokter = %(dokter)s\"\n\nbaris_data = frappe.db.sql(\n    \"\"\"select r.tanggal, r.jam, p.nama_dokter, r.kegiatan,\n              ifnull(r.status_kegiatan, 'Belum'), ifnull(r.keterangan, ''),\n              p.cuti_mulai, p.cuti_sampai, ifnull(p.dokter_pengganti, ''), p.name\n       from `tabRincian Cuti Dokter` r\n       inner join `tabCuti Dokter` p on p.name = r.parent\n       where r.parenttype = 'Cuti Dokter'\n         and ifnull(p.status, '') != 'Dibatalkan'\n         and \"\"\" + syarat + \"\"\"\n       order by r.tanggal, r.jam, p.nama_dokter\"\"\",\n    param,\n)\n\nhari_ini = frappe.utils.getdate(frappe.utils.nowdate())\n\nbaris = []\nfor d in baris_data:\n    tgl = frappe.utils.getdate(d[0])\n    jam = \"-\"\n    if d[1]:\n        bagian = str(d[1]).split(\":\")\n        jam = \"%02d:%02d\" % (int(bagian[0]), int(bagian[1]))\n    status_teks = (d[4] or \"Belum\").strip()\n    if status_teks == \"Belum\" and tgl < hari_ini:\n        status_teks = \"TERLAMBAT\"\n    periode = frappe.utils.formatdate(frappe.utils.getdate(d[6]), \"dd-mm-yyyy\") + \" s/d \" + frappe.utils.formatdate(\n        frappe.utils.getdate(d[7]), \"dd-mm-yyyy\"\n    )\n    baris.append(\n        [\n            frappe.utils.formatdate(tgl, \"dd-mm-yyyy\"),\n            jam,\n            d[2] or \"\",\n            d[3] or \"\",\n            status_teks,\n            d[5] or \"\",\n            periode,\n            d[8] or \"\",\n            d[9] or \"\",\n        ]\n    )\n\nresult = baris\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

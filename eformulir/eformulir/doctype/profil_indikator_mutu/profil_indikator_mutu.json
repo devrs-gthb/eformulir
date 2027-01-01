@@ -1,0 +1,433 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.475379",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tab_identitas",
+  "sb_identitas",
+  "judul_indikator",
+  "kategori",
+  "unit_kerja",
+  "tahun_berlaku",
+  "cb_identitas",
+  "quality_goal",
+  "kode_indikator",
+  "aktif",
+  "target_standar",
+  "arah_target",
+  "tab_profil",
+  "sb_dasar",
+  "dasar_pemikiran",
+  "tujuan",
+  "definisi_operasional",
+  "sb_dimensi",
+  "dimensi_mutu",
+  "jenis_indikator",
+  "satuan_pengukuran",
+  "sb_ukur",
+  "numerator",
+  "denominator",
+  "formula",
+  "tab_kriteria",
+  "sb_kriteria",
+  "kriteria_inklusi",
+  "kriteria_eksklusi",
+  "sb_sumber",
+  "sumber_data",
+  "tab_metode",
+  "sb_sampel",
+  "melakukan_sampling",
+  "metode_sampling",
+  "sb_metode",
+  "wilayah_pengamatan",
+  "metode_pengumpulan_data",
+  "rencana_analisis",
+  "rencana_analisis_lainnya",
+  "frekuensi_penilaian",
+  "periode_pelaporan",
+  "tab_pj",
+  "sb_pj",
+  "penanggung_jawab_indikator",
+  "pengumpul_data_indikator",
+  "sb_penyebaran",
+  "penyebaran_hasil",
+  "tab_target",
+  "sb_target",
+  "target_capaian",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "PMU-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PMU-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tab_identitas",
+   "fieldtype": "Tab Break",
+   "label": "Identitas"
+  },
+  {
+   "fieldname": "sb_identitas",
+   "fieldtype": "Section Break",
+   "label": "Identitas Indikator"
+  },
+  {
+   "columns": 4,
+   "fieldname": "judul_indikator",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Judul Indikator",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "kategori",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kategori",
+   "options": "Indikator Nasional Mutu\nIndikator Mutu Rumah Sakit\nIndikator Mutu Syariah\nIndikator Mutu Prioritas Unit",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "default": "Instalasi Rawat Jalan",
+   "fieldname": "unit_kerja",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Kerja"
+  },
+  {
+   "fieldname": "tahun_berlaku",
+   "fieldtype": "Data",
+   "label": "Tahun Berlaku"
+  },
+  {
+   "fieldname": "cb_identitas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quality_goal",
+   "fieldtype": "Link",
+   "label": "Indikator Mutu (Quality Goal)",
+   "options": "Quality Goal"
+  },
+  {
+   "fieldname": "kode_indikator",
+   "fieldtype": "Data",
+   "label": "Kode Indikator"
+  },
+  {
+   "default": "1",
+   "fieldname": "aktif",
+   "fieldtype": "Check",
+   "label": "Aktif"
+  },
+  {
+   "fieldname": "target_standar",
+   "fieldtype": "Percent",
+   "label": "Target Standar Tahun Berjalan (%)"
+  },
+  {
+   "default": "\u2265 Semakin tinggi semakin baik",
+   "fieldname": "arah_target",
+   "fieldtype": "Select",
+   "label": "Arah Target",
+   "options": "\u2265 Semakin tinggi semakin baik\n\u2264 Semakin rendah semakin baik"
+  },
+  {
+   "fieldname": "tab_profil",
+   "fieldtype": "Tab Break",
+   "label": "Profil Indikator"
+  },
+  {
+   "fieldname": "sb_dasar",
+   "fieldtype": "Section Break",
+   "label": "Dasar Pemikiran dan Tujuan"
+  },
+  {
+   "fieldname": "dasar_pemikiran",
+   "fieldtype": "Text",
+   "label": "Dasar Pemikiran"
+  },
+  {
+   "fieldname": "tujuan",
+   "fieldtype": "Text",
+   "label": "Tujuan"
+  },
+  {
+   "fieldname": "definisi_operasional",
+   "fieldtype": "Text",
+   "label": "Definisi Operasional"
+  },
+  {
+   "fieldname": "sb_dimensi",
+   "fieldtype": "Section Break",
+   "label": "Dimensi dan Jenis Indikator"
+  },
+  {
+   "fieldname": "dimensi_mutu",
+   "fieldtype": "Select",
+   "label": "Dimensi Mutu",
+   "options": "Efisien\nAman\nTepat Waktu\nEfektif\nKesetaraan\nBerorientasi pada pasien"
+  },
+  {
+   "fieldname": "jenis_indikator",
+   "fieldtype": "Select",
+   "label": "Jenis Indikator",
+   "options": "Struktur\nProses\nOutcome\nProses dan Outcome"
+  },
+  {
+   "default": "Persentase (%)",
+   "fieldname": "satuan_pengukuran",
+   "fieldtype": "Data",
+   "label": "Satuan Pengukuran"
+  },
+  {
+   "fieldname": "sb_ukur",
+   "fieldtype": "Section Break",
+   "label": "Numerator, Denominator dan Formula"
+  },
+  {
+   "fieldname": "numerator",
+   "fieldtype": "Text",
+   "label": "Numerator"
+  },
+  {
+   "fieldname": "denominator",
+   "fieldtype": "Text",
+   "label": "Denominator"
+  },
+  {
+   "fieldname": "formula",
+   "fieldtype": "Small Text",
+   "label": "Formula"
+  },
+  {
+   "fieldname": "tab_kriteria",
+   "fieldtype": "Tab Break",
+   "label": "Kriteria dan Sumber Data"
+  },
+  {
+   "fieldname": "sb_kriteria",
+   "fieldtype": "Section Break",
+   "label": "Kriteria"
+  },
+  {
+   "fieldname": "kriteria_inklusi",
+   "fieldtype": "Text",
+   "label": "Kriteria Inklusi"
+  },
+  {
+   "fieldname": "kriteria_eksklusi",
+   "fieldtype": "Text",
+   "label": "Kriteria Eksklusi"
+  },
+  {
+   "fieldname": "sb_sumber",
+   "fieldtype": "Section Break",
+   "label": "Sumber Data"
+  },
+  {
+   "fieldname": "sumber_data",
+   "fieldtype": "Table",
+   "label": "Sumber Data",
+   "options": "Profil Indikator Sumber Data"
+  },
+  {
+   "fieldname": "tab_metode",
+   "fieldtype": "Tab Break",
+   "label": "Metode"
+  },
+  {
+   "fieldname": "sb_sampel",
+   "fieldtype": "Section Break",
+   "label": "Sampel"
+  },
+  {
+   "default": "Tidak",
+   "fieldname": "melakukan_sampling",
+   "fieldtype": "Select",
+   "label": "Melakukan Sampling",
+   "options": "Tidak\nYa"
+  },
+  {
+   "depends_on": "eval:doc.melakukan_sampling=='Ya'",
+   "fieldname": "metode_sampling",
+   "fieldtype": "Select",
+   "label": "Metode Sampling",
+   "options": "\nSystematic Random Sampling\nConvenience Sampling"
+  },
+  {
+   "fieldname": "sb_metode",
+   "fieldtype": "Section Break",
+   "label": "Metode Pengumpulan dan Analisis"
+  },
+  {
+   "fieldname": "wilayah_pengamatan",
+   "fieldtype": "Data",
+   "label": "Wilayah Pengamatan"
+  },
+  {
+   "fieldname": "metode_pengumpulan_data",
+   "fieldtype": "Select",
+   "label": "Metode Pengumpulan Data",
+   "options": "Retrospektif\nConcurrent"
+  },
+  {
+   "fieldname": "rencana_analisis",
+   "fieldtype": "Select",
+   "label": "Rencana Analisis",
+   "options": "Diagram Garis\nDiagram Batang\nDiagram Pie\nLainnya"
+  },
+  {
+   "depends_on": "eval:doc.rencana_analisis=='Lainnya'",
+   "fieldname": "rencana_analisis_lainnya",
+   "fieldtype": "Data",
+   "label": "Rencana Analisis Lainnya"
+  },
+  {
+   "default": "Bulanan",
+   "fieldname": "frekuensi_penilaian",
+   "fieldtype": "Data",
+   "label": "Frekuensi Penilaian Data"
+  },
+  {
+   "default": "Bulanan",
+   "fieldname": "periode_pelaporan",
+   "fieldtype": "Data",
+   "label": "Periode Pelaporan"
+  },
+  {
+   "fieldname": "tab_pj",
+   "fieldtype": "Tab Break",
+   "label": "Penanggung Jawab"
+  },
+  {
+   "fieldname": "sb_pj",
+   "fieldtype": "Section Break",
+   "label": "Penanggung Jawab Indikator"
+  },
+  {
+   "default": "Kepala Instalasi Rawat Jalan",
+   "fieldname": "penanggung_jawab_indikator",
+   "fieldtype": "Data",
+   "label": "Penanggung Jawab Indikator"
+  },
+  {
+   "default": "PIC Mutu Instalasi Rawat Jalan",
+   "fieldname": "pengumpul_data_indikator",
+   "fieldtype": "Data",
+   "label": "Pengumpul Data Indikator"
+  },
+  {
+   "fieldname": "sb_penyebaran",
+   "fieldtype": "Section Break",
+   "label": "Rencana Penyebaran Hasil Capaian"
+  },
+  {
+   "fieldname": "penyebaran_hasil",
+   "fieldtype": "Table",
+   "label": "Rencana Penyebaran Hasil Capaian",
+   "options": "Profil Indikator Penyebaran Hasil"
+  },
+  {
+   "fieldname": "tab_target",
+   "fieldtype": "Tab Break",
+   "label": "Target Capaian"
+  },
+  {
+   "fieldname": "sb_target",
+   "fieldtype": "Section Break",
+   "label": "Target Capaian per Tahun"
+  },
+  {
+   "fieldname": "target_capaian",
+   "fieldtype": "Table",
+   "label": "Target Capaian",
+   "options": "Profil Indikator Target"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Profil Indikator Mutu",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.475379",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Profil Indikator Mutu",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kepala Instalasi",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "judul_indikator,kategori,unit_kerja",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "judul_indikator",
+ "track_changes": 1
+}

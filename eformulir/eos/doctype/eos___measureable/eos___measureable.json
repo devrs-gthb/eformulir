@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "OES-MSRBL-.YYYY.-.#####",
+ "creation": "2027-01-01 20:14:31.362186",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "add_a_measurable_section",
+  "name1",
+  "goal_type",
+  "goal",
+  "unit",
+  "column_break_xiog",
+  "owner_eos_measurable",
+  "employee_name",
+  "description"
+ ],
+ "fields": [
+  {
+   "description": "What gets measured gets done.\nMeasurables are the activities or results that we must achieve on a weekly basis in order to have successful weeks, and thus successful months, quarters, and years.",
+   "fieldname": "add_a_measurable_section",
+   "fieldtype": "Section Break",
+   "label": "Add a Measurable"
+  },
+  {
+   "description": "What are you measuring?",
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Measureable"
+  },
+  {
+   "fieldname": "goal_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Goal Type",
+   "options": "\nAt least (\u2265)\nAt most (\u2264)\nExactly (=)\nGreater than (>)\nLess than (<)"
+  },
+  {
+   "description": "e.g 50",
+   "fieldname": "goal",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Goal"
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Unit",
+   "options": "\nNumber\nPercent (%)\nSeconds\nMinutes\nHours\nDays\nRupiah (Rp)"
+  },
+  {
+   "fieldname": "column_break_xiog",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "owner_eos_measurable",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "owner_eos_measurable.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.362186",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Measureable",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

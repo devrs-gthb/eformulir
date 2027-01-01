@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 20:14:34.716167",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "bagian_indikator",
+  "indikator_mutu",
+  "kolom_kiri",
+  "tahun",
+  "bulan",
+  "standar",
+  "unit_kerja",
+  "bagian_analisa",
+  "analisa_unit",
+  "rekomendasi",
+  "tindak_lanjut"
+ ],
+ "fields": [
+  {
+   "default": "RIM-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "RIM-.YYYY.-\nRIM-MANUAL-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bagian_indikator",
+   "fieldtype": "Section Break",
+   "label": "Indikator dan Periode"
+  },
+  {
+   "fieldname": "indikator_mutu",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Indikator Mutu",
+   "options": "Quality Goal",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kolom_kiri",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "4 digit, contoh 2026",
+   "fieldname": "tahun",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tahun",
+   "length": 4,
+   "reqd": 1
+  },
+  {
+   "description": "Kosongkan bila teks berlaku untuk setahun penuh",
+   "fieldname": "bulan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Bulan",
+   "options": "\n01\n02\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12"
+  },
+  {
+   "default": "80",
+   "description": "Target capaian indikator ini, contoh 80 atau 85",
+   "fieldname": "standar",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Standar (%)",
+   "precision": "2"
+  },
+  {
+   "default": "Instalasi Rawat Jalan",
+   "fieldname": "unit_kerja",
+   "fieldtype": "Data",
+   "label": "Unit Kerja"
+  },
+  {
+   "fieldname": "bagian_analisa",
+   "fieldtype": "Section Break",
+   "label": "Analisa dan Tindak Lanjut"
+  },
+  {
+   "fieldname": "analisa_unit",
+   "fieldtype": "Small Text",
+   "label": "Analisa Unit"
+  },
+  {
+   "fieldname": "rekomendasi",
+   "fieldtype": "Small Text",
+   "label": "Rekomendasi"
+  },
+  {
+   "fieldname": "tindak_lanjut",
+   "fieldtype": "Small Text",
+   "label": "Tindak Lanjut"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:34.716167",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rekapitulasi Indikator Mutu",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "indikator_mutu,tahun,bulan",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "indikator_mutu",
+ "track_changes": 1
+}

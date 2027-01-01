@@ -1,0 +1,97 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [
+  {
+   "fieldname": "bulan",
+   "fieldtype": "Data",
+   "label": "Bulan",
+   "width": 160
+  },
+  {
+   "fieldname": "hari",
+   "fieldtype": "Int",
+   "label": "Hari Terisi",
+   "width": 100
+  },
+  {
+   "fieldname": "numerator",
+   "fieldtype": "Int",
+   "label": "Numerator",
+   "width": 110
+  },
+  {
+   "fieldname": "denominator",
+   "fieldtype": "Int",
+   "label": "Denominator",
+   "width": 120
+  },
+  {
+   "fieldname": "persentase",
+   "fieldtype": "Data",
+   "label": "Persentase",
+   "width": 110
+  },
+  {
+   "fieldname": "standar",
+   "fieldtype": "Data",
+   "label": "Standar",
+   "width": 100
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Data",
+   "label": "Keterangan",
+   "width": 150
+  }
+ ],
+ "creation": "2027-01-01 20:19:25.158450",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "indikator_mutu",
+   "fieldtype": "Link",
+   "label": "Indikator Mutu",
+   "mandatory": 1,
+   "options": "Quality Goal",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "tahun",
+   "fieldtype": "Int",
+   "label": "Tahun (kosongkan = tahun berjalan)",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-11-21 12:30:47.580489",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Rekapitulasi Tahunan Indikator Mutu",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Pengkajian Mutu Harian",
+ "report_name": "Rekapitulasi Tahunan Indikator Mutu",
+ "report_script": "indikator = filters.get(\"indikator_mutu\")\n\nif not indikator:\n    frappe.throw(\"Pilih Indikator Mutu terlebih dahulu\")\n\ntahun_teks = str(filters.get(\"tahun\") or \"\").strip()\nif not tahun_teks or tahun_teks == \"0\":\n    tahun_teks = frappe.utils.nowdate()[0:4]\ntahun = int(tahun_teks)\nawal = \"%04d-01-01\" % tahun\nakhir = \"%04d-12-31\" % tahun\n\nhitung = frappe.db.sql(\n    \"\"\"select month(p.tanggal_observasi) as bln,\n              count(i.name) as den,\n              sum(case when i.penilaian_mutu = 'Dilakukan' then 1 else 0 end) as num,\n              count(distinct date(p.tanggal_observasi)) as hari\n       from `tabIndikator Mutu` i\n       inner join `tabPengkajian Mutu Harian` p on p.name = i.parent\n       where i.parenttype = 'Pengkajian Mutu Harian'\n         and i.indikator_mutu = %(indikator)s\n         and p.tanggal_observasi between %(awal)s and %(akhir)s\n       group by month(p.tanggal_observasi)\"\"\",\n    {\"indikator\": indikator, \"awal\": awal, \"akhir\": akhir},\n    as_dict=1,\n)\n\nper_bulan = {}\nfor h in hitung:\n    per_bulan[int(h.bln)] = {\"num\": int(h.num or 0), \"den\": int(h.den or 0), \"hari\": int(h.hari or 0)}\n\n# standar dari Profil Indikator Mutu tahun berjalan, cadangan dari Quality Goal Objective\ntarget = frappe.db.sql(\n    \"\"\"select target_standar, arah_target from `tabProfil Indikator Mutu`\n       where quality_goal = %(indikator)s and tahun_berlaku = %(tahun)s and docstatus < 2\n       order by modified desc limit 1\"\"\",\n    {\"indikator\": indikator, \"tahun\": str(tahun)},\n)\nstandar = 0.0\narah = \"tinggi\"\nif target:\n    standar = float(target[0][0] or 0)\n    if \"rendah\" in (target[0][1] or \"\").lower():\n        arah = \"rendah\"\nelse:\n    sasaran = frappe.db.sql(\n        \"\"\"select objective from `tabQuality Goal Objective`\n           where parent = %(indikator)s and uom = 'Percent'\"\"\",\n        {\"indikator\": indikator},\n    )\n    if sasaran:\n        standar = float(sasaran[0][0] or 0)\n\nteks_standar = (\"%.2f\" % standar).replace(\".\", \",\") + \" %\"\nNAMA_BULAN = [\"JANUARI\", \"FEBRUARI\", \"MARET\", \"APRIL\", \"MEI\", \"JUNI\",\n              \"JULI\", \"AGUSTUS\", \"SEPTEMBER\", \"OKTOBER\", \"NOVEMBER\", \"DESEMBER\"]\n\nbaris = []\ntotal_num = 0\ntotal_den = 0\ntotal_hari = 0\nfor i in range(1, 13):\n    d = per_bulan.get(i) or {\"num\": 0, \"den\": 0, \"hari\": 0}\n    total_num = total_num + d[\"num\"]\n    total_den = total_den + d[\"den\"]\n    total_hari = total_hari + d[\"hari\"]\n    if d[\"den\"]:\n        hasil = d[\"num\"] * 100.0 / d[\"den\"]\n        persen_teks = (\"%.2f\" % hasil).replace(\".\", \",\") + \" %\"\n        tercapai = (hasil <= standar) if arah == \"rendah\" else (hasil >= standar)\n        keterangan = \"Tercapai\" if tercapai else \"Belum Tercapai\"\n    else:\n        persen_teks = \"-\"\n        keterangan = \"-\"\n    baris.append({\n        \"bulan\": NAMA_BULAN[i - 1] + \" \" + str(tahun),\n        \"hari\": d[\"hari\"],\n        \"numerator\": d[\"num\"],\n        \"denominator\": d[\"den\"],\n        \"persentase\": persen_teks,\n        \"standar\": teks_standar,\n        \"keterangan\": keterangan,\n    })\n\nif total_den:\n    hasil_total = total_num * 100.0 / total_den\n    persen_total = (\"%.2f\" % hasil_total).replace(\".\", \",\") + \" %\"\n    tercapai_total = (hasil_total <= standar) if arah == \"rendah\" else (hasil_total >= standar)\n    keterangan_total = \"Tercapai\" if tercapai_total else \"Belum Tercapai\"\nelse:\n    persen_total = \"-\"\n    keterangan_total = \"-\"\n\nbaris.append({\n    \"bulan\": \"TOTAL TAHUN \" + str(tahun) + \" ( \" + persen_total + \" )\",\n    \"hari\": total_hari,\n    \"numerator\": total_num,\n    \"denominator\": total_den,\n    \"persentase\": persen_total,\n    \"standar\": teks_standar,\n    \"keterangan\": keterangan_total,\n})\n\nresult = baris\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Koordinator"
+  },
+  {
+   "role": "Staf Pelaksana"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

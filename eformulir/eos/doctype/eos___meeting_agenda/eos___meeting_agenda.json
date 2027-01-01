@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:31.429361",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section",
+  "duration",
+  "start",
+  "end",
+  "total_time",
+  "column_break_biqq",
+  "meeting_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Section",
+   "options": "\nWelcome\nSegue\nCheck-In\nScorecard\nNumber Review\nRock Review\nRate the Quarter\nV/TO Review\nSet Rocks\nHeadlines\nTo-Do List\nIDS\nTeam Health Check\nConclude\nSchedule Next Quarterly\nMeeting Rating"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Duration",
+   "options": "\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n7 min\n8 min\n9 min\n10 min\n15 min\n20 min\n25 min\n30 min\n35 min\n40 min\n45 min\n50 min\n55 min\n60 min (1 hr)\n65 min\n70 min\n75 min\n80 min\n85 min\n90 min\n95 min\n100 min\n105 min\n110 min\n115 min\n120 min (2 hr)\n135 min\n150 min\n165 min\n180 min (3 hr)\n195 min\n210 min\n225 min\n240 min (4 hr)"
+  },
+  {
+   "fieldname": "start",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "End Time"
+  },
+  {
+   "fieldname": "total_time",
+   "fieldtype": "HTML",
+   "label": "Total Time"
+  },
+  {
+   "fieldname": "column_break_biqq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meeting_notes",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.429361",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Meeting Agenda",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

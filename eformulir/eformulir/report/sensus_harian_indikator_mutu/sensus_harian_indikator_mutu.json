@@ -1,0 +1,91 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [
+  {
+   "fieldname": "tanggal",
+   "fieldtype": "Data",
+   "label": "Tanggal",
+   "width": 110
+  },
+  {
+   "fieldname": "hari",
+   "fieldtype": "Data",
+   "label": "Hari",
+   "width": 90
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Data",
+   "label": "Keterangan",
+   "width": 200
+  },
+  {
+   "fieldname": "numerator",
+   "fieldtype": "Int",
+   "label": "Numerator",
+   "width": 110
+  },
+  {
+   "fieldname": "denominator",
+   "fieldtype": "Int",
+   "label": "Denominator",
+   "width": 120
+  },
+  {
+   "fieldname": "persentase",
+   "fieldtype": "Data",
+   "label": "Persentase",
+   "width": 110
+  }
+ ],
+ "creation": "2027-01-01 20:19:25.229573",
+ "default_print_format": "Formulir Sensus Harian Indikator Mutu",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [
+  {
+   "fieldname": "indikator_mutu",
+   "fieldtype": "Link",
+   "label": "Indikator Mutu",
+   "mandatory": 1,
+   "options": "Quality Goal",
+   "wildcard_filter": 0
+  },
+  {
+   "default": "Today",
+   "fieldname": "bulan",
+   "fieldtype": "Date",
+   "label": "Bulan",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 2,
+ "is_standard": "Yes",
+ "javascript": "frappe.query_reports[\"Sensus Harian Indikator Mutu\"] = {\n\tformatter: function (value, row, column, data, format_cell) {\n\t\tif (!data) {\n\t\t\treturn value;\n\t\t}\n\n\t\tlet teks = value === null || value === undefined ? \"\" : value;\n\n\t\t// baris TOTAL dibuat tebal\n\t\tif (data.tanggal && String(data.tanggal).indexOf(\"TOTAL\") === 0) {\n\t\t\treturn `<span style=\"font-weight: 600\">${teks}</span>`;\n\t\t}\n\n\t\t// hari Minggu dan libur nasional / cuti bersama diberi warna merah\n\t\tif (data.keterangan) {\n\t\t\treturn `<span style=\"color: #c0392b; font-weight: 600\">${teks}</span>`;\n\t\t}\n\n\t\treturn format_cell ? format_cell(value, row, column, data) : teks;\n\t},\n};\n",
+ "letter_head": null,
+ "modified": "2026-12-03 17:41:56.727823",
+ "modified_by": "Administrator",
+ "module": "eFormulir",
+ "name": "Sensus Harian Indikator Mutu",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Pengkajian Mutu Harian",
+ "report_name": "Sensus Harian Indikator Mutu",
+ "report_script": "indikator = filters.get(\"indikator_mutu\")\nbulan = filters.get(\"bulan\")\n\nif not indikator:\n    frappe.throw(\"Pilih Indikator Mutu terlebih dahulu\")\nif not bulan:\n    frappe.throw(\"Pilih Bulan terlebih dahulu\")\n\n# 1) deret tanggal 1 s.d. akhir bulan, lengkap dengan hari (0=Senin ... 6=Minggu)\nangka = \" union all \".join([f\"select {i} as n\" for i in range(0, 31)])\nhari = frappe.db.sql(\n    f\"\"\"select date_format(date_add(date_format(%(bulan)s, '%%Y-%%m-01'), interval t.n day), '%%Y-%%m-%%d') as kunci,\n               date_format(date_add(date_format(%(bulan)s, '%%Y-%%m-01'), interval t.n day), '%%d-%%m-%%Y') as label,\n               weekday(date_add(date_format(%(bulan)s, '%%Y-%%m-01'), interval t.n day)) as wd\n        from ({angka}) t\n        where date_add(date_format(%(bulan)s, '%%Y-%%m-01'), interval t.n day) <= last_day(%(bulan)s)\n        order by t.n\"\"\",\n    {\"bulan\": bulan},\n)\n\n# 2) penilaian per tanggal untuk indikator terpilih\npenilaian = frappe.db.sql(\n    \"\"\"select date_format(p.tanggal_observasi, '%%Y-%%m-%%d') as kunci, i.penilaian_mutu\n       from `tabIndikator Mutu` i\n       inner join `tabPengkajian Mutu Harian` p on p.name = i.parent\n       where i.parenttype = 'Pengkajian Mutu Harian'\n         and i.indikator_mutu = %(indikator)s\n         and p.tanggal_observasi >= date_format(%(bulan)s, '%%Y-%%m-01')\n         and p.tanggal_observasi <= last_day(%(bulan)s)\"\"\",\n    {\"indikator\": indikator, \"bulan\": bulan},\n)\n\n# 3) libur nasional / cuti bersama dari Holiday List yang mencakup bulan ini\nlibur = {}\nfor h in frappe.db.sql(\n    \"\"\"select date_format(h.holiday_date, '%%Y-%%m-%%d') as kunci, h.description\n       from `tabHoliday` h\n       inner join `tabHoliday List` hl on hl.name = h.parent\n       where hl.from_date <= last_day(%(bulan)s)\n         and hl.to_date >= date_format(%(bulan)s, '%%Y-%%m-01')\n         and h.holiday_date between date_format(%(bulan)s, '%%Y-%%m-01') and last_day(%(bulan)s)\"\"\",\n    {\"bulan\": bulan},\n):\n    teks = h[1] or \"\"\n    try:\n        teks = html2text(teks)\n    except Exception:\n        pass\n    teks = (teks or \"\").replace(\"\\n\", \" \").replace(\"\\r\", \"\").replace(\"#\", \"\").strip()\n    libur[h[0]] = teks or \"Libur Nasional\"\n\nNAMA_HARI = [\"Senin\", \"Selasa\", \"Rabu\", \"Kamis\", \"Jumat\", \"Sabtu\", \"Minggu\"]\n\nper_tanggal = {}\nfor d in penilaian:\n    kunci = d[0]\n    nilai = (d[1] or \"\").strip()\n    hitung = per_tanggal.get(kunci) or {\"num\": 0, \"den\": 0}\n    hitung[\"den\"] = hitung[\"den\"] + 1\n    if nilai == \"Dilakukan\":\n        hitung[\"num\"] = hitung[\"num\"] + 1\n    per_tanggal[kunci] = hitung\n\nbaris = []\ntotal_num = 0\ntotal_den = 0\nfor h in hari:\n    kunci = h[0]\n    urutan_hari = h[2]\n    nama_hari = NAMA_HARI[urutan_hari] if urutan_hari is not None else \"\"\n    if kunci in libur:\n        keterangan = libur[kunci]\n    elif urutan_hari == 6:\n        keterangan = \"Libur Minggu\"\n    else:\n        keterangan = \"\"\n    hitung = per_tanggal.get(kunci) or {\"num\": 0, \"den\": 0}\n    total_num = total_num + hitung[\"num\"]\n    total_den = total_den + hitung[\"den\"]\n    if hitung[\"den\"]:\n        persen = f\"{hitung['num'] * 100.0 / hitung['den']:.2f}\".replace(\".\", \",\") + \" %\"\n    else:\n        persen = \"-\"\n    baris.append([h[1], nama_hari, keterangan, hitung[\"num\"], hitung[\"den\"], persen])\n\nif total_den:\n    persen_total = f\"{total_num * 100.0 / total_den:.2f}\".replace(\".\", \",\") + \" %\"\nelse:\n    persen_total = \"-\"\n\nbaris.append([\"TOTAL ( %s )\" % persen_total, \"\", \"\", total_num, total_den, persen_total])\nresult = baris\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Koordinator"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2027-01-01 20:14:31.297204",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "add_an_issue_section",
+  "title",
+  "whos_accountable",
+  "employee_name",
+  "column_break_svcl",
+  "notes"
+ ],
+ "fields": [
+  {
+   "description": "To be discussed during IDS.\nThis will be prioritized and discussed during the Identify/Discuss/Solve part of your meeting.",
+   "fieldname": "add_an_issue_section",
+   "fieldtype": "Section Break",
+   "label": "Add an Issue"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Issue"
+  },
+  {
+   "fieldname": "whos_accountable",
+   "fieldtype": "Link",
+   "label": "Who's Accountable",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "whos_accountable.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_svcl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Describe the issue in detail",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 20:14:31.297204",
+ "modified_by": "Administrator",
+ "module": "EOS",
+ "name": "EOS - Issue",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
