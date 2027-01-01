@@ -85,6 +85,23 @@ class LaporanPekerjaan(Document):
 		self.isi_petugas()
 		self.rapikan_logbook()
 
+	def before_submit(self):
+		self.cek_petugas_wajib()
+
+	def cek_petugas_wajib(self):
+		rows = [b for b in (self.petugas or []) if (b.employee or "").strip()]
+		if not rows:
+			frappe.throw(
+				_("Petugas wajib diisi minimal 1 orang sebelum dokumen di-submit."),
+				title=_("Petugas belum diisi"),
+			)
+		for b in self.petugas or []:
+			if not (b.employee or "").strip():
+				frappe.throw(
+					_("Baris petugas ke-{0} belum memilih pegawai.").format(b.idx),
+					title=_("Petugas belum lengkap"),
+				)
+
 	def isi_tanggal_pelayanan(self):
 		if self.waktu_mulai_pelayanan:
 			self.tanggal_pelayanan = get_datetime(self.waktu_mulai_pelayanan).date()

@@ -102,6 +102,13 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Selesai")
 		self.assertEqual(doc.status_sla, "Dalam SLA")
 
+	def test_submit_wajib_petugas(self):
+		doc = self._buat()
+		with self.assertRaises(frappe.ValidationError):
+			doc.run_method("before_submit")
+		doc = self._buat(petugas=[{"employee": "EMP-001"}])
+		doc.run_method("before_submit")
+
 	def test_sla_pengumpulan(self):
 		mulai = get_datetime("2027-01-01 07:00:00")
 		self.assertEqual(

@@ -38,7 +38,7 @@
    "label": "Petugas Pelaporan"
   },
   {
-   "description": "Semua baris petugas dihitung sebagai pelapor.",
+   "description": "Semua baris petugas dihitung sebagai pelapor. Wajib diisi minimal 1 petugas sebelum Submit.",
    "fieldname": "petugas",
    "fieldtype": "Table",
    "label": "Petugas",
@@ -189,7 +189,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 07:20:00.000000",
+ "modified": "2027-01-02 08:20:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
