@@ -249,6 +249,11 @@ frappe.pages["dasbor-kinerja-pegawai"].on_page_load = function (wrapper) {
 				"<br><br>" +
 				__("Berkas Excel sudah dihapus otomatis setelah data tercopy ke daftar pasien.");
 		}
+		if (d.sudah_submit) {
+			pesan +=
+				"<br><br>" +
+				__("Dokumen sudah di-submit; semua baris pasien sudah ada sehingga tidak ada perubahan.");
+		}
 		return pesan;
 	}
 

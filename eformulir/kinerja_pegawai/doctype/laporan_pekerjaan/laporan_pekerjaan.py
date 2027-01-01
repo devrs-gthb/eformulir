@@ -291,7 +291,24 @@ def impor_excel(file_url=None, file_name=None, name=None):
 
 	berkas = _ambil_berkas(file_url=file_url, file_name=file_name)
 	berkas.check_permission("read")
+	try:
+		return _proses_impor_excel(berkas, name=name)
+	except Exception:
+		_hapus_berkas(berkas)
+		raise
 
+
+def _hapus_berkas(berkas):
+	try:
+		if berkas and frappe.db.exists("File", berkas.name):
+			frappe.delete_doc("File", berkas.name, ignore_permissions=True)
+		if berkas:
+			berkas.delete_file_from_filesystem()
+	except Exception:
+		pass
+
+
+def _proses_impor_excel(berkas, name=None):
 	baris_excel = _baca_baris_excel(berkas)
 	kolom, mulai = cari_header(baris_excel)
 	if not kolom:
@@ -360,10 +377,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	if name and frappe.db.exists("Laporan Pekerjaan", name):
 		doc = frappe.get_doc("Laporan Pekerjaan", name)
 		doc.check_permission("write")
-		if doc.docstatus == 1:
-			frappe.throw(_("Laporan Pekerjaan {0} sudah di-submit dan tidak bisa diimpor ulang.").format(doc.name))
-		doc.dokter = nama_dokter_excel
-		doc.tanggal_pelayanan = tanggal
 	else:
 		doc_name = frappe.db.get_value(
 			"Laporan Pekerjaan", {"dokter": nama_dokter_excel, "tanggal_pelayanan": tanggal}, "name"
@@ -371,10 +384,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 		if doc_name:
 			doc = frappe.get_doc("Laporan Pekerjaan", doc_name)
 			doc.check_permission("write")
-			if doc.docstatus == 1:
-				frappe.throw(
-					_("Laporan Pekerjaan {0} sudah di-submit dan tidak bisa diimpor ulang.").format(doc.name)
-				)
 		else:
 			doc = frappe.new_doc("Laporan Pekerjaan")
 			doc.dokter = nama_dokter_excel
@@ -384,13 +393,39 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	for baris in doc.get("pasien") or []:
 		sudah.add(_kunci_baris(baris.no_rm, baris.no_antrian))
 
-	masuk = 0
+	baru = []
 	for baris in dipilih:
 		kunci = _kunci_baris(baris["no_rm"], baris["no_antrian"])
 		if kunci in sudah:
 			rincian["ganda"] += 1
 			continue
 		sudah.add(kunci)
+		baru.append(baris)
+
+	if doc.docstatus == 1:
+		if baru:
+			frappe.throw(
+				_(
+					"Laporan Pekerjaan {0} sudah di-submit. Tidak bisa menambah {1} pasien baru ke dokumen yang sudah di-submit; batalkan (Cancel) dokumen bila perlu diperbaiki."
+				).format(doc.name, len(baru))
+			)
+		_hapus_berkas(berkas)
+		return {
+			"name": doc.name,
+			"dokter": doc.dokter,
+			"tanggal": str(doc.tanggal_pelayanan or tanggal),
+			"masuk": 0,
+			"dilewati": len(data),
+			"rincian": rincian,
+			"berkas_dihapus": 1,
+			"sudah_submit": 1,
+		}
+
+	if name:
+		doc.dokter = nama_dokter_excel
+		doc.tanggal_pelayanan = tanggal
+
+	for baris in baru:
 		doc.append(
 			"pasien",
 			{
@@ -399,7 +434,7 @@ def impor_excel(file_url=None, file_name=None, name=None):
 				"nama_pasien": baris["nama_pasien"],
 			},
 		)
-		masuk += 1
+	masuk = len(baru)
 
 	if not masuk and not rincian["ganda"]:
 		frappe.throw(_("Tidak ada baris pasien baru yang bisa diimpor dari Excel."))
@@ -416,8 +451,7 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	else:
 		doc.save()
 
-	frappe.delete_doc("File", berkas.name, ignore_permissions=True)
-	berkas.delete_file_from_filesystem()
+	_hapus_berkas(berkas)
 
 	return {
 		"name": doc.name,
