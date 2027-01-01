@@ -132,6 +132,38 @@ frappe.pages["monitoring-pelaporan"].on_page_load = function (wrapper) {
 		</div>`;
 	}
 
+	function renderPerDesignation(items) {
+		const rows = (items || [])
+			.map(
+				(d) => `<tr>
+					<td class="kp-nama">${esc(d.designation || "")}</td>
+					<td>${esc(String(d.total ?? 0))}</td>
+					<td>${esc(String(d.sudah ?? 0))}</td>
+					<td>${esc(String(d.belum ?? 0))}</td>
+					<td>${
+						(d.nama_belum || []).length
+							? (d.nama_belum || []).map((n) => esc(n)).join(", ")
+							: "-"
+					}</td>
+				</tr>`
+			)
+			.join("");
+		return `<div class="kp-table-wrap">
+			<table class="kp-t">
+				<thead>
+					<tr>
+						<th>${__("Designation")}</th>
+						<th>${__("Pegawai Aktif")}</th>
+						<th>${__("Sudah Melapor")}</th>
+						<th>${__("Belum Melapor")}</th>
+						<th>${__("Nama Belum Melapor")}</th>
+					</tr>
+				</thead>
+				<tbody>${rows}</tbody>
+			</table>
+		</div>`;
+	}
+
 	function renderDraft(drafts) {
 		if (!drafts || !drafts.length) {
 			return `<div class="kp-kosong">${__("Tidak ada dokumen yang belum di-submit pada tanggal ini.")}</div>`;
@@ -181,6 +213,10 @@ frappe.pages["monitoring-pelaporan"].on_page_load = function (wrapper) {
 				${metric(__("Belum melapor"), r.belum_melapor || 0, r.belum_melapor ? "merah" : "")}
 			</div>
 			<div class="kp-card">
+				<h2>${__("Rekap Semua Designation")}</h2>
+				${renderPerDesignation(data.per_designation || [])}
+			</div>
+			<div class="kp-card">
 				<h2>${__("Pegawai Sudah Melapor")} <span class="kp-jumlah">(${sudah.length})</span></h2>
 				${renderTabelPegawai(sudah, "sudah")}
 			</div>
@@ -200,7 +236,12 @@ frappe.pages["monitoring-pelaporan"].on_page_load = function (wrapper) {
 			method: METHOD + "get_monitoring",
 			args: { tanggal: tanggal.get_value() },
 			callback: (res) => {
-				data = res.message || { ringkasan: {}, pegawai: [], dokumen_draft: [] };
+				data = res.message || {
+					ringkasan: {},
+					per_designation: [],
+					pegawai: [],
+					dokumen_draft: [],
+				};
 				render();
 			},
 		});

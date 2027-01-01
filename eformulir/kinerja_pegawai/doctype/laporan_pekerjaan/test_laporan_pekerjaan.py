@@ -324,6 +324,18 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(len(DAFTAR_DESIGNATION), 11)
 		self.assertIn("Staf Terapi Perilaku", DAFTAR_DESIGNATION)
 
+		rekap = {d["designation"]: d for d in hasil["per_designation"]}
+		self.assertEqual(len(hasil["per_designation"]), 11)
+		self.assertEqual(
+			rekap["Staf Perawat"],
+			{"designation": "Staf Perawat", "total": 1, "sudah": 1, "belum": 0, "nama_belum": []},
+		)
+		self.assertEqual(rekap["Staf Fisioterapis"]["belum"], 1)
+		self.assertEqual(rekap["Staf Fisioterapis"]["nama_belum"], ["Fisio B"])
+		self.assertEqual(rekap["Staf Administrasi"]["nama_belum"], ["Admin C"])
+		self.assertEqual(rekap["Staf Bidan"]["total"], 0)
+		self.assertEqual(rekap["Staf Bidan"]["nama_belum"], [])
+
 	def test_dasbor(self):
 		sekarang = get_datetime("2027-01-01 15:00:00")
 		tanggal = sekarang.date()

@@ -109,6 +109,20 @@ def susun_monitoring(pegawai, dokumen, petugas, tanggal):
 		if d.get("docstatus") != 1
 	]
 
+	per_designation = []
+	for designation in DAFTAR_DESIGNATION:
+		anggota = [b for b in baris if b["designation"] == designation]
+		belum_anggota = [b["employee_name"] for b in anggota if b["status"] != "Sudah"]
+		per_designation.append(
+			{
+				"designation": designation,
+				"total": len(anggota),
+				"sudah": len(anggota) - len(belum_anggota),
+				"belum": len(belum_anggota),
+				"nama_belum": belum_anggota,
+			}
+		)
+
 	return {
 		"tanggal": str(getdate(tanggal)),
 		"ringkasan": {
@@ -116,6 +130,7 @@ def susun_monitoring(pegawai, dokumen, petugas, tanggal):
 			"sudah_melapor": len(baris) - len(belum),
 			"belum_melapor": len(belum),
 		},
+		"per_designation": per_designation,
 		"pegawai": baris,
 		"dokumen_terkirim": dokumen_terkirim,
 		"dokumen_draft": dokumen_draft,
