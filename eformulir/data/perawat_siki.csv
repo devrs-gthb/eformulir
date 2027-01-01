@@ -1,0 +1,589 @@
+item_code,item_name,item_group
+NS-0001,Dukungan Berhenti Merokok,Respirasi
+NS-0002,Dukungan Ventilasi,Respirasi
+NS-0003,Ekstubasi Selang Endotrakheal,Respirasi
+NS-0004,Fisioterapi Dada,Respirasi
+NS-0005,Insersi Jalan Napas Buatan,Respirasi
+NS-0006,Latihan Batuk Efektif,Respirasi
+NS-0007,Latihan Pernapasan,Respirasi
+NS-0008,Manajemen Asam-Basa: Alkalosis Respiratorik,Respirasi
+NS-0009,Manajemen Asam-Basa: Asidosis Respiratorik,Respirasi
+NS-0010,Manajemen Asma,Respirasi
+NS-0011,Manajemen Jalan Napas,Respirasi
+NS-0012,Manajemen Jalan Napas Buatan,Respirasi
+NS-0013,Manajemen Ventilasi Mekanik,Respirasi
+NS-0014,Pemantauan Respirasi,Respirasi
+NS-0015,Pemberian Obat Inhalasi,Respirasi
+NS-0016,Pemberian Obat Interpleura,Respirasi
+NS-0017,Pemberian Obat Nasal,Respirasi
+NS-0018,Pencegahan Aspirasi,Respirasi
+NS-0019,Pengaturan Posisi,Respirasi
+NS-0020,Penghisapan Jalan Napas,Respirasi
+NS-0021,Penyapihan Ventilasi Mekanik,Respirasi
+NS-0022,Perawatan Selang Dada,Respirasi
+NS-0023,Perawatan Trakheostomi,Respirasi
+NS-0024,Skrining Tuberkulosis,Respirasi
+NS-0025,Stabilisasi Jalan Napas,Respirasi
+NS-0026,Terapi Oksigen,Respirasi
+NS-0027,Terapi Pemberhentian Merokok,Respirasi
+NS-0028,Balut Tekan,Sirkulasi
+NS-0029,Code Management,Sirkulasi
+NS-0030,Insersi Intravena,Sirkulasi
+NS-0031,Manajemen Akses Vena Sentral,Sirkulasi
+NS-0032,Manajemen Alat Pacu Jantung Permanen,Sirkulasi
+NS-0033,Manajemen Alat Pacu Jantung Sementara,Sirkulasi
+NS-0034,Manajemen Anafilaksis,Sirkulasi
+NS-0035,Manajemen Aritmia,Sirkulasi
+NS-0036,Manajemen Asam-Basa,Sirkulasi
+NS-0037,Manajemen Autotransfusi,Sirkulasi
+NS-0038,Manajemen Defibrilasi,Sirkulasi
+NS-0039,Manajemen Hemofiltrasi,Sirkulasi
+NS-0040,Manajemen Perdarahan,Sirkulasi
+NS-0041,Manajemen Perdarahan Akhir Masa Kehamilan,Sirkulasi
+NS-0042,Manajemen Perdarahan Antepartum Dipertahankan,Sirkulasi
+NS-0043,Manajemen Perdarahan Antepartum Tidak Dipertahankan,Sirkulasi
+NS-0044,Manajemen Perdarahan Pervaginam,Sirkulasi
+NS-0045,Manajemen Perdarahan Pervaginam Pascapersalinan,Sirkulasi
+NS-0046,Manajemen Spesimen,Sirkulasi
+NS-0047,Manajemen Spesimen Darah,Sirkulasi
+NS-0048,Manajemen Syok,Sirkulasi
+NS-0049,Manajemen Syok Anafilaktik,Sirkulasi
+NS-0050,Manajemen Syok Hipovolemik,Sirkulasi
+NS-0051,Manajemen Syok Kardiogenik,Sirkulasi
+NS-0052,Manajemen Syok Neurogenik,Sirkulasi
+NS-0053,Manajemen Syok Obstruktif,Sirkulasi
+NS-0054,Manajemen Syok Septik,Sirkulasi
+NS-0055,Manajemen Trombolitik,Sirkulasi
+NS-0056,Pemantauan Denyut Jantung Janin,Sirkulasi
+NS-0057,Pemantauan Hasil Laboratorium,Sirkulasi
+NS-0058,Pemantauan Hemodinamik Invasif,Sirkulasi
+NS-0059,Pemantauan Kardiotokografi (CTG),Sirkulasi
+NS-0060,Pemantauan Tanda Vital,Sirkulasi
+NS-0061,Pemasangan Stocking Elastis,Sirkulasi
+NS-0062,Pemberian Obat,Sirkulasi
+NS-0063,Pemberian Obat Intramuskuler,Sirkulasi
+NS-0064,Pemberian Obat Intraoseous,Sirkulasi
+NS-0065,Pemberian Obat Intravena,Sirkulasi
+NS-0066,Pencegahan Emboli,Sirkulasi
+NS-0067,Pencegahan Perdarahan,Sirkulasi
+NS-0068,Pencegahan Syok,Sirkulasi
+NS-0069,Pengambilan Sampel Darah Arteri,Sirkulasi
+NS-0070,Pengambilan Sampel Darah Vena,Sirkulasi
+NS-0071,Pengambilan Spesimen,Sirkulasi
+NS-0072,Perawatan Alat Topangan Jantung Mekanik,Sirkulasi
+NS-0073,Perawatan Emboli Paru,Sirkulasi
+NS-0074,Perawatan Jantung,Sirkulasi
+NS-0075,Perawatan Jantung Akut,Sirkulasi
+NS-0076,Perawatan Jenazah,Sirkulasi
+NS-0077,Perawatan Kateter Sentral Perifer,Sirkulasi
+NS-0078,Perawatan Sirkulasi,Sirkulasi
+NS-0079,Pertolongan Pertama,Sirkulasi
+NS-0080,Rehabilitasi Jantung,Sirkulasi
+NS-0081,Resusitasi Janin,Sirkulasi
+NS-0082,Resusitasi Jantung Paru,Sirkulasi
+NS-0083,Resusitasi Neonatus,Sirkulasi
+NS-0084,Terapi Bekam,Sirkulasi
+NS-0085,Terapi Intravena,Sirkulasi
+NS-0086,Terapi Lintah,Sirkulasi
+NS-0087,Torniket Pneumatik,Sirkulasi
+NS-0088,Transfusi Darah,Sirkulasi
+NS-0089,Uji Laboratorium Di Tempat Tidur,Sirkulasi
+NS-0090,Fototerapi Neonatus,Nutrisi dan Cairan
+NS-0091,Insersi Selang Nasogastrik,Nutrisi dan Cairan
+NS-0092,Konseling Laktasi,Nutrisi dan Cairan
+NS-0093,Konseling Nutrisi,Nutrisi dan Cairan
+NS-0094,Manajemen Asam-Basa: Alkalosis Metabolik,Nutrisi dan Cairan
+NS-0095,Manajemen Asam-Basa: Asidosis Metabolik,Nutrisi dan Cairan
+NS-0096,Manajemen Berat Badan,Nutrisi dan Cairan
+NS-0097,Manajemen Cairan,Nutrisi dan Cairan
+NS-0098,Manajemen Demam,Nutrisi dan Cairan
+NS-0099,Manajemen Dialisis Peritoneal,Nutrisi dan Cairan
+NS-0100,Manajemen Diare,Nutrisi dan Cairan
+NS-0101,Manajemen Elektrolit,Nutrisi dan Cairan
+NS-0102,Manajemen Elektrolit: Hiperkalemia,Nutrisi dan Cairan
+NS-0103,Manajemen Elektrolit: Hiperkalsemia,Nutrisi dan Cairan
+NS-0104,Manajemen Elektrolit: Hipermagnesemia,Nutrisi dan Cairan
+NS-0105,Manajemen Elektrolit: Hipernatremia,Nutrisi dan Cairan
+NS-0106,Manajemen Elektrolit: Hipokalemia,Nutrisi dan Cairan
+NS-0107,Manajemen Elektrolit: Hipokalsemia,Nutrisi dan Cairan
+NS-0108,Manajemen Elektrolit: Hipomagnesemia,Nutrisi dan Cairan
+NS-0109,Manajemen Elektrolit: Hiponatremia,Nutrisi dan Cairan
+NS-0110,Manajemen Gangguan Makan,Nutrisi dan Cairan
+NS-0111,Manajemen Hemodialisis,Nutrisi dan Cairan
+NS-0112,Manajemen Hipoglikemia,Nutrisi dan Cairan
+NS-0113,Manajemen Hipervolemia,Nutrisi dan Cairan
+NS-0114,Manajemen Hiperglikemia,Nutrisi dan Cairan
+NS-0115,Manajemen Hipovolemia,Nutrisi dan Cairan
+NS-0116,Manajemen Mual,Nutrisi dan Cairan
+NS-0117,Manajemen Muntah,Nutrisi dan Cairan
+NS-0118,Manajemen Nutrisi,Nutrisi dan Cairan
+NS-0119,Manajemen Nutrisi Parenteral,Nutrisi dan Cairan
+NS-0120,Pemantauan Cairan,Nutrisi dan Cairan
+NS-0121,Pemantauan Elektrolit,Nutrisi dan Cairan
+NS-0122,Pemantauan Nutrisi,Nutrisi dan Cairan
+NS-0123,Pemberian Kesempatan Menghisap pada Bayi,Nutrisi dan Cairan
+NS-0124,Pemberian Makanan,Nutrisi dan Cairan
+NS-0125,Pemberian Makanan Enteral,Nutrisi dan Cairan
+NS-0126,Pemberian Makanan Parenteral,Nutrisi dan Cairan
+NS-0127,Pemberian Obat Oral,Nutrisi dan Cairan
+NS-0128,Pemberian Obat Subkutan,Nutrisi dan Cairan
+NS-0129,Pendampingan Proses Menyusui,Nutrisi dan Cairan
+NS-0130,Perawatan Dialisis,Nutrisi dan Cairan
+NS-0131,Perawatan Neonatus,Nutrisi dan Cairan
+NS-0132,Perawatan Selang Gastrointestinal,Nutrisi dan Cairan
+NS-0133,Pijat Laktasi,Nutrisi dan Cairan
+NS-0134,Promosi ASI Eksklusif,Nutrisi dan Cairan
+NS-0135,Promosi Berat Badan,Nutrisi dan Cairan
+NS-0136,Promosi Kesehatan Mulut,Nutrisi dan Cairan
+NS-0137,Promosi Laktasi,Nutrisi dan Cairan
+NS-0138,Resusitasi Cairan,Nutrisi dan Cairan
+NS-0139,Rujukan ke Kelas Laktasi Masa Kehamilan,Nutrisi dan Cairan
+NS-0140,Rujukan ke Kelas Laktasi Pascapersalinan,Nutrisi dan Cairan
+NS-0141,Rujukan ke Kelompok Dukungan Menyusui,Nutrisi dan Cairan
+NS-0142,Skrining Gizi,Nutrisi dan Cairan
+NS-0143,Terapi Menelan,Nutrisi dan Cairan
+NS-0144,Irigasi Kandung Kemih,Eliminasi
+NS-0145,Irigasi Kateter Urine,Eliminasi
+NS-0146,Irigasi Kolostomi,Eliminasi
+NS-0147,Kateterisasi Urin,Eliminasi
+NS-0148,Latihan Berkemih,Eliminasi
+NS-0149,Latihan Eliminasi Fekal,Eliminasi
+NS-0150,Manajemen Eliminasi Fekal,Eliminasi
+NS-0151,Manajemen Eliminasi Urin,Eliminasi
+NS-0152,Manajemen Enuresis,Eliminasi
+NS-0153,Manajemen Inkontinensia Urine,Eliminasi
+NS-0154,Manajemen Konstipasi,Eliminasi
+NS-0155,Manajemen Nefrostomi,Eliminasi
+NS-0156,Manajemen Prolapsus Rektum,Eliminasi
+NS-0157,Pemberian Enema,Eliminasi
+NS-0158,Pemberian Obat Rektal,Eliminasi
+NS-0159,Pencegahan Konstipasi,Eliminasi
+NS-0160,Penurunan Flatus,Eliminasi
+NS-0161,Perawatan Inkontinensia Fekal,Eliminasi
+NS-0162,Perawatan Inkontinensia Urin,Eliminasi
+NS-0163,Perawatan Kateter Urine,Eliminasi
+NS-0164,Perawatan Retensi Urine,Eliminasi
+NS-0165,Perawatan Stoma,Eliminasi
+NS-0166,Perawatan Urostomi,Eliminasi
+NS-0167,Promosi Eliminasi Fekal,Eliminasi
+NS-0168,Promosi Eliminasi Urine,Eliminasi
+NS-0169,Rujukan ke Perawat Enterostoma,Eliminasi
+NS-0170,Dukungan Meditasi,Aktivitas dan Istirahat
+NS-0171,Dukungan Mobilisasi,Aktivitas dan Istirahat
+NS-0172,Dukungan Tidur,Aktivitas dan Istirahat
+NS-0173,Fototerapi Gangguan Mood/Tidur,Aktivitas dan Istirahat
+NS-0174,Latihan Rehabilitasi,Aktivitas dan Istirahat
+NS-0175,Latihan Rentang Gerak,Aktivitas dan Istirahat
+NS-0176,Manajemen Energi,Aktivitas dan Istirahat
+NS-0177,Manajemen Program Latihan,Aktivitas dan Istirahat
+NS-0178,Pembidaian,Aktivitas dan Istirahat
+NS-0179,Perawatan Gips,Aktivitas dan Istirahat
+NS-0180,Perawatan Traksi,Aktivitas dan Istirahat
+NS-0181,Promosi Latihan Fisik,Aktivitas dan Istirahat
+NS-0182,Teknik Latihan Penguatan Otot,Aktivitas dan Istirahat
+NS-0183,Teknik Latihan Penguatan Sendi,Aktivitas dan Istirahat
+NS-0184,Terapi Aktivitas,Aktivitas dan Istirahat
+NS-0185,Terapi Relaksasi Otot Progresif,Aktivitas dan Istirahat
+NS-0186,Dukungan Ambulasi,Neurosensori
+NS-0187,Latihan Memori,Neurosensori
+NS-0188,Manajemen Delirium,Neurosensori
+NS-0189,Manajemen Disrefleksia,Neurosensori
+NS-0190,Manajemen Elektroensefalografi,Neurosensori
+NS-0191,Manajemen Elektrokonvulsif,Neurosensori
+NS-0192,Manajemen Kejang,Neurosensori
+NS-0193,Manajemen Peningkatan Tekanan Intrakranial,Neurosensori
+NS-0194,Manajemen Sensasi Perifer,Neurosensori
+NS-0195,Manajemen Unilateral Neglect,Neurosensori
+NS-0196,Pemantauan Neurologis,Neurosensori
+NS-0197,Pemantauan Tekanan Intrakranial,Neurosensori
+NS-0198,Pemberian Obat Intraspinal,Neurosensori
+NS-0199,Pemberian Obat Ventrikuler,Neurosensori
+NS-0200,Pemetaan Otak (Brainmapping),Neurosensori
+NS-0201,Perawatan Lensa Kontak,Neurosensori
+NS-0202,Perawatan Mata,Neurosensori
+NS-0203,Perawatan Neurovaskuler,Neurosensori
+NS-0204,Perawatan Pascaanestesi,Neurosensori
+NS-0205,Perawatan Telinga,Neurosensori
+NS-0206,Restrukturisasi Kognitif,Neurosensori
+NS-0207,Stimulasi Kognitif,Neurosensori
+NS-0208,Terapi Akupresur,Neurosensori
+NS-0209,Terapi Akupuntur,Neurosensori
+NS-0210,Transcutaneous Electrical Nerve Stimulation (TENS),Neurosensori
+NS-0211,Induksi Persalinan,Reproduksi dan Seksualitas
+NS-0212,Inisiasi Menyusu Dini,Reproduksi dan Seksualitas
+NS-0213,Konseling Seksualitas,Reproduksi dan Seksualitas
+NS-0214,Latihan Otot Panggul,Reproduksi dan Seksualitas
+NS-0215,Manajemen Kehamilan Tidak Dikehendaki,Reproduksi dan Seksualitas
+NS-0216,Manajemen Penggantian Hormon,Reproduksi dan Seksualitas
+NS-0217,Manajemen Perilaku Seksual,Reproduksi dan Seksualitas
+NS-0218,Manajemen Prolapsus Uteri,Reproduksi dan Seksualitas
+NS-0219,Manajemen Sindrom Premenstruasi,Reproduksi dan Seksualitas
+NS-0220,Manajemen Teknologi Sistem Reproduksi,Reproduksi dan Seksualitas
+NS-0221,Pemberian Obat Vaginal,Reproduksi dan Seksualitas
+NS-0222,Pemeliharaan Kesuburan,Reproduksi dan Seksualitas
+NS-0223,Pemeriksaan Payudara,Reproduksi dan Seksualitas
+NS-0224,Perawatan Pascapersalinan,Reproduksi dan Seksualitas
+NS-0225,Perawatan Perineum,Reproduksi dan Seksualitas
+NS-0226,Perawatan Persalinan,Reproduksi dan Seksualitas
+NS-0227,Perawatan Persalinan Risiko Tinggi,Reproduksi dan Seksualitas
+NS-0228,Perawatan Pra Seksio Sesaria,Reproduksi dan Seksualitas
+NS-0229,Perawatan Terminasi Kehamilan,Reproduksi dan Seksualitas
+NS-0230,Rujukan ke Pelayanan Keluarga Berencana,Reproduksi dan Seksualitas
+NS-0231,Surveilens Kehamilan Lanjut,Reproduksi dan Seksualitas
+NS-0232,Aromaterapi,Nyeri dan Kenyamanan
+NS-0233,Kompres Dingin,Nyeri dan Kenyamanan
+NS-0234,Kompres Panas,Nyeri dan Kenyamanan
+NS-0235,Latihan Otogenik,Nyeri dan Kenyamanan
+NS-0236,Manajemen Kenyamanan Lingkungan,Nyeri dan Kenyamanan
+NS-0237,Manajemen Nyeri,Nyeri dan Kenyamanan
+NS-0238,Manajemen Sedasi,Nyeri dan Kenyamanan
+NS-0239,Manajemen Terapi Radiasi,Nyeri dan Kenyamanan
+NS-0240,Minimalisasi Rangsangan,Nyeri dan Kenyamanan
+NS-0241,Pemantauan Nyeri,Nyeri dan Kenyamanan
+NS-0242,Pemberian Analgesik,Nyeri dan Kenyamanan
+NS-0243,Pemberian Anastesi,Nyeri dan Kenyamanan
+NS-0244,Perawatan Kenyamanan,Nyeri dan Kenyamanan
+NS-0245,Teknik Distraksi,Nyeri dan Kenyamanan
+NS-0246,Teknik Imajinasi Terbimbing,Nyeri dan Kenyamanan
+NS-0247,Teknik Menenangkan,Nyeri dan Kenyamanan
+NS-0248,Terapi Murattal,Nyeri dan Kenyamanan
+NS-0249,Terapi Musik,Nyeri dan Kenyamanan
+NS-0250,Terapi Pemijatan,Nyeri dan Kenyamanan
+NS-0251,Terapi Rekreasi,Nyeri dan Kenyamanan
+NS-0252,Yoga,Nyeri dan Kenyamanan
+NS-0253,Biblioterapi,Integritas Ego
+NS-0254,Diskusi Kelompok Terarah,Integritas Ego
+NS-0255,Dukungan Emosional,Integritas Ego
+NS-0256,Dukungan Hipnosis Diri,Integritas Ego
+NS-0257,Dukungan Kelompok,Integritas Ego
+NS-0258,Dukungan Keyakinan,Integritas Ego
+NS-0259,Dukungan Koping Keluarga,Integritas Ego
+NS-0260,Dukungan Memaafkan,Integritas Ego
+NS-0261,Dukungan Pelaksanaan Ibadah,Integritas Ego
+NS-0262,Dukungan Pemulihan Penyalahgunaan Alkohol,Integritas Ego
+NS-0263,Dukungan Pemulihan Penyalahgunaan Zat,Integritas Ego
+NS-0264,Dukungan Pengambilan Keputusan,Integritas Ego
+NS-0265,Dukungan Pengungkapan Kebutuhan,Integritas Ego
+NS-0266,Dukungan Pengungkapan Perasaan,Integritas Ego
+NS-0267,Dukungan Perasaan Bersalah,Integritas Ego
+NS-0268,Dukungan Perkembangan Spiritual,Integritas Ego
+NS-0269,Dukungan Perlindungan Penganiayaan,Integritas Ego
+NS-0270,Dukungan Perlindungan Penganiayaan Agama,Integritas Ego
+NS-0271,Dukungan Perlindungan Penganiayaan Lansia,Integritas Ego
+NS-0272,Dukungan Perlindungan Penganiayaan Pasangan,Integritas Ego
+NS-0273,Dukungan Proses Berduka,Integritas Ego
+NS-0274,Dukungan Proses Berduka: Kematian Perinatal,Integritas Ego
+NS-0275,Dukungan Spiritual,Integritas Ego
+NS-0276,Dukungan Tanggung Jawab pada Diri Sendiri,Integritas Ego
+NS-0277,Intervensi Krisis,Integritas Ego
+NS-0278,Jurnal,Integritas Ego
+NS-0279,Kelompok Pendukung,Integritas Ego
+NS-0280,Kesiapan Bioterorisme,Integritas Ego
+NS-0281,Kontrak Perilaku Positif,Integritas Ego
+NS-0282,Latihan Asertif,Integritas Ego
+NS-0283,Latihan Pengendalian Impuls,Integritas Ego
+NS-0284,Limit Setting,Integritas Ego
+NS-0285,Manajemen Demensia,Integritas Ego
+NS-0286,Manajemen Depresi Pascapersalinan,Integritas Ego
+NS-0287,Manajemen Halusinasi,Integritas Ego
+NS-0288,Manajemen Mood,Integritas Ego
+NS-0289,Manajemen Pengendalian Marah,Integritas Ego
+NS-0290,Manajemen Penyalahgunaan Zat,Integritas Ego
+NS-0291,Manajemen Putus Zat,Integritas Ego
+NS-0292,Manajemen Stres,Integritas Ego
+NS-0293,Manajemen Trauma Perkosaan,Integritas Ego
+NS-0294,Manajemen Waham,Integritas Ego
+NS-0295,Mediasi Konflik,Integritas Ego
+NS-0296,Orientasi Realita,Integritas Ego
+NS-0297,Pencegahan Penyalahgunaan Zat,Integritas Ego
+NS-0298,Pencegahan Waham,Integritas Ego
+NS-0299,Pengekangan Fisik,Integritas Ego
+NS-0300,Pengekangan Kimiawi,Integritas Ego
+NS-0301,Pengontrolan Penyalahgunaan Tembakau,Integritas Ego
+NS-0302,Pengontrolan Penyalahgunaan Zat,Integritas Ego
+NS-0303,Perawatan Pasien Terminal,Integritas Ego
+NS-0304,Promosi Citra Tubuh,Integritas Ego
+NS-0305,Promosi Dukungan Spiritual,Integritas Ego
+NS-0306,Promosi Harapan,Integritas Ego
+NS-0307,Promosi Harga Diri,Integritas Ego
+NS-0308,Promosi Hubungan Positif,Integritas Ego
+NS-0309,Promosi Kepercayaan Diri,Integritas Ego
+NS-0310,Promosi Kesadaran Diri,Integritas Ego
+NS-0311,Promosi Koping,Integritas Ego
+NS-0312,Promosi Sistem Pendukung,Integritas Ego
+NS-0313,Reduksi Ansietas,Integritas Ego
+NS-0314,Seklusi,Integritas Ego
+NS-0315,Skrining Penyalahgunaan Zat,Integritas Ego
+NS-0316,Terapi Bantuan Hewan,Integritas Ego
+NS-0317,Terapi Biofeedback,Integritas Ego
+NS-0318,Terapi Diversional,Integritas Ego
+NS-0319,Terapi Hipnosis,Integritas Ego
+NS-0320,Terapi Humor,Integritas Ego
+NS-0321,Terapi Keluarga,Integritas Ego
+NS-0322,Terapi Kognitif Perilaku,Integritas Ego
+NS-0323,Terapi Mileu,Integritas Ego
+NS-0324,Terapi Penyalahgunaan Zat (Detoksikasi Zat),Integritas Ego
+NS-0325,Terapi Relaksasi,Integritas Ego
+NS-0326,Terapi Reminisens,Integritas Ego
+NS-0327,Terapi Rumatan Metadon,Integritas Ego
+NS-0328,Terapi Seni,Integritas Ego
+NS-0329,Terapi Sentuhan,Integritas Ego
+NS-0330,Terapi Trauma Anak,Integritas Ego
+NS-0331,Terapi Validasi,Integritas Ego
+NS-0332,Dukungan Sibling,Pertumbuhan dan Perkembangan
+NS-0333,Konseling,Pertumbuhan dan Perkembangan
+NS-0334,Konseling Genetika,Pertumbuhan dan Perkembangan
+NS-0335,Konseling Prakonsepsi,Pertumbuhan dan Perkembangan
+NS-0336,Pendampingan Orangtua dengan Anak Berkebutuhan Khusus,Pertumbuhan dan Perkembangan
+NS-0337,Perawatan Bayi,Pertumbuhan dan Perkembangan
+NS-0338,Perawatan Perkembangan,Pertumbuhan dan Perkembangan
+NS-0339,Promosi Perkembangan Anak,Pertumbuhan dan Perkembangan
+NS-0340,Promosi Perkembangan Remaja,Pertumbuhan dan Perkembangan
+NS-0341,Promosi Perlekatan,Pertumbuhan dan Perkembangan
+NS-0342,Skrining Bayi Sebelum Pemulangan,Pertumbuhan dan Perkembangan
+NS-0343,Skrining Perkembangan Bayi dan Balita,Pertumbuhan dan Perkembangan
+NS-0344,Terapi Bercerita,Pertumbuhan dan Perkembangan
+NS-0345,Terapi Bermain,Pertumbuhan dan Perkembangan
+NS-0346,Terapi Remedial,Pertumbuhan dan Perkembangan
+NS-0347,Dukungan Perawatan Diri,Kebersihan Diri
+NS-0348,Dukungan Perawatan Diri: BAB/BAK,Kebersihan Diri
+NS-0349,Dukungan Perawatan Diri: Berpakaian,Kebersihan Diri
+NS-0350,Dukungan Perawatan Diri: Makan/Minum,Kebersihan Diri
+NS-0351,Dukungan Perawatan Diri: Mandi,Kebersihan Diri
+NS-0352,Perawatan Integritas Kulit,Kebersihan Diri
+NS-0353,Perawatan Kaki,Kebersihan Diri
+NS-0354,Perawatan Kuku,Kebersihan Diri
+NS-0355,Perawatan Mulut,Kebersihan Diri
+NS-0356,Perawatan Rambut,Kebersihan Diri
+NS-0357,Promosi Kebersihan,Kebersihan Diri
+NS-0358,Bimbingan Antisipatif,Penyuluhan dan Pembelajaran
+NS-0359,Bimbingan Sistem Kesehatan,Penyuluhan dan Pembelajaran
+NS-0360,Dukungan Kepatuhan Program Pengobatan,Penyuluhan dan Pembelajaran
+NS-0361,Edukasi Aktivitas/Istirahat,Penyuluhan dan Pembelajaran
+NS-0362,Edukasi Alat Bantu Dengar,Penyuluhan dan Pembelajaran
+NS-0363,Edukasi Analgesia Terkontrol,Penyuluhan dan Pembelajaran
+NS-0364,Edukasi Berat Badan Efektif,Penyuluhan dan Pembelajaran
+NS-0365,Edukasi Berhenti Merokok,Penyuluhan dan Pembelajaran
+NS-0366,Edukasi Dehidrasi,Penyuluhan dan Pembelajaran
+NS-0367,Edukasi Dialisis Peritoneal,Penyuluhan dan Pembelajaran
+NS-0368,Edukasi Diet,Penyuluhan dan Pembelajaran
+NS-0369,Edukasi Edema,Penyuluhan dan Pembelajaran
+NS-0370,Edukasi Efek Samping Obat,Penyuluhan dan Pembelajaran
+NS-0371,Edukasi Fisioterapi Dada,Penyuluhan dan Pembelajaran
+NS-0372,Edukasi Hemodialisis,Penyuluhan dan Pembelajaran
+NS-0373,Edukasi Infertilitas,Penyuluhan dan Pembelajaran
+NS-0374,Edukasi Irigasi Kandung Kemih,Penyuluhan dan Pembelajaran
+NS-0375,Edukasi Irigasi Kolostomi,Penyuluhan dan Pembelajaran
+NS-0376,Edukasi Irigasi Urostomi,Penyuluhan dan Pembelajaran
+NS-0377,Edukasi Keamanan Anak,Penyuluhan dan Pembelajaran
+NS-0378,Edukasi Keamanan Bayi,Penyuluhan dan Pembelajaran
+NS-0379,Edukasi Kelompok,Penyuluhan dan Pembelajaran
+NS-0380,Edukasi Keluarga Berencana,Penyuluhan dan Pembelajaran
+NS-0381,Edukasi Kemoterapi,Penyuluhan dan Pembelajaran
+NS-0382,Edukasi Kesehatan,Penyuluhan dan Pembelajaran
+NS-0383,Edukasi Keselamatan Lingkungan,Penyuluhan dan Pembelajaran
+NS-0384,Edukasi Keselamatan Rumah,Penyuluhan dan Pembelajaran
+NS-0385,Edukasi Keterampilan Psikomotor,Penyuluhan dan Pembelajaran
+NS-0386,Edukasi Komunikasi Efektif,Penyuluhan dan Pembelajaran
+NS-0387,Edukasi Latihan Berkemih,Penyuluhan dan Pembelajaran
+NS-0388,Edukasi Latihan Fisik,Penyuluhan dan Pembelajaran
+NS-0389,Edukasi Manajemen Demam,Penyuluhan dan Pembelajaran
+NS-0390,Edukasi Manajemen Nyeri,Penyuluhan dan Pembelajaran
+NS-0391,Edukasi Manajemen Stres,Penyuluhan dan Pembelajaran
+NS-0392,Edukasi Menyusui,Penyuluhan dan Pembelajaran
+NS-0393,Edukasi Mobilisasi,Penyuluhan dan Pembelajaran
+NS-0394,Edukasi Nutrisi,Penyuluhan dan Pembelajaran
+NS-0395,Edukasi Nutrisi Anak,Penyuluhan dan Pembelajaran
+NS-0396,Edukasi Nutrisi Bayi,Penyuluhan dan Pembelajaran
+NS-0397,Edukasi Nutrisi Parenteral,Penyuluhan dan Pembelajaran
+NS-0398,Edukasi Orangtua: Fase Anak,Penyuluhan dan Pembelajaran
+NS-0399,Edukasi Orangtua: Fase Bayi,Penyuluhan dan Pembelajaran
+NS-0400,Edukasi Orangtua: Fase Remaja,Penyuluhan dan Pembelajaran
+NS-0401,Edukasi pada Pengasuh,Penyuluhan dan Pembelajaran
+NS-0402,Edukasi Pemberian Makanan pada Anak,Penyuluhan dan Pembelajaran
+NS-0403,Edukasi Pemberian Makanan Parenteral,Penyuluhan dan Pembelajaran
+NS-0404,Edukasi Pemeriksaan Ultrasonografi Obstetrik,Penyuluhan dan Pembelajaran
+NS-0405,Edukasi Pencegahan Infeksi,Penyuluhan dan Pembelajaran
+NS-0406,Edukasi Pencegahan Jatuh,Penyuluhan dan Pembelajaran
+NS-0407,Edukasi Pencegahan Luka Tekan,Penyuluhan dan Pembelajaran
+NS-0408,Edukasi Pencegahan Osteoporosis,Penyuluhan dan Pembelajaran
+NS-0409,Edukasi Penggunaan Alat Bantu,Penyuluhan dan Pembelajaran
+NS-0410,Edukasi Penggunaan Alat Kontrasepsi,Penyuluhan dan Pembelajaran
+NS-0411,Edukasi Pengukuran Nadi Radialis,Penyuluhan dan Pembelajaran
+NS-0412,Edukasi Pengukuran Respirasi,Penyuluhan dan Pembelajaran
+NS-0413,Edukasi Pengukuran Suhu Tubuh,Penyuluhan dan Pembelajaran
+NS-0414,Edukasi Pengukuran Tekanan Darah,Penyuluhan dan Pembelajaran
+NS-0415,Edukasi Pengurangan Risiko,Penyuluhan dan Pembelajaran
+NS-0416,Edukasi Penyalahgunaan Alkohol,Penyuluhan dan Pembelajaran
+NS-0417,Edukasi Penyalahgunaan Zat,Penyuluhan dan Pembelajaran
+NS-0418,Edukasi Perawatan Bayi,Penyuluhan dan Pembelajaran
+NS-0419,Edukasi Perawatan Diri,Penyuluhan dan Pembelajaran
+NS-0420,Edukasi Perawatan Gigi Palsu,Penyuluhan dan Pembelajaran
+NS-0421,Edukasi Perawatan Gips,Penyuluhan dan Pembelajaran
+NS-0422,Edukasi Perawatan Kaki,Penyuluhan dan Pembelajaran
+NS-0423,Edukasi Perawatan Kateter Urine,Penyuluhan dan Pembelajaran
+NS-0424,Edukasi Perawatan Kehamilan,Penyuluhan dan Pembelajaran
+NS-0425,Edukasi Perawatan Kulit,Penyuluhan dan Pembelajaran
+NS-0426,Edukasi Perawatan Mata,Penyuluhan dan Pembelajaran
+NS-0427,Edukasi Perawatan Mulut,Penyuluhan dan Pembelajaran
+NS-0428,Edukasi Perawatan Nefrostomi,Penyuluhan dan Pembelajaran
+NS-0429,Edukasi Perawatan Perineum,Penyuluhan dan Pembelajaran
+NS-0430,Edukasi Perawatan Selang Drain,Penyuluhan dan Pembelajaran
+NS-0431,Edukasi Perawatan Stoma,Penyuluhan dan Pembelajaran
+NS-0432,Edukasi Perawatan Trakheostomi,Penyuluhan dan Pembelajaran
+NS-0433,Edukasi Perawatan Urostomi,Penyuluhan dan Pembelajaran
+NS-0434,Edukasi Perilaku Upaya Kesehatan,Penyuluhan dan Pembelajaran
+NS-0435,Edukasi Perkembangan Bayi,Penyuluhan dan Pembelajaran
+NS-0436,Edukasi Persalinan,Penyuluhan dan Pembelajaran
+NS-0437,Edukasi Pijat Bayi,Penyuluhan dan Pembelajaran
+NS-0438,Edukasi Pola Perilaku Kebersihan,Penyuluhan dan Pembelajaran
+NS-0439,Edukasi Preoperatif,Penyuluhan dan Pembelajaran
+NS-0440,Edukasi Program Pengobatan,Penyuluhan dan Pembelajaran
+NS-0441,Edukasi Prosedur Tindakan,Penyuluhan dan Pembelajaran
+NS-0442,Edukasi Proses Keluarga,Penyuluhan dan Pembelajaran
+NS-0443,Edukasi Proses Penyakit,Penyuluhan dan Pembelajaran
+NS-0444,Edukasi Reaksi Alergi,Penyuluhan dan Pembelajaran
+NS-0445,Edukasi Rehabilitasi Jantung,Penyuluhan dan Pembelajaran
+NS-0446,Edukasi Seksualitas,Penyuluhan dan Pembelajaran
+NS-0447,Edukasi Stimulasi Bayi/Anak,Penyuluhan dan Pembelajaran
+NS-0448,Edukasi Teknik Adaptasi,Penyuluhan dan Pembelajaran
+NS-0449,Edukasi Teknik Ambulasi,Penyuluhan dan Pembelajaran
+NS-0450,Edukasi Teknik Mengingat,Penyuluhan dan Pembelajaran
+NS-0451,Edukasi Teknik Napas,Penyuluhan dan Pembelajaran
+NS-0452,Edukasi Teknik Transfer,Penyuluhan dan Pembelajaran
+NS-0453,Edukasi Terapi Antikoagulan,Penyuluhan dan Pembelajaran
+NS-0454,Edukasi Terapi Cairan,Penyuluhan dan Pembelajaran
+NS-0455,Edukasi Terapi Darah,Penyuluhan dan Pembelajaran
+NS-0456,Edukasi Termoregulasi,Penyuluhan dan Pembelajaran
+NS-0457,Edukasi Toilet Training,Penyuluhan dan Pembelajaran
+NS-0458,Edukasi Vaksin,Penyuluhan dan Pembelajaran
+NS-0459,Edukasi Vitamin,Penyuluhan dan Pembelajaran
+NS-0460,Konsultasi,Penyuluhan dan Pembelajaran
+NS-0461,Konsultasi via Telepon,Penyuluhan dan Pembelajaran
+NS-0462,Manajemen Perilaku,Penyuluhan dan Pembelajaran
+NS-0463,Penentuan Tujuan Bersama,Penyuluhan dan Pembelajaran
+NS-0464,Perencanaan Pulang,Penyuluhan dan Pembelajaran
+NS-0465,Promosi Antisipasi Keluarga,Penyuluhan dan Pembelajaran
+NS-0466,Promosi Edukasi Laktasi di Komunitas,Penyuluhan dan Pembelajaran
+NS-0467,Promosi Kepatuhan Pengobatan,Penyuluhan dan Pembelajaran
+NS-0468,Promosi Kepatuhan Program Latihan,Penyuluhan dan Pembelajaran
+NS-0469,Promosi Kesiapan Penerimaan Informasi,Penyuluhan dan Pembelajaran
+NS-0470,Promosi Literasi Kesehatan,Penyuluhan dan Pembelajaran
+NS-0471,Promosi Perilaku Upaya Kesehatan,Penyuluhan dan Pembelajaran
+NS-0472,Rujukan,Penyuluhan dan Pembelajaran
+NS-0473,Rujukan ke Layanan Masyarakat,Penyuluhan dan Pembelajaran
+NS-0474,Rujukan ke Terapi Dukungan Kelompok,Penyuluhan dan Pembelajaran
+NS-0475,Koordinasi Diskusi Keluarga,Penyuluhan dan Pembelajaran
+NS-0476,Delegasi,Interaksi Sosial
+NS-0477,Dukungan Keluarga Merencanakan Perawatan,Interaksi Sosial
+NS-0478,Dukungan Penampilan Peran,Interaksi Sosial
+NS-0479,Dukungan Sumber Finansial,Interaksi Sosial
+NS-0480,Dukungan Visitasi,Interaksi Sosial
+NS-0481,Konferensi Multidisiplin,Interaksi Sosial
+NS-0482,Mobilisasi Keluarga,Interaksi Sosial
+NS-0483,Modifikasi Perilaku Keterampilan Sosial,Interaksi Sosial
+NS-0484,Pemberian Kesaksian,Interaksi Sosial
+NS-0485,Pendampingan Keluarga,Interaksi Sosial
+NS-0486,Perantaraan Budaya,Interaksi Sosial
+NS-0487,Promosi Dukungan Keluarga,Interaksi Sosial
+NS-0488,Promosi Dukungan Sosial,Interaksi Sosial
+NS-0489,Promosi Keutuhan Keluarga,Interaksi Sosial
+NS-0490,Promosi Komunikasi Efektif,Interaksi Sosial
+NS-0491,Promosi Komunikasi: Defisit Bicara,Interaksi Sosial
+NS-0492,Promosi Komunikasi: Defisit Pendengaran,Interaksi Sosial
+NS-0493,Promosi Komunikasi: Defisit Visual,Interaksi Sosial
+NS-0494,Promosi Pengasuhan,Interaksi Sosial
+NS-0495,Promosi Proses Efektif Keluarga,Interaksi Sosial
+NS-0496,Promosi Resiliens,Interaksi Sosial
+NS-0497,Promosi Sosialisasi,Interaksi Sosial
+NS-0498,Rujukan ke Terapi Keluarga,Interaksi Sosial
+NS-0499,Terapi Kelompok,Interaksi Sosial
+NS-0500,Dukungan Pemeliharaan Rumah,Keamanan dan Proteksi
+NS-0501,Identifikasi Risiko,Keamanan dan Proteksi
+NS-0502,Induksi Hipotermia,Keamanan dan Proteksi
+NS-0503,Koordinasi Praoperasi,Keamanan dan Proteksi
+NS-0504,Manajemen Efek Samping Obat,Keamanan dan Proteksi
+NS-0505,Manajemen Hipotermia,Keamanan dan Proteksi
+NS-0506,Manajemen Imunisasi/Vaksinasi,Keamanan dan Proteksi
+NS-0507,Manajemen Isolasi,Keamanan dan Proteksi
+NS-0508,Manajemen Kasus,Keamanan dan Proteksi
+NS-0509,Manajemen Kemoterapi,Keamanan dan Proteksi
+NS-0510,Manajemen Kesehatan Kerja,Keamanan dan Proteksi
+NS-0511,Manajemen Keselamatan Lingkungan,Keamanan dan Proteksi
+NS-0512,Manajemen Lingkungan,Keamanan dan Proteksi
+NS-0513,Manajemen Lingkungan Komunitas,Keamanan dan Proteksi
+NS-0514,Manajemen Lingkungan: Persiapan Pulang,Keamanan dan Proteksi
+NS-0515,Manajemen Medikasi,Keamanan dan Proteksi
+NS-0516,Manajemen Overdosis,Keamanan dan Proteksi
+NS-0517,Manajemen Pruritus,Keamanan dan Proteksi
+NS-0518,Manajemen Reaksi Alergi,Keamanan dan Proteksi
+NS-0519,Manajemen Teknologi Kesehatan,Keamanan dan Proteksi
+NS-0520,Pelaporan Insiden,Keamanan dan Proteksi
+NS-0521,Pelaporan Status Kesehatan,Keamanan dan Proteksi
+NS-0522,Pelayanan Admisi,Keamanan dan Proteksi
+NS-0523,Pelibatan Keluarga,Keamanan dan Proteksi
+NS-0524,Pemantauan Efek Samping Obat,Keamanan dan Proteksi
+NS-0525,Pemantauan Elektronik Fetal,Keamanan dan Proteksi
+NS-0526,Pemantauan Neonatus,Keamanan dan Proteksi
+NS-0527,Pemantauan Risiko Jatuh,Keamanan dan Proteksi
+NS-0528,Pemasangan Alat Pengaman,Keamanan dan Proteksi
+NS-0529,Pemberian Obat Intradermal,Keamanan dan Proteksi
+NS-0530,Pemberian Obat Kulit,Keamanan dan Proteksi
+NS-0531,Pemberian Obat Topikal,Keamanan dan Proteksi
+NS-0532,Pemeriksaan Kelengkapan Set Emergensi,Keamanan dan Proteksi
+NS-0533,Pencegahan Alergi,Keamanan dan Proteksi
+NS-0534,Pencegahan Cedera,Keamanan dan Proteksi
+NS-0535,Pencegahan Bunuh Diri,Keamanan dan Proteksi
+NS-0536,Pencegahan Infeksi,Keamanan dan Proteksi
+NS-0537,Pencegahan Jatuh,Keamanan dan Proteksi
+NS-0538,Pencegahan Kebakaran,Keamanan dan Proteksi
+NS-0539,Pencegahan Kejang,Keamanan dan Proteksi
+NS-0540,Pencegahan Luka Tekan,Keamanan dan Proteksi
+NS-0541,Pencegahan Perilaku Kekerasan,Keamanan dan Proteksi
+NS-0542,Pencegahan Risiko Lingkungan,Keamanan dan Proteksi
+NS-0543,Pendampingan Pembedahan,Keamanan dan Proteksi
+NS-0544,Pengembangan Jalur Kritis,Keamanan dan Proteksi
+NS-0545,Pengembangan Kesehatan Masyarakat,Keamanan dan Proteksi
+NS-0546,Pengenalan Fasilitas,Keamanan dan Proteksi
+NS-0547,Penggunaan Terapi Tradisional,Keamanan dan Proteksi
+NS-0548,Pengontrolan Infeksi,Keamanan dan Proteksi
+NS-0549,Pengontrolan Infeksi Intraoperatif,Keamanan dan Proteksi
+NS-0550,Pengontrolan Kesehatan Via Telepon,Keamanan dan Proteksi
+NS-0551,Pengukuran Gerakan Janin,Keamanan dan Proteksi
+NS-0552,Pengumpulan Data Forensik,Keamanan dan Proteksi
+NS-0553,Penjahitan Luka,Keamanan dan Proteksi
+NS-0554,Perawatan Amputasi,Keamanan dan Proteksi
+NS-0555,Perawatan Area Insisi,Keamanan dan Proteksi
+NS-0556,Perawatan Kanguru,Keamanan dan Proteksi
+NS-0557,Perawatan Kehamilan Risiko Tinggi,Keamanan dan Proteksi
+NS-0558,Perawatan Kehamilan Trimester Kedua dan Ketiga,Keamanan dan Proteksi
+NS-0559,Perawatan Kulit Praoperasi,Keamanan dan Proteksi
+NS-0560,Perawatan Luka,Keamanan dan Proteksi
+NS-0561,Perawatan Luka Bakar,Keamanan dan Proteksi
+NS-0562,Perawatan Luka Tekan,Keamanan dan Proteksi
+NS-0563,Perawatan Pasca Seksio Sesaria,Keamanan dan Proteksi
+NS-0564,Perawatan Selang,Keamanan dan Proteksi
+NS-0565,Perawatan Selang Umbilikal,Keamanan dan Proteksi
+NS-0566,Perawatan Sirkumsisi,Keamanan dan Proteksi
+NS-0567,Perawatan Skin Graft,Keamanan dan Proteksi
+NS-0568,Perawatan Tirah Baring,Keamanan dan Proteksi
+NS-0569,Persiapan Pembedahan,Keamanan dan Proteksi
+NS-0570,Persiapan Pemeriksaan Ultrasonografi (USG),Keamanan dan Proteksi
+NS-0571,Promosi Keamanan Berkendara,Keamanan dan Proteksi
+NS-0572,Promosi Mekanika Tubuh,Keamanan dan Proteksi
+NS-0573,Promosi Teknik Kulit ke Kulit,Keamanan dan Proteksi
+NS-0574,Regulasi Temperatur,Keamanan dan Proteksi
+NS-0575,Rekonsiliasi Obat,Keamanan dan Proteksi
+NS-0576,Skrining Kanker,Keamanan dan Proteksi
+NS-0577,Skrining Kesehatan,Keamanan dan Proteksi
+NS-0578,Skrining Penganiayaan/Persekusi,Keamanan dan Proteksi
+NS-0579,Surveilens,Keamanan dan Proteksi
+NS-0580,Surveilens Keamanan dan Keselamatan,Keamanan dan Proteksi
+NS-0581,Surveilens Komunitas,Keamanan dan Proteksi
+NS-0582,Terapi Paparan Panas,Keamanan dan Proteksi
+NS-0583,Transfer Pasien,Keamanan dan Proteksi
+NS-0584,Triase,Keamanan dan Proteksi
+NS-0585,Triase Bencana,Keamanan dan Proteksi
+NS-0586,Triase Telepon,Keamanan dan Proteksi
+NS-0587,Manajemen Hipertermia,Keamanan dan Proteksi
+NS-0588,Perawatan Kehamilan Trimester Pertama,Keamanan dan Proteksi
