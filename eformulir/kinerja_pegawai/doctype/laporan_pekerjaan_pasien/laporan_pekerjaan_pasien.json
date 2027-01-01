@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 23:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "no_antrian",
+  "no_rm",
+  "nama_pasien",
+  "waktu_daftar",
+  "waktu_dilayani",
+  "kelengkapan_berkas",
+  "tindakan_keperawatan",
+  "kekurangan",
+  "status",
+  "diisi_oleh",
+  "waktu_selesai"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "no_antrian",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No Antrian"
+  },
+  {
+   "columns": 1,
+   "fieldname": "no_rm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No RM",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "waktu_daftar",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Waktu Daftar"
+  },
+  {
+   "fieldname": "waktu_dilayani",
+   "fieldtype": "Datetime",
+   "label": "Waktu Dilayani"
+  },
+  {
+   "columns": 1,
+   "default": "Belum Diperiksa",
+   "fieldname": "kelengkapan_berkas",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kelengkapan Berkas",
+   "options": "Belum Diperiksa\nLengkap\nTidak Lengkap",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "Belum Diperiksa",
+   "fieldname": "tindakan_keperawatan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tindakan Keperawatan",
+   "options": "Belum Diperiksa\nSudah\nBelum",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "description": "Otomatis dari checklist yang belum lengkap.",
+   "fieldname": "kekurangan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kekurangan",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "Belum Dikerjakan",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Belum Dikerjakan\nDalam Proses\nSelesai",
+   "read_only": 1
+  },
+  {
+   "fieldname": "diisi_oleh",
+   "fieldtype": "Link",
+   "label": "Diisi Oleh",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waktu_selesai",
+   "fieldtype": "Datetime",
+   "label": "Waktu Selesai",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kinerja Pegawai",
+ "name": "Laporan Pekerjaan Pasien",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

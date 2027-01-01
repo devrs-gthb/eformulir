@@ -5,7 +5,9 @@ import frappe
 from frappe.utils import get_datetime, getdate, now_datetime, nowdate
 
 from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan import (
-	BUKTI_LENGKAP,
+	BERKAS_LENGKAP,
+	TINDAKAN_LENGKAP,
+	baris_lengkap,
 	hitung_kekurangan,
 )
 
@@ -15,33 +17,71 @@ def get_dasbor(tanggal=None):
 	frappe.has_permission("Laporan Pekerjaan", "read", throw=True)
 	tanggal = getdate(tanggal or nowdate())
 
-	rows = frappe.get_all(
+	induk = frappe.get_all(
 		"Laporan Pekerjaan",
 		filters={"tanggal_pelayanan": tanggal},
+		fields=["name", "nama_dokter", "batas_sla"],
+	)
+	if not induk:
+		return susun_dasbor([], tanggal)
+
+	peta = {d.name: d for d in induk}
+	anak = frappe.get_all(
+		"Laporan Pekerjaan Pasien",
+		filters={"parent": ["in", list(peta.keys())]},
 		fields=[
 			"name",
-			"nama_pasien",
+			"parent",
+			"no_antrian",
 			"no_rm",
-			"nama_dokter",
-			"nama_petugas",
-			"erm",
-			"billing",
-			"bukti_tindakan",
+			"nama_pasien",
+			"kelengkapan_berkas",
+			"tindakan_keperawatan",
 			"kekurangan",
-			"status_pekerjaan",
-			"batas_sla",
-			"waktu_selesai_pekerjaan",
+			"diisi_oleh",
+			"waktu_selesai",
 		],
-		order_by="batas_sla asc, nama_pasien asc",
 	)
-	return susun_dasbor(rows, tanggal)
+
+	pengguna = sorted({a.diisi_oleh for a in anak if a.diisi_oleh})
+	nama_pengguna = {}
+	if pengguna:
+		for u in frappe.get_all(
+			"User", filters={"name": ["in", pengguna]}, fields=["name", "full_name"]
+		):
+			nama_pengguna[u.name] = u.full_name or u.name
+
+	baris = []
+	for a in anak:
+		p = peta[a.parent]
+		baris.append(
+			{
+				"name": p.name,
+				"baris": a.name,
+				"no_antrian": a.no_antrian,
+				"no_rm": a.no_rm,
+				"nama_pasien": a.nama_pasien,
+				"nama_dokter": p.nama_dokter,
+				"kelengkapan_berkas": a.kelengkapan_berkas,
+				"tindakan_keperawatan": a.tindakan_keperawatan,
+				"kekurangan": a.kekurangan,
+				"nama_petugas": nama_pengguna.get(a.diisi_oleh) or "",
+				"batas_sla": p.batas_sla,
+				"waktu_selesai": a.waktu_selesai,
+			}
+		)
+	return susun_dasbor(baris, tanggal)
 
 
 def susun_dasbor(rows, tanggal, sekarang=None):
 	tanggal = getdate(tanggal)
 	sekarang = sekarang or now_datetime()
 	total = len(rows)
-	selesai = [row for row in rows if row.get("status_pekerjaan") == "Selesai"]
+	selesai = [
+		row
+		for row in rows
+		if baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
+	]
 
 	return {
 		"tanggal": str(tanggal),
@@ -52,16 +92,17 @@ def susun_dasbor(rows, tanggal, sekarang=None):
 			"lewat_sla": sum(1 for row in rows if _lewat_sla(row, sekarang)),
 		},
 		"kelengkapan": {
-			"erm": _persen(sum(1 for row in rows if row.get("erm") == "Lengkap"), total),
-			"billing": _persen(sum(1 for row in rows if row.get("billing") == "Sudah"), total),
-			"bukti_tindakan": _persen(
-				sum(1 for row in rows if row.get("bukti_tindakan") in BUKTI_LENGKAP), total
+			"berkas": _persen(
+				sum(1 for row in rows if row.get("kelengkapan_berkas") == BERKAS_LENGKAP), total
+			),
+			"tindakan": _persen(
+				sum(1 for row in rows if row.get("tindakan_keperawatan") == TINDAKAN_LENGKAP), total
 			),
 		},
 		"perlu_tindak_lanjut": [
 			_baris_tindak_lanjut(row, tanggal, sekarang)
 			for row in rows
-			if row.get("status_pekerjaan") != "Selesai"
+			if not baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
 		],
 	}
 
@@ -70,17 +111,20 @@ def _lewat_sla(row, sekarang):
 	if not row.get("batas_sla"):
 		return False
 	batas = get_datetime(row.get("batas_sla"))
-	if row.get("waktu_selesai_pekerjaan"):
-		return get_datetime(row.get("waktu_selesai_pekerjaan")) > batas
+	if baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan")) and row.get(
+		"waktu_selesai"
+	):
+		return get_datetime(row.get("waktu_selesai")) > batas
 	return sekarang > batas
 
 
 def _baris_tindak_lanjut(row, tanggal, sekarang):
 	kekurangan = row.get("kekurangan") or ", ".join(
-		hitung_kekurangan(row.get("erm"), row.get("billing"), row.get("bukti_tindakan"))
+		hitung_kekurangan(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
 	)
 	return {
 		"name": row.get("name"),
+		"baris": row.get("baris"),
 		"pasien": row.get("nama_pasien"),
 		"no_rm": row.get("no_rm"),
 		"dokter": row.get("nama_dokter"),
