@@ -6,8 +6,14 @@ const KP_IMPOR_EXCEL =
 const KP_BUKTI_LENGKAP = ["Ya", "Tidak Ada Tindakan"];
 
 frappe.ui.form.on("Laporan Pekerjaan", {
+	setup(frm) {
+		atur_formatter_pasien();
+		atur_gaya_form();
+	},
 	refresh(frm) {
 		frm.add_custom_button(__("Impor Excel"), () => buka_impor(frm));
+		atur_formatter_pasien();
+		atur_gaya_form();
 		atur_lebar_form(frm);
 		atur_opsi_pasien_logbook(frm);
 	},
@@ -49,6 +55,41 @@ frappe.ui.form.on("Laporan Pekerjaan Pasien", {
 		atur_opsi_pasien_logbook(frm);
 	},
 });
+
+const KP_FIELDS_PASIEN_BERWARNA = ["erm", "billing", "bukti_tindakan"];
+
+function atur_gaya_form() {
+	if (document.getElementById("kp-form-style")) return;
+	$(`<style id="kp-form-style">
+		.kp-belum-periksa {
+			display: inline-block;
+			padding: 1px 6px;
+			border-radius: 10px;
+			background: #fde68a;
+			color: #7c2d12;
+			font-size: 12px;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+	</style>`).appendTo(document.head);
+}
+
+function atur_formatter_pasien() {
+	const fields = frappe.meta.docfield_map["Laporan Pekerjaan Pasien"];
+	if (!fields) return;
+	KP_FIELDS_PASIEN_BERWARNA.forEach((fieldname) => {
+		const df = fields[fieldname];
+		if (!df) return;
+		df.formatter = (value) => {
+			if (!value) return "";
+			const teks = frappe.utils.escape_html(__(value));
+			if (value === "Belum Diperiksa") {
+				return `<span class="kp-belum-periksa">${teks}</span>`;
+			}
+			return teks;
+		};
+	});
+}
 
 function atur_lebar_form(frm) {
 	const wrapper = frm.page && frm.page.wrapper && frm.page.wrapper.get(0);

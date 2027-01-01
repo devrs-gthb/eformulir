@@ -15,6 +15,10 @@ from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan impor
 	hitung_waktu_selesai_dokter,
 )
 from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawai import susun_dasbor
+from eformulir.kinerja_pegawai.page.monitoring_pelaporan.monitoring_pelaporan import (
+	DAFTAR_DESIGNATION,
+	susun_monitoring,
+)
 
 GET_VALUE_ASLI = frappe.db.get_value
 
@@ -252,8 +256,71 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 
 		urutan = [f.fieldname for f in parent_meta.fields]
 		self.assertLess(urutan.index("section_petugas"), urutan.index("section_pasien"))
-		self.assertLess(urutan.index("pasien"), urutan.index("catatan"))
-		self.assertLess(urutan.index("catatan"), urutan.index("section_logbook"))
+		self.assertLess(urutan.index("section_logbook"), urutan.index("section_pasien"))
+		self.assertLess(urutan.index("section_pasien"), urutan.index("section_catatan"))
+		self.assertLess(urutan.index("section_catatan"), urutan.index("catatan"))
+		self.assertTrue(parent_meta.is_submittable)
+		self.assertFalse(parent_meta.get_field("logbook_tenaga_kesehatan").reqd)
+		self.assertFalse(logbook_meta.get_field("tindakan").reqd)
+
+	def test_monitoring_pelaporan(self):
+		pegawai = [
+			{
+				"name": "EMP-1",
+				"employee_name": "Perawat A",
+				"designation": "Staf Perawat",
+				"user_id": "a@example.com",
+			},
+			{
+				"name": "EMP-2",
+				"employee_name": "Fisio B",
+				"designation": "Staf Fisioterapis",
+				"user_id": "b@example.com",
+			},
+			{
+				"name": "EMP-3",
+				"employee_name": "Admin C",
+				"designation": "Staf Administrasi",
+				"user_id": "c@example.com",
+			},
+		]
+		dokumen = [
+			{
+				"name": "LP-1",
+				"dokter": "dr. A",
+				"docstatus": 1,
+				"status_pekerjaan": "Selesai",
+				"modified": "2027-01-01 10:00:00",
+			},
+			{
+				"name": "LP-2",
+				"dokter": "dr. B",
+				"docstatus": 0,
+				"status_pekerjaan": "Belum Dikerjakan",
+				"modified": "2027-01-01 11:00:00",
+			},
+		]
+		petugas = [
+			{"parent": "LP-1", "employee": "EMP-1", "nama": "Perawat A"},
+			{"parent": "LP-2", "employee": "EMP-2", "nama": "Fisio B"},
+			{"parent": "LP-2", "employee": "EMP-3", "nama": "Admin C"},
+		]
+		hasil = susun_monitoring(pegawai, dokumen, petugas, "2027-01-01")
+		self.assertEqual(
+			hasil["ringkasan"],
+			{"total_pegawai": 3, "sudah_melapor": 1, "belum_melapor": 2},
+		)
+		peta = {b["employee"]: b for b in hasil["pegawai"]}
+		self.assertEqual(peta["EMP-1"]["status"], "Sudah")
+		self.assertEqual(peta["EMP-1"]["dokumen"], ["LP-1"])
+		self.assertEqual(peta["EMP-2"]["status"], "Belum")
+		self.assertEqual(peta["EMP-2"]["draft"], ["LP-2"])
+		self.assertEqual(peta["EMP-3"]["status"], "Belum")
+		self.assertEqual(len(hasil["dokumen_terkirim"]), 1)
+		self.assertEqual(len(hasil["dokumen_draft"]), 1)
+		self.assertEqual(hasil["dokumen_draft"][0]["petugas"], ["Fisio B", "Admin C"])
+		self.assertEqual(len(DAFTAR_DESIGNATION), 11)
+		self.assertIn("Staf Terapi Perilaku", DAFTAR_DESIGNATION)
 
 	def test_dasbor(self):
 		sekarang = get_datetime("2027-01-01 15:00:00")

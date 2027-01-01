@@ -341,6 +341,8 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	if name and frappe.db.exists("Laporan Pekerjaan", name):
 		doc = frappe.get_doc("Laporan Pekerjaan", name)
 		doc.check_permission("write")
+		if doc.docstatus == 1:
+			frappe.throw(_("Laporan Pekerjaan {0} sudah di-submit dan tidak bisa diimpor ulang.").format(doc.name))
 		doc.dokter = nama_dokter_excel
 		doc.tanggal_pelayanan = tanggal
 	else:
@@ -350,6 +352,10 @@ def impor_excel(file_url=None, file_name=None, name=None):
 		if doc_name:
 			doc = frappe.get_doc("Laporan Pekerjaan", doc_name)
 			doc.check_permission("write")
+			if doc.docstatus == 1:
+				frappe.throw(
+					_("Laporan Pekerjaan {0} sudah di-submit dan tidak bisa diimpor ulang.").format(doc.name)
+				)
 		else:
 			doc = frappe.new_doc("Laporan Pekerjaan")
 			doc.dokter = nama_dokter_excel

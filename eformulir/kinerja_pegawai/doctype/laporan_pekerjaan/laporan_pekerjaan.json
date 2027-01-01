@@ -18,17 +18,18 @@
   "status_sla",
   "section_petugas",
   "petugas",
-  "section_pasien",
-  "pasien",
-  "catatan",
   "section_logbook",
   "logbook_tenaga_kesehatan",
+  "section_pasien",
+  "pasien",
   "section_status",
   "status_pekerjaan",
   "status_verifikasi",
   "column_break_status",
   "waktu_import",
-  "waktu_selesai_pekerjaan"
+  "waktu_selesai_pekerjaan",
+  "section_catatan",
+  "catatan"
  ],
  "fields": [
   {
@@ -109,22 +110,6 @@
    "options": "Laporan Petugas"
   },
   {
-   "fieldname": "section_pasien",
-   "fieldtype": "Section Break",
-   "label": "Daftar Pasien"
-  },
-  {
-   "fieldname": "pasien",
-   "fieldtype": "Table",
-   "label": "Daftar Pasien",
-   "options": "Laporan Pekerjaan Pasien"
-  },
-  {
-   "fieldname": "catatan",
-   "fieldtype": "Small Text",
-   "label": "Catatan"
-  },
-  {
    "fieldname": "section_logbook",
    "fieldtype": "Section Break",
    "label": "Logbook Tenaga Kesehatan"
@@ -134,6 +119,17 @@
    "fieldtype": "Table",
    "label": "Logbook Tenaga Kesehatan",
    "options": "Logbook Tenaga Kesehatan"
+  },
+  {
+   "fieldname": "section_pasien",
+   "fieldtype": "Section Break",
+   "label": "Daftar Pasien"
+  },
+  {
+   "fieldname": "pasien",
+   "fieldtype": "Table",
+   "label": "Daftar Pasien",
+   "options": "Laporan Pekerjaan Pasien"
   },
   {
    "fieldname": "section_status",
@@ -173,13 +169,24 @@
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Pekerjaan",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_catatan",
+   "fieldtype": "Section Break",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 02:45:00.000000",
+ "modified": "2027-01-02 04:10:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
@@ -196,9 +203,11 @@
    "report": 1,
    "role": "Staf Pelaksana",
    "share": 1,
+   "submit": 1,
    "write": 1
   },
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -208,6 +217,7 @@
    "report": 1,
    "role": "Koordinator",
    "share": 1,
+   "submit": 1,
    "write": 1
   },
   {
@@ -221,6 +231,7 @@
    "write": 0
   },
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -230,6 +241,7 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],
