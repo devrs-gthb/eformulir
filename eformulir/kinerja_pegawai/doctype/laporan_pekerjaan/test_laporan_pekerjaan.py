@@ -2,6 +2,7 @@
 # See license.txt
 
 import datetime
+from unittest.mock import patch
 
 import frappe
 from frappe.tests import UnitTestCase
@@ -12,6 +13,18 @@ from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan impor
 	dokter_sama,
 )
 from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawai import susun_dasbor
+
+GET_VALUE_ASLI = frappe.db.get_value
+
+
+def get_value_palsu(doctype, filters=None, fieldname="name", *args, **kwargs):
+	if doctype == "Item":
+		if filters == "ITEM-001":
+			return frappe._dict(item_name="Pasang Infus", item_group="Services")
+		if filters == "ITEM-NON-SERVICE":
+			return frappe._dict(item_name="Konsultasi", item_group="All Item Groups")
+		return None
+	return GET_VALUE_ASLI(doctype, filters, fieldname, *args, **kwargs)
 
 
 class UnitTestLaporanPekerjaan(UnitTestCase):
@@ -98,17 +111,35 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertFalse(doc.waktu_selesai_pekerjaan)
 
 	def test_logbook_dan_petugas(self):
-		doc = self._buat(
-			petugas=[{"employee": "EMP-001"}, {"employee": "EMP-002"}],
-			logbook=[
-				{"tindakan": "ITEM-001", "no_rm": " 00077701 ", "nama_pasien": "Pasien Satu"},
-				{"tindakan": "ITEM-002", "no_rm": "00077702", "nama_pasien": "Pasien Dua"},
-			],
-		)
+		with patch.object(frappe.db, "get_value", side_effect=get_value_palsu):
+			doc = self._buat(
+				baris=[
+					{"no_rm": "RM-001", "nama_pasien": "Pasien Uji"},
+					{"no_rm": "RM-002", "nama_pasien": "Pasien Dua"},
+				],
+				petugas=[{"employee": "EMP-001"}, {"employee": "EMP-002"}],
+				logbook=[
+					{"tindakan": "ITEM-001", "no_rm": " RM-001 "},
+					{"tindakan": "ITEM-001", "nama_pasien": "Pasien Dua"},
+				],
+			)
 		self.assertEqual(len(doc.petugas), 2)
 		self.assertEqual(len(doc.logbook_tenaga_kesehatan), 2)
-		self.assertEqual(doc.logbook_tenaga_kesehatan[0].no_rm, "00077701")
-		self.assertEqual(doc.logbook_tenaga_kesehatan[0].tindakan, "ITEM-001")
+		baris = doc.logbook_tenaga_kesehatan
+		self.assertEqual(baris[0].no_rm, "RM-001")
+		self.assertEqual(baris[0].nama_pasien, "Pasien Uji")
+		self.assertEqual(baris[0].nama_tindakan, "Pasang Infus")
+		self.assertEqual(baris[1].no_rm, "RM-002")
+		self.assertEqual(baris[1].nama_pasien, "Pasien Dua")
+
+	def test_logbook_hanya_dari_pasien_dokumen(self):
+		with patch.object(frappe.db, "get_value", side_effect=get_value_palsu):
+			with self.assertRaises(frappe.ValidationError):
+				self._buat(logbook=[{"tindakan": "ITEM-001", "no_rm": "RM-LAIN"}])
+			with self.assertRaises(frappe.ValidationError):
+				self._buat(logbook=[{"tindakan": "ITEM-001"}])
+			with self.assertRaises(frappe.ValidationError):
+				self._buat(logbook=[{"tindakan": "ITEM-NON-SERVICE", "no_rm": "RM-001"}])
 
 	def test_meta_dan_master_tindakan(self):
 		pasien_meta = frappe.get_meta("Laporan Pekerjaan Pasien")
@@ -121,6 +152,8 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		logbook_meta = frappe.get_meta("Logbook Tenaga Kesehatan")
 		self.assertIsNone(logbook_meta.get_field("waktu"))
 		self.assertIsNone(logbook_meta.get_field("petugas"))
+		self.assertEqual(logbook_meta.get_field("no_rm").fieldtype, "Select")
+		self.assertEqual(logbook_meta.get_field("nama_pasien").fieldtype, "Select")
 		tindakan = logbook_meta.get_field("tindakan")
 		self.assertEqual(tindakan.fieldtype, "Link")
 		self.assertEqual(tindakan.options, "Item")

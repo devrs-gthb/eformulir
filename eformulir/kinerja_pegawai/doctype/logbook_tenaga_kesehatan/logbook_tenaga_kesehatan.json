@@ -34,17 +34,21 @@
   },
   {
    "columns": 1,
+   "description": "Dipilih dari daftar pasien yang diimpor pada dokumen ini.",
    "fieldname": "no_rm",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "No RM"
+   "label": "No RM",
+   "options": ""
   },
   {
    "columns": 2,
+   "description": "Dipilih dari daftar pasien yang diimpor pada dokumen ini.",
    "fieldname": "nama_pasien",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Nama Pasien"
+   "label": "Nama Pasien",
+   "options": ""
   },
   {
    "fieldname": "keterangan",

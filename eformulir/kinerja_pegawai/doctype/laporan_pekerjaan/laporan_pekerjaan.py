@@ -167,8 +167,39 @@ class LaporanPekerjaan(Document):
 				baris.nama = frappe.db.get_value("Employee", baris.employee, "employee_name") or ""
 
 	def rapikan_logbook(self):
+		peta_rm = {}
+		peta_nama = {}
+		for pasien in self.pasien or []:
+			no_rm = _teks(pasien.no_rm)
+			nama = (pasien.nama_pasien or "").strip()
+			if no_rm:
+				peta_rm[no_rm] = nama
+			if nama:
+				peta_nama.setdefault(nama.lower(), (no_rm, nama))
+
 		for baris in self.logbook_tenaga_kesehatan or []:
-			baris.no_rm = _teks(baris.no_rm)
+			no_rm = _teks(baris.no_rm)
+			nama = (baris.nama_pasien or "").strip()
+			if not (no_rm or nama or baris.tindakan):
+				continue
+			if no_rm and no_rm in peta_rm:
+				nama = peta_rm[no_rm]
+			elif nama and nama.lower() in peta_nama:
+				no_rm, nama = peta_nama[nama.lower()]
+			elif no_rm or nama:
+				frappe.throw(
+					_("Pasien pada logbook ({0}) harus dipilih dari daftar pasien yang diimpor pada dokumen ini.").format(
+						no_rm or nama
+					)
+				)
+			else:
+				frappe.throw(
+					_("Baris logbook ke-{0} belum memilih No RM / Nama Pasien dari daftar pasien dokumen ini.").format(
+						baris.idx
+					)
+				)
+			baris.no_rm = no_rm
+			baris.nama_pasien = nama
 			if not baris.tindakan:
 				continue
 			info = frappe.db.get_value(
