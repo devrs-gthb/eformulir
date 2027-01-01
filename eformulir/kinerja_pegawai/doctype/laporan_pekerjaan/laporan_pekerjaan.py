@@ -95,7 +95,11 @@ class LaporanPekerjaan(Document):
 		self.dokter = (self.dokter or "").strip()
 		if not (self.dokter and self.tanggal_pelayanan):
 			return
-		filters = {"dokter": self.dokter, "tanggal_pelayanan": self.tanggal_pelayanan}
+		filters = {
+			"dokter": self.dokter,
+			"tanggal_pelayanan": self.tanggal_pelayanan,
+			"docstatus": ["!=", 2],
+		}
 		if not self.is_new():
 			filters["name"] = ["!=", self.name]
 		ganda = frappe.db.get_value("Laporan Pekerjaan", filters, "name")
@@ -379,7 +383,9 @@ def _proses_impor_excel(berkas, name=None):
 		doc.check_permission("write")
 	else:
 		doc_name = frappe.db.get_value(
-			"Laporan Pekerjaan", {"dokter": nama_dokter_excel, "tanggal_pelayanan": tanggal}, "name"
+			"Laporan Pekerjaan",
+			{"dokter": nama_dokter_excel, "tanggal_pelayanan": tanggal, "docstatus": ["!=", 2]},
+			"name",
 		)
 		if doc_name:
 			doc = frappe.get_doc("Laporan Pekerjaan", doc_name)
@@ -401,6 +407,13 @@ def _proses_impor_excel(berkas, name=None):
 			continue
 		sudah.add(kunci)
 		baru.append(baris)
+
+	if doc.docstatus == 2:
+		frappe.throw(
+			_(
+				"Laporan Pekerjaan {0} sudah dibatalkan. Impor Excel dari Dasbor untuk membuat laporan baru."
+			).format(doc.name)
+		)
 
 	if doc.docstatus == 1:
 		if baru:
