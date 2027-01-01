@@ -132,6 +132,28 @@ frappe.pages["monitoring-pelaporan"].on_page_load = function (wrapper) {
 		</div>`;
 	}
 
+	function rekapDesignation() {
+		if (data.per_designation && data.per_designation.length) return data.per_designation;
+		const peta = new Map();
+		(data.pegawai || []).forEach((r) => {
+			const key = r.designation || "-";
+			if (!peta.has(key)) {
+				peta.set(key, { designation: key, total: 0, sudah: 0, belum: 0, nama_belum: [] });
+			}
+			const d = peta.get(key);
+			d.total += 1;
+			if (r.status === "Sudah") {
+				d.sudah += 1;
+			} else {
+				d.belum += 1;
+				d.nama_belum.push(r.employee_name || r.employee || "");
+			}
+		});
+		return Array.from(peta.values()).sort((a, b) =>
+			a.designation.localeCompare(b.designation)
+		);
+	}
+
 	function renderPerDesignation(items) {
 		const rows = (items || [])
 			.map(
@@ -214,7 +236,7 @@ frappe.pages["monitoring-pelaporan"].on_page_load = function (wrapper) {
 			</div>
 			<div class="kp-card">
 				<h2>${__("Rekap Semua Designation")}</h2>
-				${renderPerDesignation(data.per_designation || [])}
+				${renderPerDesignation(rekapDesignation())}
 			</div>
 			<div class="kp-card">
 				<h2>${__("Pegawai Sudah Melapor")} <span class="kp-jumlah">(${sudah.length})</span></h2>
