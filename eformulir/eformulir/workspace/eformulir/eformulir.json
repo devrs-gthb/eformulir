@@ -95,7 +95,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Instalasi Rawat Jalan",
-   "link_count": 11,
+   "link_count": 12,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -189,9 +189,39 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Formulir Protokol Terapi",
+   "link_count": 0,
+   "link_to": "Protokol Terapi",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Task and Document Tracking",
+   "link_count": 0,
+   "link_to": "Task and Document Tracking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reminder Cuti Dokter",
+   "link_count": 0,
+   "link_to": "reminder-cuti-dokter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2027-01-01 19:18:39.586902",
+ "modified": "2027-01-01 19:23:47.630630",
  "modified_by": "Administrator",
  "module": "eFormulir",
  "name": "eFormulir",
