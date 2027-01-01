@@ -66,10 +66,17 @@ def hitung_waktu_selesai_dokter(waktu_import, waktu_mulai_pelayanan, jumlah_pasi
 
 class LaporanPekerjaan(Document):
 	def validate(self):
+		self.isi_tanggal_pelayanan()
 		self.cek_satu_dokter()
 		self.hitung_status()
 		self.isi_petugas()
 		self.rapikan_logbook()
+
+	def isi_tanggal_pelayanan(self):
+		if self.waktu_mulai_pelayanan:
+			self.tanggal_pelayanan = get_datetime(self.waktu_mulai_pelayanan).date()
+		elif not self.tanggal_pelayanan and self.waktu_import:
+			self.tanggal_pelayanan = get_datetime(self.waktu_import).date()
 
 	def cek_satu_dokter(self):
 		self.dokter = (self.dokter or "").strip()

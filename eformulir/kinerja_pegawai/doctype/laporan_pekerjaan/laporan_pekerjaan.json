@@ -36,14 +36,13 @@
    "label": "Identitas Laporan"
   },
   {
-   "default": "Today",
-   "description": "Terisi otomatis dari tanggal Waktu Daftar baris pertama Excel.",
    "fieldname": "tanggal_pelayanan",
    "fieldtype": "Date",
+   "hidden": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Tanggal Pelayanan",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "description": "Waktu Daftar pasien pertama dari Excel (dasar estimasi selesai dokter).",
@@ -172,7 +171,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:50:00.000000",
+ "modified": "2027-01-02 01:10:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

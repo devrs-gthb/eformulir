@@ -33,7 +33,6 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 	def _buat(self, baris=None, petugas=None, logbook=None, **kwargs):
 		data = {
 			"doctype": "Laporan Pekerjaan",
-			"tanggal_pelayanan": "2099-01-02",
 			"dokter": "dr. Uji",
 			"waktu_import": add_to_date(now_datetime(), hours=-3),
 		}
@@ -118,6 +117,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		)
 		self.assertEqual(doc.waktu_selesai_praktik, get_datetime("2027-01-01 08:48:00"))
 		self.assertEqual(doc.batas_sla, get_datetime("2027-01-01 10:48:00"))
+		self.assertEqual(doc.tanggal_pelayanan, datetime.date(2027, 1, 1))
 
 		doc.waktu_import = import_cepat
 		doc.validate()
@@ -198,6 +198,8 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(parent_meta.get_field("petugas").options, "Laporan Petugas")
 		self.assertEqual(parent_meta.get_field("logbook_tenaga_kesehatan").options, "Logbook Tenaga Kesehatan")
 		self.assertTrue(parent_meta.get_field("dokter").read_only)
+		self.assertTrue(parent_meta.get_field("tanggal_pelayanan").hidden)
+		self.assertTrue(parent_meta.get_field("tanggal_pelayanan").read_only)
 		self.assertTrue(parent_meta.get_field("status_pekerjaan").read_only)
 		self.assertTrue(parent_meta.get_field("status_sla").read_only)
 		self.assertTrue(parent_meta.get_field("waktu_mulai_pelayanan").read_only)
