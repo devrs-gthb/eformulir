@@ -303,9 +303,10 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 			},
 		]
 		petugas = [
-			{"parent": "LP-1", "employee": "EMP-1", "nama": "Perawat A"},
-			{"parent": "LP-2", "employee": "EMP-2", "nama": "Fisio B"},
-			{"parent": "LP-2", "employee": "EMP-3", "nama": "Admin C"},
+			{"parent": "LP-1", "employee": "EMP-1", "nama": "Perawat A", "idx": 1},
+			{"parent": "LP-1", "employee": "EMP-3", "nama": "Admin C", "idx": 2},
+			{"parent": "LP-2", "employee": "EMP-2", "nama": "Fisio B", "idx": 1},
+			{"parent": "LP-2", "employee": "EMP-3", "nama": "Admin C", "idx": 2},
 		]
 		hasil = susun_monitoring(pegawai, dokumen, petugas, "2027-01-01")
 		self.assertEqual(
@@ -318,6 +319,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(peta["EMP-2"]["status"], "Belum")
 		self.assertEqual(peta["EMP-2"]["draft"], ["LP-2"])
 		self.assertEqual(peta["EMP-3"]["status"], "Belum")
+		self.assertEqual(peta["EMP-3"]["draft"], [])
 		self.assertEqual(len(hasil["dokumen_terkirim"]), 1)
 		self.assertEqual(len(hasil["dokumen_draft"]), 1)
 		self.assertEqual(hasil["dokumen_draft"][0]["petugas"], ["Fisio B", "Admin C"])
