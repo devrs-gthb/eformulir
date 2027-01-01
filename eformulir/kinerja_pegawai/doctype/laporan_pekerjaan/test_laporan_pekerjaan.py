@@ -13,6 +13,7 @@ from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan impor
 	dokter_sama,
 	estimasi_selesai_dokter,
 	hitung_waktu_selesai_dokter,
+	query_item_tindakan,
 )
 from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawai import susun_dasbor
 from eformulir.kinerja_pegawai.page.monitoring_pelaporan.monitoring_pelaporan import (
@@ -27,6 +28,8 @@ def get_value_palsu(doctype, filters=None, fieldname="name", *args, **kwargs):
 	if doctype == "Item":
 		if filters == "ITEM-001":
 			return frappe._dict(item_name="Pasang Infus", item_group="Services")
+		if filters == "ITEM-NURSING":
+			return frappe._dict(item_name="Terapi Oksigen", item_group="Respirasi")
 		if filters == "ITEM-NON-SERVICE":
 			return frappe._dict(item_name="Konsultasi", item_group="All Item Groups")
 		return None
@@ -233,6 +236,45 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 					logbook=[{"tindakan": "ITEM-001", "no_rm": "RM-001", "petugas": "Emp Lain"}],
 				)
 
+	def test_logbook_item_tindakan_perawat(self):
+		with patch.object(frappe.db, "get_value", side_effect=get_value_palsu), patch(
+			"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.daftar_grup_tindakan_valid",
+			return_value={"Services", "Service", "Respirasi", "Tindakan Perawat"},
+		):
+			doc = self._buat(logbook=[{"tindakan": "ITEM-NURSING", "no_rm": "RM-001"}])
+			self.assertEqual(doc.logbook_tenaga_kesehatan[0].nama_tindakan, "Terapi Oksigen")
+
+	def test_query_item_tindakan_perawat_sebelum_service(self):
+		perawat = [
+			frappe._dict(name="NS-0001", item_name="Terapi Oksigen", item_group="Respirasi"),
+			frappe._dict(name="NS-0002", item_name="Pemantauan", item_group="Respirasi"),
+		]
+		service = [
+			frappe._dict(name="SRV-001", item_name="Konsultasi", item_group="Services"),
+		]
+		urutan_grup = []
+
+		def get_list_palsu(
+			doctype, filters=None, or_filters=None, fields=None, order_by=None,
+			limit_start=0, limit_page_length=None
+		):
+			grup = filters["item_group"][1]
+			urutan_grup.append(grup)
+			data = perawat if "Respirasi" in grup else service
+			return data[limit_start : limit_start + limit_page_length]
+
+		with patch(
+			"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.grup_tindakan_perawat",
+			return_value=["Tindakan Perawat", "Respirasi"],
+		), patch.object(frappe, "get_list", side_effect=get_list_palsu):
+			hasil = query_item_tindakan("Item", "", "name", 0, 5, None)
+			self.assertEqual([h[0] for h in hasil], ["NS-0001", "NS-0002", "SRV-001"])
+			self.assertEqual(urutan_grup[0], ["Tindakan Perawat", "Respirasi"])
+			self.assertEqual(urutan_grup[1], ["Services", "Service"])
+
+			hasil = query_item_tindakan("Item", "", "name", 1, 2, None)
+			self.assertEqual([h[0] for h in hasil], ["NS-0002", "SRV-001"])
+
 	def test_meta_dan_master_tindakan(self):
 		pasien_meta = frappe.get_meta("Laporan Pekerjaan Pasien")
 		self.assertIsNone(pasien_meta.get_field("waktu_daftar"))
@@ -255,8 +297,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		tindakan = logbook_meta.get_field("tindakan")
 		self.assertEqual(tindakan.fieldtype, "Link")
 		self.assertEqual(tindakan.options, "Item")
-		self.assertIn("item_group", tindakan.link_filters or "")
-		self.assertIn("Services", tindakan.link_filters or "")
+		self.assertFalse(tindakan.link_filters)
 
 		parent_meta = frappe.get_meta("Laporan Pekerjaan")
 		self.assertIsNone(parent_meta.get_field("naming_series"))

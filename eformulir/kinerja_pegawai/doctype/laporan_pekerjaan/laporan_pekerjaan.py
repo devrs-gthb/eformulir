@@ -16,6 +16,8 @@ ERM_LENGKAP = "Lengkap"
 BILLING_LENGKAP = "Sudah"
 BUKTI_LENGKAP = ("Ya", "Tidak Ada Tindakan")
 BELUM_DIPERIKSA = "Belum Diperiksa"
+GRUP_TINDAKAN_PERAWAT = "Tindakan Perawat"
+GRUP_SERVICE = ("Services", "Service")
 
 ALIAS_KOLOM = {
 	"NO ANTRIAN": "no_antrian",
@@ -26,6 +28,18 @@ ALIAS_KOLOM = {
 	"WAKTU DAFTAR": "waktu_daftar",
 }
 KOLOM_WAJIB = ("no_rm", "nama_pasien", "dokter", "waktu_daftar")
+
+
+def grup_tindakan_perawat():
+	grup = []
+	if frappe.db.exists("Item Group", GRUP_TINDAKAN_PERAWAT):
+		grup.append(GRUP_TINDAKAN_PERAWAT)
+		grup.extend(frappe.db.get_descendants("Item Group", GRUP_TINDAKAN_PERAWAT) or [])
+	return grup
+
+
+def daftar_grup_tindakan_valid():
+	return set(GRUP_SERVICE) | set(grup_tindakan_perawat())
 
 
 def hitung_kekurangan(erm, billing, bukti_tindakan):
@@ -254,6 +268,7 @@ class LaporanPekerjaan(Document):
 			if nama:
 				peta_nama.setdefault(nama.lower(), (no_rm, nama))
 
+		grup_tindakan = None
 		for baris in self.logbook_tenaga_kesehatan or []:
 			no_rm = _teks(baris.no_rm)
 			nama = (baris.nama_pasien or "").strip()
@@ -296,13 +311,57 @@ class LaporanPekerjaan(Document):
 			)
 			if not info:
 				frappe.throw(_("Item tindakan {0} tidak ditemukan.").format(baris.tindakan))
-			if (info.item_group or "") not in ("Services", "Service"):
+			if grup_tindakan is None:
+				grup_tindakan = daftar_grup_tindakan_valid()
+			if (info.item_group or "") not in grup_tindakan:
 				frappe.throw(
-					_("Tindakan {0} harus berupa item dengan Item Group Services.").format(
+					_("Tindakan {0} harus berupa item Tindakan Perawat atau Services.").format(
 						baris.tindakan
 					)
 				)
 			baris.nama_tindakan = info.item_name or ""
+
+
+@frappe.whitelist()
+def query_item_tindakan(doctype, txt, searchfield, start, page_len, filters, as_dict=False, **kwargs):
+	"""Cari item tindakan: hasil Tindakan Perawat ditampilkan lebih dulu, lalu item Service."""
+	txt = (txt or "").strip()
+	start = max(int(start or 0), 0)
+	page_len = max(int(page_len or 10), 1)
+	pola = f"%{txt}%"
+
+	def ambil(grup, limit_start, limit_length):
+		if not grup or limit_length <= 0:
+			return []
+		return frappe.get_list(
+			"Item",
+			filters={"disabled": 0, "item_group": ["in", list(grup)]},
+			or_filters=[
+				["Item", "name", "like", pola],
+				["Item", "item_name", "like", pola],
+			],
+			fields=["name", "item_name", "item_group"],
+			order_by="name asc",
+			limit_start=limit_start,
+			limit_page_length=limit_length,
+		)
+
+	grup_perawat = grup_tindakan_perawat()
+	hasil = []
+	if grup_perawat:
+		perawat = ambil(grup_perawat, 0, start + page_len)
+		if start < len(perawat):
+			hasil.extend(perawat[start : start + page_len])
+		offset_service = max(start - len(perawat), 0)
+	else:
+		offset_service = start
+	sisa = page_len - len(hasil)
+	if sisa > 0:
+		hasil.extend(ambil(GRUP_SERVICE, offset_service, sisa))
+
+	if as_dict:
+		return hasil
+	return [(baris.name, baris.item_name or "", baris.item_group or "") for baris in hasil]
 
 
 @frappe.whitelist()

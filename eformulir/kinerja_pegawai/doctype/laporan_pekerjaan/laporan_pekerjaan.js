@@ -3,6 +3,8 @@
 
 const KP_IMPOR_EXCEL =
 	"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.impor_excel";
+const KP_QUERY_TINDAKAN =
+	"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.query_item_tindakan";
 const KP_BUKTI_LENGKAP = ["Ya", "Tidak Ada Tindakan"];
 const KP_TONE = {
 	Lengkap: "hijau",
@@ -30,6 +32,9 @@ frappe.ui.form.on("Laporan Pekerjaan", {
 		atur_formatter_pasien();
 		atur_formatter_induk();
 		atur_gaya_form();
+		frm.set_query("tindakan", "logbook_tenaga_kesehatan", () => ({
+			query: KP_QUERY_TINDAKAN,
+		}));
 	},
 	refresh(frm) {
 		frm.add_custom_button(__("Impor Excel"), () => buka_impor(frm));
