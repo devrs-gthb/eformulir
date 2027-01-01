@@ -15,7 +15,7 @@
   },
   {
    "added": 0,
-   "hidden": 0,
+   "hidden": 1,
    "icon": "target",
    "link_to": "EOS",
    "link_type": "Sidebar",
@@ -23,7 +23,7 @@
   },
   {
    "added": 0,
-   "hidden": 0,
+   "hidden": 1,
    "icon": "briefcase-medical",
    "link_to": "Farmasi BMHP",
    "link_type": "Sidebar",
@@ -38,7 +38,7 @@
    "title": "Kinerja Pegawai"
   }
  ],
- "modified": "2027-01-01 22:40:00.000000",
+ "modified": "2027-01-02 08:00:00.000000",
  "modified_by": "Administrator",
  "name": "eformulir",
  "owner": "Administrator",
