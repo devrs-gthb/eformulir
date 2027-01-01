@@ -27,6 +27,19 @@ def get_dasbor(tanggal=None):
 		return susun_dasbor([], tanggal)
 
 	peta = {d.name: d for d in induk}
+	petugas_per_induk = {name: [] for name in peta}
+	for p in frappe.get_all(
+		"Laporan Petugas",
+		filters={"parent": ["in", list(peta.keys())], "parenttype": "Laporan Pekerjaan"},
+		fields=["parent", "employee", "nama"],
+		order_by="parent, idx",
+	):
+		nama = (p.nama or "").strip()
+		if not nama and p.employee:
+			nama = frappe.db.get_value("Employee", p.employee, "employee_name") or p.employee
+		if nama:
+			petugas_per_induk[p.parent].append(nama)
+
 	anak = frappe.get_all(
 		"Laporan Pekerjaan Pasien",
 		filters={"parent": ["in", list(peta.keys())]},
@@ -40,18 +53,9 @@ def get_dasbor(tanggal=None):
 			"billing",
 			"bukti_tindakan",
 			"kekurangan",
-			"diisi_oleh",
 			"waktu_selesai",
 		],
 	)
-
-	pengguna = sorted({a.diisi_oleh for a in anak if a.diisi_oleh})
-	nama_pengguna = {}
-	if pengguna:
-		for u in frappe.get_all(
-			"User", filters={"name": ["in", pengguna]}, fields=["name", "full_name"]
-		):
-			nama_pengguna[u.name] = u.full_name or u.name
 
 	baris = []
 	for a in anak:
@@ -68,7 +72,7 @@ def get_dasbor(tanggal=None):
 				"billing": a.billing,
 				"bukti_tindakan": a.bukti_tindakan,
 				"kekurangan": a.kekurangan,
-				"nama_petugas": nama_pengguna.get(a.diisi_oleh) or "",
+				"nama_petugas": ", ".join(petugas_per_induk.get(p.name) or []),
 				"batas_sla": p.batas_sla,
 				"waktu_selesai": a.waktu_selesai,
 			}

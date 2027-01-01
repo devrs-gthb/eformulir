@@ -15,7 +15,7 @@ from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawa
 
 
 class UnitTestLaporanPekerjaan(UnitTestCase):
-	def _buat(self, baris=None, logbook=None, **kwargs):
+	def _buat(self, baris=None, petugas=None, logbook=None, **kwargs):
 		data = {
 			"doctype": "Laporan Pekerjaan",
 			"tanggal_pelayanan": "2099-01-02",
@@ -26,8 +26,10 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		doc = frappe.get_doc(data)
 		for b in baris or [{"no_rm": "RM-001", "nama_pasien": "Pasien Uji"}]:
 			doc.append("pasien", b)
+		for b in petugas or []:
+			doc.append("petugas", b)
 		for b in logbook or []:
-			doc.append("logbook_tindakan", b)
+			doc.append("logbook_tenaga_kesehatan", b)
 		doc.validate()
 		return doc
 
@@ -95,18 +97,40 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Perlu Perbaikan")
 		self.assertFalse(doc.waktu_selesai_pekerjaan)
 
-	def test_logbook_tindakan_keperawatan(self):
+	def test_logbook_dan_petugas(self):
 		doc = self._buat(
+			petugas=[{"employee": "EMP-001"}, {"employee": "EMP-002"}],
 			logbook=[
-				{"no_rm": " 00077701 ", "nama_pasien": "Pasien Satu", "tindakan": "Pasang infus"},
-				{"no_rm": "00077702", "nama_pasien": "Pasien Dua", "tindakan": "Cek TTV"},
-			]
+				{"tindakan": "ITEM-001", "no_rm": " 00077701 ", "nama_pasien": "Pasien Satu"},
+				{"tindakan": "ITEM-002", "no_rm": "00077702", "nama_pasien": "Pasien Dua"},
+			],
 		)
-		self.assertEqual(len(doc.logbook_tindakan), 2)
-		self.assertEqual(doc.logbook_tindakan[0].no_rm, "00077701")
-		self.assertEqual(doc.logbook_tindakan[0].tindakan, "Pasang infus")
-		self.assertTrue(doc.logbook_tindakan[0].waktu)
-		self.assertTrue(doc.logbook_tindakan[1].waktu)
+		self.assertEqual(len(doc.petugas), 2)
+		self.assertEqual(len(doc.logbook_tenaga_kesehatan), 2)
+		self.assertEqual(doc.logbook_tenaga_kesehatan[0].no_rm, "00077701")
+		self.assertEqual(doc.logbook_tenaga_kesehatan[0].tindakan, "ITEM-001")
+
+	def test_meta_dan_master_tindakan(self):
+		pasien_meta = frappe.get_meta("Laporan Pekerjaan Pasien")
+		self.assertIsNone(pasien_meta.get_field("waktu_daftar"))
+		self.assertIsNone(pasien_meta.get_field("waktu_dilayani"))
+		self.assertIsNotNone(pasien_meta.get_field("erm"))
+		self.assertIsNotNone(pasien_meta.get_field("billing"))
+		self.assertIsNotNone(pasien_meta.get_field("bukti_tindakan"))
+
+		logbook_meta = frappe.get_meta("Logbook Tenaga Kesehatan")
+		self.assertIsNone(logbook_meta.get_field("waktu"))
+		self.assertIsNone(logbook_meta.get_field("petugas"))
+		tindakan = logbook_meta.get_field("tindakan")
+		self.assertEqual(tindakan.fieldtype, "Link")
+		self.assertEqual(tindakan.options, "Item")
+		self.assertIn("item_group", tindakan.link_filters or "")
+		self.assertIn("Services", tindakan.link_filters or "")
+
+		parent_meta = frappe.get_meta("Laporan Pekerjaan")
+		self.assertIsNone(parent_meta.get_field("naming_series"))
+		self.assertEqual(parent_meta.get_field("petugas").options, "Laporan Petugas")
+		self.assertEqual(parent_meta.get_field("logbook_tenaga_kesehatan").options, "Logbook Tenaga Kesehatan")
 
 	def test_dasbor(self):
 		sekarang = get_datetime("2027-01-01 15:00:00")

@@ -45,7 +45,8 @@ class LaporanPekerjaan(Document):
 	def validate(self):
 		self.cek_satu_dokter()
 		self.hitung_status()
-		self.isi_logbook()
+		self.isi_petugas()
+		self.rapikan_logbook()
 
 	def cek_satu_dokter(self):
 		self.dokter = (self.dokter or "").strip()
@@ -160,17 +161,28 @@ class LaporanPekerjaan(Document):
 		else:
 			self.status_sla = "Dalam SLA"
 
-	def isi_logbook(self):
-		sekarang = now_datetime()
-		petugas_saya = _employee_pengguna(frappe.session.user)
-		for baris in self.logbook_tindakan or []:
+	def isi_petugas(self):
+		for baris in self.petugas or []:
+			if baris.employee:
+				baris.nama = frappe.db.get_value("Employee", baris.employee, "employee_name") or ""
+
+	def rapikan_logbook(self):
+		for baris in self.logbook_tenaga_kesehatan or []:
 			baris.no_rm = _teks(baris.no_rm)
-			if not baris.petugas and petugas_saya:
-				baris.petugas = petugas_saya
-			if baris.petugas:
-				baris.nama_petugas = frappe.db.get_value("Employee", baris.petugas, "employee_name") or ""
-			if not baris.waktu:
-				baris.waktu = sekarang
+			if not baris.tindakan:
+				continue
+			info = frappe.db.get_value(
+				"Item", baris.tindakan, ["item_name", "item_group"], as_dict=True
+			)
+			if not info:
+				frappe.throw(_("Item tindakan {0} tidak ditemukan.").format(baris.tindakan))
+			if (info.item_group or "") not in ("Services", "Service"):
+				frappe.throw(
+					_("Tindakan {0} harus berupa item dengan Item Group Services.").format(
+						baris.tindakan
+					)
+				)
+			baris.nama_tindakan = info.item_name or ""
 
 
 @frappe.whitelist()
@@ -280,7 +292,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 				"no_antrian": baris["no_antrian"],
 				"no_rm": baris["no_rm"],
 				"nama_pasien": baris["nama_pasien"],
-				"waktu_daftar": baris["waktu_daftar"],
 			},
 		)
 		masuk += 1
@@ -306,10 +317,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 		"rincian": rincian,
 		"berkas_dihapus": 1,
 	}
-
-
-def _employee_pengguna(user):
-	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name") or ""
 
 
 def _ambil_berkas(file_url=None, file_name=None):

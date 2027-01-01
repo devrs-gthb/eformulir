@@ -1,26 +1,36 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "creation": "2027-01-01 23:15:00.000000",
+ "creation": "2027-01-01 23:30:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "waktu",
+  "tindakan",
+  "nama_tindakan",
   "no_rm",
   "nama_pasien",
-  "tindakan",
-  "petugas",
-  "nama_petugas",
   "keterangan"
  ],
  "fields": [
   {
-   "columns": 1,
-   "fieldname": "waktu",
-   "fieldtype": "Datetime",
+   "columns": 2,
+   "fieldname": "tindakan",
+   "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Waktu"
+   "label": "Tindakan",
+   "link_filters": "[[\"Item\", \"item_group\", \"in\", [\"Services\", \"Service\"]], [\"Item\", \"disabled\", \"=\", 0]]",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "tindakan.item_name",
+   "fieldname": "nama_tindakan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Tindakan",
+   "read_only": 1
   },
   {
    "columns": 1,
@@ -37,31 +47,6 @@
    "label": "Nama Pasien"
   },
   {
-   "columns": 2,
-   "fieldname": "tindakan",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Tindakan Keperawatan",
-   "reqd": 1
-  },
-  {
-   "columns": 1,
-   "fieldname": "petugas",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Petugas",
-   "options": "Employee"
-  },
-  {
-   "columns": 1,
-   "fetch_from": "petugas.employee_name",
-   "fieldname": "nama_petugas",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nama Petugas",
-   "read_only": 1
-  },
-  {
    "fieldname": "keterangan",
    "fieldtype": "Small Text",
    "label": "Keterangan"
@@ -72,10 +57,10 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:15:00.000000",
+ "modified": "2027-01-01 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
- "name": "Tindakan Keperawatan",
+ "name": "Logbook Tenaga Kesehatan",
  "owner": "Administrator",
  "permissions": [],
  "row_format": "Dynamic",

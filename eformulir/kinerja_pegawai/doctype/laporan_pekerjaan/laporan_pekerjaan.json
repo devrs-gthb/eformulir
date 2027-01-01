@@ -2,7 +2,7 @@
  "actions": [],
  "allow_bulk_edit": 1,
  "autoname": "format:LP-{YYYY}-{#####}",
- "creation": "2027-01-01 23:15:00.000000",
+ "creation": "2027-01-01 23:30:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -14,10 +14,11 @@
   "waktu_selesai_praktik",
   "batas_sla",
   "status_sla",
+  "petugas",
   "section_pasien",
   "pasien",
   "section_logbook",
-  "logbook_tindakan",
+  "logbook_tenaga_kesehatan",
   "section_status",
   "status_pekerjaan",
   "status_verifikasi",
@@ -34,6 +35,7 @@
   },
   {
    "default": "Today",
+   "description": "Terisi otomatis dari tanggal Waktu Daftar baris pertama Excel.",
    "fieldname": "tanggal_pelayanan",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -78,6 +80,12 @@
    "read_only": 1
   },
   {
+   "fieldname": "petugas",
+   "fieldtype": "Table",
+   "label": "Petugas",
+   "options": "Laporan Petugas"
+  },
+  {
    "fieldname": "section_pasien",
    "fieldtype": "Section Break",
    "label": "Daftar Pasien"
@@ -91,13 +99,13 @@
   {
    "fieldname": "section_logbook",
    "fieldtype": "Section Break",
-   "label": "Logbook Tindakan Keperawatan"
+   "label": "Logbook Tenaga Kesehatan"
   },
   {
-   "fieldname": "logbook_tindakan",
+   "fieldname": "logbook_tenaga_kesehatan",
    "fieldtype": "Table",
-   "label": "Logbook Tindakan Keperawatan",
-   "options": "Tindakan Keperawatan"
+   "label": "Logbook Tenaga Kesehatan",
+   "options": "Logbook Tenaga Kesehatan"
   },
   {
    "fieldname": "section_status",
@@ -148,7 +156,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:15:00.000000",
+ "modified": "2027-01-01 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
