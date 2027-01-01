@@ -267,10 +267,6 @@ add_to_apps_screen = [
 
 fixtures = [
     {
-        "dt": "Workspace",
-        "filters": [["name", "in", ["eFormulir"]]]
-    },
-    {
         "dt": "Custom Field"
     },
     {
