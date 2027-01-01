@@ -1,0 +1,47 @@
+{
+ "app": "eformulir",
+ "creation": "2027-01-01 22:40:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "notebook-pen",
+   "link_to": "eFormulir",
+   "link_type": "Sidebar",
+   "title": "eFormulir"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "target",
+   "link_to": "EOS",
+   "link_type": "Sidebar",
+   "title": "EOS"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "briefcase-medical",
+   "link_to": "Farmasi BMHP",
+   "link_type": "Sidebar",
+   "title": "Farmasi BMHP"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "chart-line",
+   "link_to": "Kinerja Pegawai",
+   "link_type": "Sidebar",
+   "title": "Kinerja Pegawai"
+  }
+ ],
+ "modified": "2027-01-01 22:40:00.000000",
+ "modified_by": "Administrator",
+ "name": "eformulir",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
