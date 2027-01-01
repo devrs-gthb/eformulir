@@ -11,21 +11,22 @@
  ],
  "fields": [
   {
-   "columns": 3,
    "fieldname": "employee",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Petugas",
    "options": "Employee",
-   "reqd": 1
+   "reqd": 1,
+   "width": 140
   },
   {
-   "columns": 4,
+   "fetch_from": "employee.employee_name",
    "fieldname": "nama",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Nama",
-   "read_only": 1
+   "read_only": 1,
+   "width": 200
   }
  ],
  "grid_page_length": 50,
@@ -33,7 +34,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 20:14:31.915583",
+ "modified": "2027-01-02 01:40:00.000000",
  "modified_by": "Administrator",
  "module": "eFormulir",
  "name": "Laporan Petugas",

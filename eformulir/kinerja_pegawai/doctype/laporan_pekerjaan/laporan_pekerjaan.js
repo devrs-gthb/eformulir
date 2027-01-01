@@ -8,6 +8,7 @@ const KP_BUKTI_LENGKAP = ["Ya", "Tidak Ada Tindakan"];
 frappe.ui.form.on("Laporan Pekerjaan", {
 	refresh(frm) {
 		frm.add_custom_button(__("Impor Excel"), () => buka_impor(frm));
+		atur_lebar_form(frm);
 		atur_opsi_pasien_logbook(frm);
 	},
 	pasien_add(frm) {
@@ -49,6 +50,11 @@ frappe.ui.form.on("Laporan Pekerjaan Pasien", {
 	},
 });
 
+function atur_lebar_form(frm) {
+	const wrapper = frm.page && frm.page.wrapper && frm.page.wrapper.get(0);
+	if (wrapper) wrapper.style.setProperty("--page-max-width", "100%");
+}
+
 function opsi_unik(values) {
 	return [...new Set(values.filter((v) => v))].join("\n");
 }
@@ -59,10 +65,8 @@ function atur_opsi_pasien_logbook(frm) {
 
 	const pasien = frm.doc.pasien || [];
 	const opsi_rm = opsi_unik(pasien.map((p) => (p.no_rm || "").trim()));
-	const opsi_nama = opsi_unik(pasien.map((p) => (p.nama_pasien || "").trim()));
 	try {
 		tabel.grid.update_docfield_property("no_rm", "options", opsi_rm);
-		tabel.grid.update_docfield_property("nama_pasien", "options", opsi_nama);
 	} catch (e) {
 		console.warn("Gagal memperbarui opsi pasien logbook:", e);
 	}
@@ -78,16 +82,6 @@ frappe.ui.form.on("Logbook Tenaga Kesehatan", {
 		const nama = cocok ? cocok.nama_pasien || "" : "";
 		if ((row.nama_pasien || "") !== nama) {
 			frappe.model.set_value(cdt, cdn, "nama_pasien", nama);
-		}
-	},
-	nama_pasien(frm, cdt, cdn) {
-		const row = locals[cdt][cdn];
-		const cocok = (frm.doc.pasien || []).find(
-			(p) => (p.nama_pasien || "").trim() === (row.nama_pasien || "").trim()
-		);
-		const no_rm = cocok ? cocok.no_rm || "" : "";
-		if ((row.no_rm || "") !== no_rm) {
-			frappe.model.set_value(cdt, cdn, "no_rm", no_rm);
 		}
 	},
 });

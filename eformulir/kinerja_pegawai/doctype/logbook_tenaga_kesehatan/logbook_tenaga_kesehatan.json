@@ -42,12 +42,12 @@
    "width": 110
   },
   {
-   "description": "Dipilih dari daftar pasien yang diimpor pada dokumen ini.",
+   "description": "Terisi otomatis sesuai No RM dari daftar pasien dokumen ini.",
    "fieldname": "nama_pasien",
-   "fieldtype": "Select",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Nama Pasien",
-   "options": "",
+   "read_only": 1,
    "width": 200
   },
   {
@@ -61,7 +61,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 00:30:00.000000",
+ "modified": "2027-01-02 01:40:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Logbook Tenaga Kesehatan",

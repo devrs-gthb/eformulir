@@ -186,7 +186,12 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertIsNone(logbook_meta.get_field("waktu"))
 		self.assertIsNone(logbook_meta.get_field("petugas"))
 		self.assertEqual(logbook_meta.get_field("no_rm").fieldtype, "Autocomplete")
-		self.assertEqual(logbook_meta.get_field("nama_pasien").fieldtype, "Select")
+		self.assertEqual(logbook_meta.get_field("nama_pasien").fieldtype, "Data")
+		self.assertTrue(logbook_meta.get_field("nama_pasien").read_only)
+		petugas_meta = frappe.get_meta("Laporan Petugas")
+		self.assertEqual(
+			petugas_meta.get_field("nama").fetch_from, "employee.employee_name"
+		)
 		tindakan = logbook_meta.get_field("tindakan")
 		self.assertEqual(tindakan.fieldtype, "Link")
 		self.assertEqual(tindakan.options, "Item")
