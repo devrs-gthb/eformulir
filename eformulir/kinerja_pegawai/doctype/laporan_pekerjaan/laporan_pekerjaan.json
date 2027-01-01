@@ -7,6 +7,14 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "section_petugas",
+  "petugas",
+  "section_pasien",
+  "pasien",
+  "section_logbook",
+  "logbook_tenaga_kesehatan",
+  "section_catatan",
+  "catatan",
   "section_identitas",
   "tanggal_pelayanan",
   "waktu_mulai_pelayanan",
@@ -16,22 +24,57 @@
   "dokter",
   "batas_sla",
   "status_sla",
-  "section_petugas",
-  "petugas",
-  "section_pasien",
-  "pasien",
-  "section_logbook",
-  "logbook_tenaga_kesehatan",
   "section_status",
   "status_pekerjaan",
   "status_verifikasi",
   "column_break_status",
   "waktu_import",
-  "waktu_selesai_pekerjaan",
-  "section_catatan",
-  "catatan"
+  "waktu_selesai_pekerjaan"
  ],
  "fields": [
+  {
+   "fieldname": "section_petugas",
+   "fieldtype": "Section Break",
+   "label": "Petugas"
+  },
+  {
+   "fieldname": "petugas",
+   "fieldtype": "Table",
+   "label": "Petugas",
+   "options": "Laporan Petugas"
+  },
+  {
+   "fieldname": "section_pasien",
+   "fieldtype": "Section Break",
+   "label": "Daftar Pasien"
+  },
+  {
+   "fieldname": "pasien",
+   "fieldtype": "Table",
+   "label": "Daftar Pasien",
+   "options": "Laporan Pekerjaan Pasien"
+  },
+  {
+   "fieldname": "section_logbook",
+   "fieldtype": "Section Break",
+   "label": "Logbook Tenaga Kesehatan"
+  },
+  {
+   "fieldname": "logbook_tenaga_kesehatan",
+   "fieldtype": "Table",
+   "label": "Logbook Tenaga Kesehatan",
+   "options": "Logbook Tenaga Kesehatan"
+  },
+  {
+   "fieldname": "section_catatan",
+   "fieldtype": "Section Break",
+   "label": "Catatan"
+  },
+  {
+   "fieldname": "catatan",
+   "fieldtype": "Small Text",
+   "label": "Catatan"
+  },
   {
    "fieldname": "section_identitas",
    "fieldtype": "Section Break",
@@ -99,39 +142,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "section_petugas",
-   "fieldtype": "Section Break",
-   "label": "Petugas"
-  },
-  {
-   "fieldname": "petugas",
-   "fieldtype": "Table",
-   "label": "Petugas",
-   "options": "Laporan Petugas"
-  },
-  {
-   "fieldname": "section_pasien",
-   "fieldtype": "Section Break",
-   "label": "Daftar Pasien"
-  },
-  {
-   "fieldname": "pasien",
-   "fieldtype": "Table",
-   "label": "Daftar Pasien",
-   "options": "Laporan Pekerjaan Pasien"
-  },
-  {
-   "fieldname": "section_logbook",
-   "fieldtype": "Section Break",
-   "label": "Logbook Tenaga Kesehatan"
-  },
-  {
-   "fieldname": "logbook_tenaga_kesehatan",
-   "fieldtype": "Table",
-   "label": "Logbook Tenaga Kesehatan",
-   "options": "Logbook Tenaga Kesehatan"
-  },
-  {
    "fieldname": "section_status",
    "fieldtype": "Section Break",
    "label": "Status"
@@ -169,16 +179,6 @@
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Pekerjaan",
    "read_only": 1
-  },
-  {
-   "fieldname": "section_catatan",
-   "fieldtype": "Section Break",
-   "label": "Catatan"
-  },
-  {
-   "fieldname": "catatan",
-   "fieldtype": "Small Text",
-   "label": "Catatan"
   }
  ],
  "grid_page_length": 50,
@@ -186,7 +186,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 05:00:00.000000",
+ "modified": "2027-01-02 05:20:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
