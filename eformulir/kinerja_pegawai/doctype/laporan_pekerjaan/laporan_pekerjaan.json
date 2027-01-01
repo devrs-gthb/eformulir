@@ -1,23 +1,23 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "autoname": "naming_series:",
- "creation": "2027-01-01 23:00:00.000000",
+ "autoname": "format:LP-{YYYY}-{#####}",
+ "creation": "2027-01-01 23:15:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "naming_series",
   "section_identitas",
   "tanggal_pelayanan",
   "dokter",
-  "nama_dokter",
   "column_break_identitas",
   "waktu_selesai_praktik",
   "batas_sla",
   "status_sla",
   "section_pasien",
   "pasien",
+  "section_logbook",
+  "logbook_tindakan",
   "section_status",
   "status_pekerjaan",
   "status_verifikasi",
@@ -27,16 +27,6 @@
   "catatan"
  ],
  "fields": [
-  {
-   "default": "LP-.YYYY.-.#####",
-   "fieldname": "naming_series",
-   "fieldtype": "Select",
-   "label": "Series",
-   "no_copy": 1,
-   "options": "LP-.YYYY.-.#####",
-   "reqd": 1,
-   "set_only_once": 1
-  },
   {
    "fieldname": "section_identitas",
    "fieldtype": "Section Break",
@@ -52,21 +42,13 @@
    "reqd": 1
   },
   {
+   "description": "Terisi otomatis dari baris pertama Excel (dapat diubah manual).",
    "fieldname": "dokter",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Dokter",
-   "options": "Employee",
    "reqd": 1
-  },
-  {
-   "fetch_from": "dokter.employee_name",
-   "fieldname": "nama_dokter",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nama Dokter",
-   "read_only": 1
   },
   {
    "fieldname": "column_break_identitas",
@@ -105,6 +87,17 @@
    "fieldtype": "Table",
    "label": "Daftar Pasien",
    "options": "Laporan Pekerjaan Pasien"
+  },
+  {
+   "fieldname": "section_logbook",
+   "fieldtype": "Section Break",
+   "label": "Logbook Tindakan Keperawatan"
+  },
+  {
+   "fieldname": "logbook_tindakan",
+   "fieldtype": "Table",
+   "label": "Logbook Tindakan Keperawatan",
+   "options": "Tindakan Keperawatan"
   },
   {
    "fieldname": "section_status",
@@ -155,11 +148,11 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:00:00.000000",
+ "modified": "2027-01-01 23:15:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
- "naming_rule": "By \"Naming Series\" field",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -211,11 +204,11 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "search_fields": "nama_dokter,tanggal_pelayanan",
+ "search_fields": "dokter,tanggal_pelayanan",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "nama_dokter",
+ "title_field": "dokter",
  "track_changes": 1
 }

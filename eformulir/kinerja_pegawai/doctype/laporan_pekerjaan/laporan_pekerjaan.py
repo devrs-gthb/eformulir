@@ -10,8 +10,9 @@ from frappe.model.document import Document
 from frappe.utils import add_to_date, get_datetime, getdate, now_datetime
 
 SLA_JAM = 2
-BERKAS_LENGKAP = "Lengkap"
-TINDAKAN_LENGKAP = "Sudah"
+ERM_LENGKAP = "Lengkap"
+BILLING_LENGKAP = "Sudah"
+BUKTI_LENGKAP = ("Ya", "Tidak Berlaku")
 BELUM_DIPERIKSA = "Belum Diperiksa"
 
 ALIAS_KOLOM = {
@@ -21,35 +22,33 @@ ALIAS_KOLOM = {
 	"NAMA PASIEN": "nama_pasien",
 	"DOKTER": "dokter",
 	"WAKTU DAFTAR": "waktu_daftar",
-	"WAKTU DILAYANI": "waktu_dilayani",
 }
 KOLOM_WAJIB = ("no_rm", "nama_pasien", "dokter", "waktu_daftar")
 
 
-def hitung_kekurangan(kelengkapan_berkas, tindakan_keperawatan):
+def hitung_kekurangan(erm, billing, bukti_tindakan):
 	kurang = []
-	if kelengkapan_berkas != BERKAS_LENGKAP:
-		kurang.append("Berkas")
-	if tindakan_keperawatan != TINDAKAN_LENGKAP:
-		kurang.append("Tindakan")
+	if erm != ERM_LENGKAP:
+		kurang.append("ERM")
+	if billing != BILLING_LENGKAP:
+		kurang.append("Billing")
+	if bukti_tindakan not in BUKTI_LENGKAP:
+		kurang.append("bukti")
 	return kurang
 
 
-def baris_lengkap(kelengkapan_berkas, tindakan_keperawatan):
-	return kelengkapan_berkas == BERKAS_LENGKAP and tindakan_keperawatan == TINDAKAN_LENGKAP
+def baris_lengkap(erm, billing, bukti_tindakan):
+	return not hitung_kekurangan(erm, billing, bukti_tindakan)
 
 
 class LaporanPekerjaan(Document):
 	def validate(self):
-		self.isi_nama_dokter()
 		self.cek_satu_dokter()
 		self.hitung_status()
-
-	def isi_nama_dokter(self):
-		if self.dokter:
-			self.nama_dokter = frappe.db.get_value("Employee", self.dokter, "employee_name")
+		self.isi_logbook()
 
 	def cek_satu_dokter(self):
+		self.dokter = (self.dokter or "").strip()
 		if not (self.dokter and self.tanggal_pelayanan):
 			return
 		filters = {"dokter": self.dokter, "tanggal_pelayanan": self.tanggal_pelayanan}
@@ -59,9 +58,7 @@ class LaporanPekerjaan(Document):
 		if ganda:
 			frappe.throw(
 				_("Dokter {0} pada tanggal {1} sudah memiliki Laporan Pekerjaan ({2}). Satu dokter satu dokumen.").format(
-					self.nama_dokter or self.dokter,
-					frappe.utils.formatdate(self.tanggal_pelayanan),
-					ganda,
+					self.dokter, frappe.utils.formatdate(self.tanggal_pelayanan), ganda
 				),
 				title=_("Laporan ganda"),
 			)
@@ -77,13 +74,7 @@ class LaporanPekerjaan(Document):
 			for baris in frappe.db.get_all(
 				"Laporan Pekerjaan Pasien",
 				filters={"parent": self.name, "parenttype": self.doctype},
-				fields=[
-					"name",
-					"kelengkapan_berkas",
-					"tindakan_keperawatan",
-					"diisi_oleh",
-					"waktu_selesai",
-				],
+				fields=["name", "erm", "billing", "bukti_tindakan", "diisi_oleh", "waktu_selesai"],
 			):
 				lama[baris.name] = baris
 
@@ -93,26 +84,27 @@ class LaporanPekerjaan(Document):
 		self._hitung_induk(sekarang)
 
 	def _hitung_baris(self, baris, lama, sekarang):
-		berkas = (baris.kelengkapan_berkas or BELUM_DIPERIKSA).strip()
-		tindakan = (baris.tindakan_keperawatan or BELUM_DIPERIKSA).strip()
-		baris.kelengkapan_berkas = berkas
-		baris.tindakan_keperawatan = tindakan
+		erm = (baris.erm or BELUM_DIPERIKSA).strip()
+		billing = (baris.billing or BELUM_DIPERIKSA).strip()
+		bukti = (baris.bukti_tindakan or BELUM_DIPERIKSA).strip()
+		baris.erm = erm
+		baris.billing = billing
+		baris.bukti_tindakan = bukti
 		baris.no_rm = _teks(baris.no_rm)
 		baris.no_antrian = _teks(baris.no_antrian)
 
-		kurang = hitung_kekurangan(berkas, tindakan)
+		kurang = hitung_kekurangan(erm, billing, bukti)
 		baris.kekurangan = ", ".join(kurang)
 		if not kurang:
 			baris.status = "Selesai"
-		elif any(x != BELUM_DIPERIKSA for x in (berkas, tindakan)):
+		elif any(x != BELUM_DIPERIKSA for x in (erm, billing, bukti)):
 			baris.status = "Dalam Proses"
 		else:
 			baris.status = "Belum Dikerjakan"
 
-		berubah = (
-			lama is None
-			or (lama.kelengkapan_berkas or BELUM_DIPERIKSA) != berkas
-			or (lama.tindakan_keperawatan or BELUM_DIPERIKSA) != tindakan
+		berubah = lama is None or any(
+			(getattr(lama, field) or BELUM_DIPERIKSA) != nilai
+			for field, nilai in (("erm", erm), ("billing", billing), ("bukti_tindakan", bukti))
 		)
 		if not kurang:
 			if lama and not berubah and lama.waktu_selesai:
@@ -121,7 +113,7 @@ class LaporanPekerjaan(Document):
 			else:
 				baris.waktu_selesai = sekarang
 				baris.diisi_oleh = frappe.session.user
-		elif any(x != BELUM_DIPERIKSA for x in (berkas, tindakan)):
+		elif any(x != BELUM_DIPERIKSA for x in (erm, billing, bukti)):
 			baris.waktu_selesai = None
 			baris.diisi_oleh = frappe.session.user
 		else:
@@ -131,11 +123,12 @@ class LaporanPekerjaan(Document):
 	def _hitung_induk(self, sekarang):
 		baris = self.pasien or []
 		semua_selesai = bool(baris) and all(
-			baris_lengkap(b.kelengkapan_berkas, b.tindakan_keperawatan) for b in baris
+			baris_lengkap(b.erm, b.billing, b.bukti_tindakan) for b in baris
 		)
 		ada_progres = any(
-			(b.kelengkapan_berkas or BELUM_DIPERIKSA) != BELUM_DIPERIKSA
-			or (b.tindakan_keperawatan or BELUM_DIPERIKSA) != BELUM_DIPERIKSA
+			(b.erm or BELUM_DIPERIKSA) != BELUM_DIPERIKSA
+			or (b.billing or BELUM_DIPERIKSA) != BELUM_DIPERIKSA
+			or (b.bukti_tindakan or BELUM_DIPERIKSA) != BELUM_DIPERIKSA
 			for b in baris
 		)
 
@@ -166,6 +159,18 @@ class LaporanPekerjaan(Document):
 			self.status_sla = "Melewati SLA"
 		else:
 			self.status_sla = "Dalam SLA"
+
+	def isi_logbook(self):
+		sekarang = now_datetime()
+		petugas_saya = _employee_pengguna(frappe.session.user)
+		for baris in self.logbook_tindakan or []:
+			baris.no_rm = _teks(baris.no_rm)
+			if not baris.petugas and petugas_saya:
+				baris.petugas = petugas_saya
+			if baris.petugas:
+				baris.nama_petugas = frappe.db.get_value("Employee", baris.petugas, "employee_name") or ""
+			if not baris.waktu:
+				baris.waktu = sekarang
 
 
 @frappe.whitelist()
@@ -210,7 +215,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 				"nama_pasien": _teks(_sel(baris, kolom.get("nama_pasien"))),
 				"dokter": _teks(_sel(baris, kolom.get("dokter"))),
 				"waktu_daftar": waktu_daftar,
-				"waktu_dilayani": _ke_datetime(_sel(baris, kolom.get("waktu_dilayani"))),
 			}
 		)
 
@@ -224,15 +228,6 @@ def impor_excel(file_url=None, file_name=None, name=None):
 			_("Kolom Dokter pada baris pertama data kosong. Dokter diambil dari baris pertama Excel.")
 		)
 	tanggal = getdate(pertama["waktu_daftar"])
-
-	emp = cari_employee_dokter(nama_dokter_excel)
-	if not emp:
-		frappe.throw(
-			_("Dokter pada baris pertama Excel ({0}) tidak ditemukan pada data Employee.").format(
-				nama_dokter_excel
-			),
-			title=_("Dokter tidak ditemukan"),
-		)
 
 	dipilih = []
 	for baris in data:
@@ -254,18 +249,18 @@ def impor_excel(file_url=None, file_name=None, name=None):
 	if name and frappe.db.exists("Laporan Pekerjaan", name):
 		doc = frappe.get_doc("Laporan Pekerjaan", name)
 		doc.check_permission("write")
-		doc.dokter = emp.name
+		doc.dokter = nama_dokter_excel
 		doc.tanggal_pelayanan = tanggal
 	else:
 		doc_name = frappe.db.get_value(
-			"Laporan Pekerjaan", {"dokter": emp.name, "tanggal_pelayanan": tanggal}, "name"
+			"Laporan Pekerjaan", {"dokter": nama_dokter_excel, "tanggal_pelayanan": tanggal}, "name"
 		)
 		if doc_name:
 			doc = frappe.get_doc("Laporan Pekerjaan", doc_name)
 			doc.check_permission("write")
 		else:
 			doc = frappe.new_doc("Laporan Pekerjaan")
-			doc.dokter = emp.name
+			doc.dokter = nama_dokter_excel
 			doc.tanggal_pelayanan = tanggal
 
 	sudah = set()
@@ -279,7 +274,15 @@ def impor_excel(file_url=None, file_name=None, name=None):
 			rincian["ganda"] += 1
 			continue
 		sudah.add(kunci)
-		doc.append("pasien", baris)
+		doc.append(
+			"pasien",
+			{
+				"no_antrian": baris["no_antrian"],
+				"no_rm": baris["no_rm"],
+				"nama_pasien": baris["nama_pasien"],
+				"waktu_daftar": baris["waktu_daftar"],
+			},
+		)
 		masuk += 1
 
 	if not masuk and not rincian["ganda"]:
@@ -292,16 +295,21 @@ def impor_excel(file_url=None, file_name=None, name=None):
 		doc.save()
 
 	frappe.delete_doc("File", berkas.name, ignore_permissions=True)
+	berkas.delete_file_from_filesystem()
 
 	return {
 		"name": doc.name,
-		"dokter": doc.nama_dokter or emp.employee_name or doc.dokter,
+		"dokter": doc.dokter,
 		"tanggal": str(tanggal),
 		"masuk": masuk,
 		"dilewati": len(data) - masuk,
 		"rincian": rincian,
 		"berkas_dihapus": 1,
 	}
+
+
+def _employee_pengguna(user):
+	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name") or ""
 
 
 def _ambil_berkas(file_url=None, file_name=None):
@@ -341,26 +349,6 @@ def cari_header(baris_excel):
 		if all(k in peta for k in KOLOM_WAJIB):
 			return peta, i + 1
 	return None, 0
-
-
-def cari_employee_dokter(nama_excel):
-	employees = frappe.get_all(
-		"Employee",
-		filters={"status": "Active"},
-		fields=["name", "employee_name", "designation"],
-		order_by="employee_name asc",
-	)
-	target = (nama_excel or "").strip().lower()
-	for e in employees:
-		if (e.employee_name or "").strip().lower() == target:
-			return e
-	for hanya_dokter in (True, False):
-		for e in employees:
-			if hanya_dokter and "dokter" not in (e.designation or "").lower():
-				continue
-			if dokter_sama(nama_excel, e.employee_name):
-				return e
-	return None
 
 
 def dokter_sama(teks_excel, nama_dokter):

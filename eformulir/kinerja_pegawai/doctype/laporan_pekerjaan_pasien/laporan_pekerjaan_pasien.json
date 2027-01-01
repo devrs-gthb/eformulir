@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "creation": "2027-01-01 23:00:00.000000",
+ "creation": "2027-01-01 23:15:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -10,9 +10,9 @@
   "no_rm",
   "nama_pasien",
   "waktu_daftar",
-  "waktu_dilayani",
-  "kelengkapan_berkas",
-  "tindakan_keperawatan",
+  "erm",
+  "billing",
+  "bukti_tindakan",
   "kekurangan",
   "status",
   "diisi_oleh",
@@ -50,28 +50,33 @@
    "label": "Waktu Daftar"
   },
   {
-   "fieldname": "waktu_dilayani",
-   "fieldtype": "Datetime",
-   "label": "Waktu Dilayani"
-  },
-  {
    "columns": 1,
    "default": "Belum Diperiksa",
-   "fieldname": "kelengkapan_berkas",
+   "fieldname": "erm",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Kelengkapan Berkas",
+   "label": "ERM",
    "options": "Belum Diperiksa\nLengkap\nTidak Lengkap",
    "reqd": 1
   },
   {
    "columns": 1,
    "default": "Belum Diperiksa",
-   "fieldname": "tindakan_keperawatan",
+   "fieldname": "billing",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Tindakan Keperawatan",
+   "label": "Billing",
    "options": "Belum Diperiksa\nSudah\nBelum",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "Belum Diperiksa",
+   "fieldname": "bukti_tindakan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bukti Tindakan",
+   "options": "Belum Diperiksa\nYa\nTidak\nTidak Berlaku",
    "reqd": 1
   },
   {
@@ -112,7 +117,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-01 23:00:00.000000",
+ "modified": "2027-01-01 23:15:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan Pasien",

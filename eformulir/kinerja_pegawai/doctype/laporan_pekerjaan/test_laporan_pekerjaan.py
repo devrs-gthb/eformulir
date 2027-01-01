@@ -15,17 +15,19 @@ from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawa
 
 
 class UnitTestLaporanPekerjaan(UnitTestCase):
-	def _buat(self, baris=None, **kwargs):
+	def _buat(self, baris=None, logbook=None, **kwargs):
 		data = {
 			"doctype": "Laporan Pekerjaan",
 			"tanggal_pelayanan": "2099-01-02",
-			"dokter": "EMP-001",
+			"dokter": "dr. Uji",
 			"waktu_selesai_praktik": add_to_date(now_datetime(), hours=-3),
 		}
 		data.update(kwargs)
 		doc = frappe.get_doc(data)
 		for b in baris or [{"no_rm": "RM-001", "nama_pasien": "Pasien Uji"}]:
 			doc.append("pasien", b)
+		for b in logbook or []:
+			doc.append("logbook_tindakan", b)
 		doc.validate()
 		return doc
 
@@ -35,20 +37,21 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Belum Dikerjakan")
 		self.assertEqual(doc.status_sla, "Melewati SLA")
 		baris = doc.pasien[0]
-		self.assertEqual(baris.kekurangan, "Berkas, Tindakan")
+		self.assertEqual(baris.kekurangan, "ERM, Billing, bukti")
 		self.assertEqual(baris.status, "Belum Dikerjakan")
 		self.assertFalse(baris.diisi_oleh)
 		self.assertFalse(baris.waktu_selesai)
 
-		baris.kelengkapan_berkas = "Lengkap"
+		baris.erm = "Lengkap"
+		baris.billing = "Sudah"
 		doc.validate()
-		self.assertEqual(baris.kekurangan, "Tindakan")
+		self.assertEqual(baris.kekurangan, "bukti")
 		self.assertEqual(baris.status, "Dalam Proses")
 		self.assertEqual(baris.diisi_oleh, frappe.session.user)
 		self.assertEqual(doc.status_pekerjaan, "Dalam Proses")
 		self.assertFalse(doc.waktu_selesai_pekerjaan)
 
-		baris.tindakan_keperawatan = "Sudah"
+		baris.bukti_tindakan = "Tidak Berlaku"
 		doc.validate()
 		self.assertEqual(baris.kekurangan, "")
 		self.assertEqual(baris.status, "Selesai")
@@ -64,8 +67,9 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				{
 					"no_rm": "RM-002",
 					"nama_pasien": "Pasien Tepat Waktu",
-					"kelengkapan_berkas": "Lengkap",
-					"tindakan_keperawatan": "Sudah",
+					"erm": "Lengkap",
+					"billing": "Sudah",
+					"bukti_tindakan": "Ya",
 				}
 			],
 		)
@@ -78,8 +82,9 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				{
 					"no_rm": "RM-003",
 					"nama_pasien": "Pasien Dikembalikan",
-					"kelengkapan_berkas": "Lengkap",
-					"tindakan_keperawatan": "Sudah",
+					"erm": "Lengkap",
+					"billing": "Sudah",
+					"bukti_tindakan": "Ya",
 				}
 			]
 		)
@@ -90,6 +95,19 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Perlu Perbaikan")
 		self.assertFalse(doc.waktu_selesai_pekerjaan)
 
+	def test_logbook_tindakan_keperawatan(self):
+		doc = self._buat(
+			logbook=[
+				{"no_rm": " 00077701 ", "nama_pasien": "Pasien Satu", "tindakan": "Pasang infus"},
+				{"no_rm": "00077702", "nama_pasien": "Pasien Dua", "tindakan": "Cek TTV"},
+			]
+		)
+		self.assertEqual(len(doc.logbook_tindakan), 2)
+		self.assertEqual(doc.logbook_tindakan[0].no_rm, "00077701")
+		self.assertEqual(doc.logbook_tindakan[0].tindakan, "Pasang infus")
+		self.assertTrue(doc.logbook_tindakan[0].waktu)
+		self.assertTrue(doc.logbook_tindakan[1].waktu)
+
 	def test_dasbor(self):
 		sekarang = get_datetime("2027-01-01 15:00:00")
 		tanggal = sekarang.date()
@@ -99,9 +117,10 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				"baris": "LP-0001-row1",
 				"nama_pasien": "Pasien Selesai",
 				"no_rm": "RM-100",
-				"nama_dokter": "dr. A",
-				"kelengkapan_berkas": "Lengkap",
-				"tindakan_keperawatan": "Sudah",
+				"dokter": "dr. A",
+				"erm": "Lengkap",
+				"billing": "Sudah",
+				"bukti_tindakan": "Ya",
 				"kekurangan": "",
 				"nama_petugas": "Petugas 1",
 				"batas_sla": get_datetime("2027-01-01 14:00:00"),
@@ -112,9 +131,10 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				"baris": "LP-0002-row1",
 				"nama_pasien": "Pasien Belum",
 				"no_rm": "RM-101",
-				"nama_dokter": "dr. B",
-				"kelengkapan_berkas": "Lengkap",
-				"tindakan_keperawatan": "Belum Diperiksa",
+				"dokter": "dr. B",
+				"erm": "Lengkap",
+				"billing": "Sudah",
+				"bukti_tindakan": "Belum Diperiksa",
 				"kekurangan": "",
 				"nama_petugas": "Petugas 2",
 				"batas_sla": get_datetime("2027-01-01 14:00:00"),
@@ -132,12 +152,15 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				"lewat_sla": 1,
 			},
 		)
-		self.assertEqual(data["kelengkapan"], {"berkas": 100, "tindakan": 50})
+		self.assertEqual(
+			data["kelengkapan"],
+			{"erm": 100, "billing": 100, "bukti_tindakan": 50},
+		)
 		self.assertEqual(len(data["perlu_tindak_lanjut"]), 1)
 		row = data["perlu_tindak_lanjut"][0]
 		self.assertEqual(row["name"], "LP-0002")
 		self.assertEqual(row["pasien"], "Pasien Belum")
-		self.assertEqual(row["kekurangan"], "Tindakan")
+		self.assertEqual(row["kekurangan"], "bukti")
 		self.assertEqual(row["batas_sla"], "14.00")
 		self.assertTrue(row["lewat_sla"])
 
@@ -162,7 +185,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(kolom["nama_pasien"], 3)
 		self.assertEqual(kolom["dokter"], 4)
 		self.assertEqual(kolom["waktu_daftar"], 5)
-		self.assertIsNone(kolom.get("waktu_dilayani"))
+		self.assertNotIn("waktu_dilayani", kolom)
 		self.assertIsNone(cari_header([["foo", "bar"]])[0])
 
 	def test_cocokkan_nama_dokter(self):

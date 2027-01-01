@@ -5,8 +5,9 @@ import frappe
 from frappe.utils import get_datetime, getdate, now_datetime, nowdate
 
 from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan import (
-	BERKAS_LENGKAP,
-	TINDAKAN_LENGKAP,
+	BILLING_LENGKAP,
+	BUKTI_LENGKAP,
+	ERM_LENGKAP,
 	baris_lengkap,
 	hitung_kekurangan,
 )
@@ -20,7 +21,7 @@ def get_dasbor(tanggal=None):
 	induk = frappe.get_all(
 		"Laporan Pekerjaan",
 		filters={"tanggal_pelayanan": tanggal},
-		fields=["name", "nama_dokter", "batas_sla"],
+		fields=["name", "dokter", "batas_sla"],
 	)
 	if not induk:
 		return susun_dasbor([], tanggal)
@@ -35,8 +36,9 @@ def get_dasbor(tanggal=None):
 			"no_antrian",
 			"no_rm",
 			"nama_pasien",
-			"kelengkapan_berkas",
-			"tindakan_keperawatan",
+			"erm",
+			"billing",
+			"bukti_tindakan",
 			"kekurangan",
 			"diisi_oleh",
 			"waktu_selesai",
@@ -61,9 +63,10 @@ def get_dasbor(tanggal=None):
 				"no_antrian": a.no_antrian,
 				"no_rm": a.no_rm,
 				"nama_pasien": a.nama_pasien,
-				"nama_dokter": p.nama_dokter,
-				"kelengkapan_berkas": a.kelengkapan_berkas,
-				"tindakan_keperawatan": a.tindakan_keperawatan,
+				"dokter": p.dokter,
+				"erm": a.erm,
+				"billing": a.billing,
+				"bukti_tindakan": a.bukti_tindakan,
 				"kekurangan": a.kekurangan,
 				"nama_petugas": nama_pengguna.get(a.diisi_oleh) or "",
 				"batas_sla": p.batas_sla,
@@ -80,7 +83,7 @@ def susun_dasbor(rows, tanggal, sekarang=None):
 	selesai = [
 		row
 		for row in rows
-		if baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
+		if baris_lengkap(row.get("erm"), row.get("billing"), row.get("bukti_tindakan"))
 	]
 
 	return {
@@ -92,17 +95,16 @@ def susun_dasbor(rows, tanggal, sekarang=None):
 			"lewat_sla": sum(1 for row in rows if _lewat_sla(row, sekarang)),
 		},
 		"kelengkapan": {
-			"berkas": _persen(
-				sum(1 for row in rows if row.get("kelengkapan_berkas") == BERKAS_LENGKAP), total
-			),
-			"tindakan": _persen(
-				sum(1 for row in rows if row.get("tindakan_keperawatan") == TINDAKAN_LENGKAP), total
+			"erm": _persen(sum(1 for row in rows if row.get("erm") == ERM_LENGKAP), total),
+			"billing": _persen(sum(1 for row in rows if row.get("billing") == BILLING_LENGKAP), total),
+			"bukti_tindakan": _persen(
+				sum(1 for row in rows if row.get("bukti_tindakan") in BUKTI_LENGKAP), total
 			),
 		},
 		"perlu_tindak_lanjut": [
 			_baris_tindak_lanjut(row, tanggal, sekarang)
 			for row in rows
-			if not baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
+			if not baris_lengkap(row.get("erm"), row.get("billing"), row.get("bukti_tindakan"))
 		],
 	}
 
@@ -111,7 +113,7 @@ def _lewat_sla(row, sekarang):
 	if not row.get("batas_sla"):
 		return False
 	batas = get_datetime(row.get("batas_sla"))
-	if baris_lengkap(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan")) and row.get(
+	if baris_lengkap(row.get("erm"), row.get("billing"), row.get("bukti_tindakan")) and row.get(
 		"waktu_selesai"
 	):
 		return get_datetime(row.get("waktu_selesai")) > batas
@@ -120,14 +122,14 @@ def _lewat_sla(row, sekarang):
 
 def _baris_tindak_lanjut(row, tanggal, sekarang):
 	kekurangan = row.get("kekurangan") or ", ".join(
-		hitung_kekurangan(row.get("kelengkapan_berkas"), row.get("tindakan_keperawatan"))
+		hitung_kekurangan(row.get("erm"), row.get("billing"), row.get("bukti_tindakan"))
 	)
 	return {
 		"name": row.get("name"),
 		"baris": row.get("baris"),
 		"pasien": row.get("nama_pasien"),
 		"no_rm": row.get("no_rm"),
-		"dokter": row.get("nama_dokter"),
+		"dokter": row.get("dokter"),
 		"kekurangan": kekurangan,
 		"petugas": row.get("nama_petugas"),
 		"batas_sla": _format_batas_sla(row.get("batas_sla"), tanggal),

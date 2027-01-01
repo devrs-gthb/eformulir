@@ -3,25 +3,38 @@
 
 const KP_IMPOR_EXCEL =
 	"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.impor_excel";
+const KP_BUKTI_LENGKAP = ["Ya", "Tidak Berlaku"];
 
 frappe.ui.form.on("Laporan Pekerjaan", {
 	refresh(frm) {
 		frm.add_custom_button(__("Impor Excel"), () => buka_impor(frm));
 	},
-	dokter(frm) {
-		isi_nama(frm, "dokter", "nama_dokter");
-	},
 });
 
-function isi_nama(frm, field, target) {
-	if (!frm.doc[field]) {
-		frm.set_value(target, "");
-		return;
+function hitung_baris_checklist(frm, cdt, cdn) {
+	const row = locals[cdt][cdn];
+	const kurang = [];
+	if (row.erm !== "Lengkap") kurang.push("ERM");
+	if (row.billing !== "Sudah") kurang.push("Billing");
+	if (!KP_BUKTI_LENGKAP.includes(row.bukti_tindakan)) kurang.push("bukti");
+
+	let status = "Belum Dikerjakan";
+	if (!kurang.length) {
+		status = "Selesai";
+	} else if (
+		[row.erm, row.billing, row.bukti_tindakan].some((v) => v && v !== "Belum Diperiksa")
+	) {
+		status = "Dalam Proses";
 	}
-	frappe.db.get_value("Employee", frm.doc[field], "employee_name", (r) => {
-		frm.set_value(target, (r && r.employee_name) || "");
-	});
+	frappe.model.set_value(cdt, cdn, "kekurangan", kurang.join(", "));
+	frappe.model.set_value(cdt, cdn, "status", status);
 }
+
+frappe.ui.form.on("Laporan Pekerjaan Pasien", {
+	erm: hitung_baris_checklist,
+	billing: hitung_baris_checklist,
+	bukti_tindakan: hitung_baris_checklist,
+});
 
 function buka_impor(frm) {
 	new frappe.ui.FileUploader({

@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2027-01-01 23:15:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "waktu",
+  "no_rm",
+  "nama_pasien",
+  "tindakan",
+  "petugas",
+  "nama_petugas",
+  "keterangan"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "waktu",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Waktu"
+  },
+  {
+   "columns": 1,
+   "fieldname": "no_rm",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No RM"
+  },
+  {
+   "columns": 2,
+   "fieldname": "nama_pasien",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Pasien"
+  },
+  {
+   "columns": 2,
+   "fieldname": "tindakan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tindakan Keperawatan",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "petugas",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Petugas",
+   "options": "Employee"
+  },
+  {
+   "columns": 1,
+   "fetch_from": "petugas.employee_name",
+   "fieldname": "nama_petugas",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nama Petugas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2027-01-01 23:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kinerja Pegawai",
+ "name": "Tindakan Keperawatan",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

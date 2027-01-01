@@ -113,8 +113,9 @@ frappe.pages["dasbor-kinerja-pegawai"].on_page_load = function (wrapper) {
 			</div>
 			<div class="kp-card">
 				<h2>${__("Kelengkapan hari ini")}</h2>
-				${progress(__("Kelengkapan berkas"), k.berkas)}
-				${progress(__("Tindakan keperawatan"), k.tindakan)}
+				${progress(__("ERM lengkap"), k.erm)}
+				${progress(__("Billing selesai"), k.billing)}
+				${progress(__("Bukti tindakan"), k.bukti_tindakan)}
 			</div>
 			<div class="kp-card">
 				<h2>${__("Perlu tindak lanjut")}</h2>
