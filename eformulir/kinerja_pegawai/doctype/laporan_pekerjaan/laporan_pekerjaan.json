@@ -35,7 +35,7 @@
   {
    "fieldname": "section_petugas",
    "fieldtype": "Section Break",
-   "label": "Petugas"
+   "label": "Petugas Pelaporan"
   },
   {
    "description": "Semua baris petugas dihitung sebagai pelapor.",
@@ -47,9 +47,10 @@
   {
    "fieldname": "section_pasien",
    "fieldtype": "Section Break",
-   "label": "Daftar Pasien"
+   "label": "Data Pasien"
   },
   {
+   "description": "Hasil impor Excel atau tambah manual.",
    "fieldname": "pasien",
    "fieldtype": "Table",
    "label": "Daftar Pasien",
@@ -58,9 +59,10 @@
   {
    "fieldname": "section_logbook",
    "fieldtype": "Section Break",
-   "label": "Logbook Tenaga Kesehatan"
+   "label": "Tindakan Keperawatan"
   },
   {
+   "description": "Opsional — isi tindakan yang dilakukan bila ada.",
    "fieldname": "logbook_tenaga_kesehatan",
    "fieldtype": "Table",
    "label": "Logbook Tenaga Kesehatan",
@@ -69,7 +71,7 @@
   {
    "fieldname": "section_catatan",
    "fieldtype": "Section Break",
-   "label": "Catatan"
+   "label": "Catatan Tambahan"
   },
   {
    "fieldname": "catatan",
@@ -91,21 +93,21 @@
    "read_only": 1
   },
   {
-   "description": "Waktu Daftar pasien pertama dari Excel (dasar estimasi selesai dokter).",
+   "description": "Waktu daftar pasien pertama dari Excel.",
    "fieldname": "waktu_mulai_pelayanan",
    "fieldtype": "Datetime",
    "label": "Jam Mulai Pelayanan",
    "read_only": 1
   },
   {
-   "description": "Waktu Daftar paling akhir dari pasien yang diimpor; acuan estimasi praktik dokter sore dengan pasien terapi/pemeriksaan penunjang lebih awal.",
+   "description": "Waktu daftar paling akhir dari pasien yang diimpor.",
    "fieldname": "waktu_daftar_terakhir",
    "fieldtype": "Datetime",
    "label": "Jam Daftar Pasien Terakhir",
    "read_only": 1
   },
   {
-   "description": "Otomatis dari waktu import Excel. Jika upload terlambat, dibatasi estimasi: (jam daftar pasien pertama atau jam daftar pasien terakhir, mana yang lebih akhir) + 1 jam + 6 menit x jumlah pasien.",
+   "description": "Otomatis dari waktu import; estimasi acuan daftar + 1 jam + 6 menit x jumlah pasien (jika upload terlambat).",
    "fieldname": "waktu_selesai_praktik",
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Dokter",
@@ -126,7 +128,7 @@
    "reqd": 1
   },
   {
-   "description": "Otomatis: Waktu Selesai Dokter + 2 jam. Harus selesai maksimal 2 jam dari jam selesai dokter.",
+   "description": "Waktu Selesai Dokter + 2 jam.",
    "fieldname": "batas_sla",
    "fieldtype": "Datetime",
    "label": "Batas SLA",
@@ -187,7 +189,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 06:10:00.000000",
+ "modified": "2027-01-02 07:20:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

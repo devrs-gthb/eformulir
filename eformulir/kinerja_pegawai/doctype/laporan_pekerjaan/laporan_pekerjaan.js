@@ -4,21 +4,56 @@
 const KP_IMPOR_EXCEL =
 	"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.impor_excel";
 const KP_BUKTI_LENGKAP = ["Ya", "Tidak Ada Tindakan"];
+const KP_TONE = {
+	Lengkap: "hijau",
+	Sudah: "hijau",
+	Ya: "hijau",
+	"Tidak Ada Tindakan": "hijau",
+	Selesai: "hijau",
+	"Dalam SLA": "hijau",
+	Valid: "hijau",
+	"Tidak Lengkap": "merah",
+	Belum: "merah",
+	Tidak: "merah",
+	"Melewati SLA": "merah",
+	"Perlu Perbaikan": "merah",
+	Dikembalikan: "merah",
+	"Belum Diperiksa": "kuning",
+	"Dalam Proses": "kuning",
+	"Belum Dikerjakan": "abu",
+	"Belum Dimulai": "abu",
+	"Belum Diverifikasi": "abu",
+};
 
 frappe.ui.form.on("Laporan Pekerjaan", {
 	setup(frm) {
 		atur_formatter_pasien();
+		atur_formatter_induk();
 		atur_gaya_form();
 	},
 	refresh(frm) {
 		frm.add_custom_button(__("Impor Excel"), () => buka_impor(frm));
+		tambah_menu_form(frm);
 		atur_formatter_pasien();
+		atur_formatter_induk();
 		atur_gaya_form();
 		atur_lebar_form(frm);
 		atur_opsi_pasien_logbook(frm);
 		atur_petugas_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 });
+
+function badge_html(value, tone) {
+	const teks = frappe.utils.escape_html(__(value));
+	if (!value) return "";
+	return `<span class="kp-badge kp-${tone || "abu"}">${teks}</span>`;
+}
+
+function formatter_badge(value) {
+	if (!value) return "";
+	return badge_html(value, KP_TONE[value] || "abu");
+}
 
 function hitung_baris_checklist(frm, cdt, cdn) {
 	const row = locals[cdt][cdn];
@@ -37,6 +72,7 @@ function hitung_baris_checklist(frm, cdt, cdn) {
 	}
 	frappe.model.set_value(cdt, cdn, "kekurangan", kurang.join(", "));
 	frappe.model.set_value(cdt, cdn, "status", status);
+	setTimeout(() => atur_ringkasan_form(frm), 50);
 }
 
 frappe.ui.form.on("Laporan Pekerjaan Pasien", {
@@ -51,26 +87,126 @@ frappe.ui.form.on("Laporan Pekerjaan Pasien", {
 	},
 	pasien_add(frm) {
 		atur_opsi_pasien_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 	pasien_delete(frm) {
 		atur_opsi_pasien_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 });
 
-const KP_FIELDS_PASIEN_BERWARNA = ["erm", "billing", "bukti_tindakan"];
+const KP_FIELDS_PASIEN_BERWARNA = ["erm", "billing", "bukti_tindakan", "status"];
 
 function atur_gaya_form() {
 	if (document.getElementById("kp-form-style")) return;
 	$(`<style id="kp-form-style">
-		.kp-belum-periksa {
+		.kp-badge {
 			display: inline-block;
-			padding: 1px 6px;
-			border-radius: 10px;
-			background: #fde68a;
-			color: #7c2d12;
+			padding: 1px 7px;
+			border-radius: 999px;
 			font-size: 12px;
 			font-weight: 600;
+			line-height: 1.5;
 			white-space: nowrap;
+		}
+		.kp-badge.kp-hijau { background: rgba(21,128,61,.14); color: #15803d; }
+		.kp-badge.kp-kuning { background: rgba(180,83,9,.14); color: #b45309; }
+		.kp-badge.kp-merah { background: rgba(185,28,28,.12); color: #b91c1c; }
+		.kp-badge.kp-abu { background: rgba(100,116,139,.14); color: #475569; }
+		.kp-badge.kp-biru { background: rgba(29,78,216,.12); color: #1d4ed8; }
+		.kp-teks-merah { color: #b91c1c; font-weight: 600; font-size: 12px; }
+		.kp-form-summary {
+			margin: 14px 16px 4px;
+			padding: 14px 16px;
+			background: var(--card-bg);
+			border: 1px solid var(--border-color);
+			border-radius: 14px;
+			box-shadow: 0 1px 2px rgba(15,23,42,.04);
+			font-size: 13px;
+		}
+		.kp-form-summary .kp-summary-main {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			flex-wrap: wrap;
+			margin-bottom: 12px;
+		}
+		.kp-form-summary .kp-summary-title {
+			font-size: 14px;
+			font-weight: 600;
+		}
+		.kp-form-summary .kp-summary-badges {
+			display: flex;
+			gap: 6px;
+			flex-wrap: wrap;
+		}
+		.kp-form-summary .kp-summary-stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+			gap: 10px;
+			margin-bottom: 12px;
+		}
+		.kp-form-summary .kp-sstat {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 8px 10px;
+			border: 1px solid var(--border-color);
+			border-radius: 10px;
+			background: var(--subtle-fg, rgba(100,116,139,.04));
+		}
+		.kp-form-summary .kp-sstat-icon {
+			width: 32px;
+			height: 32px;
+			flex: 0 0 32px;
+			border-radius: 9px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(29,78,216,.10);
+			color: #1d4ed8;
+		}
+		.kp-form-summary .kp-sstat-icon svg { width: 17px; height: 17px; }
+		.kp-form-summary .kp-sstat.hijau .kp-sstat-icon { background: rgba(21,128,61,.14); color: #15803d; }
+		.kp-form-summary .kp-sstat.merah .kp-sstat-icon { background: rgba(185,28,28,.12); color: #b91c1c; }
+		.kp-form-summary .kp-sstat b {
+			display: block;
+			font-size: 18px;
+			font-weight: 700;
+			line-height: 1.1;
+			font-variant-numeric: tabular-nums;
+		}
+		.kp-form-summary .kp-sstat span {
+			display: block;
+			font-size: 12px;
+			color: var(--text-muted);
+			margin-top: 2px;
+		}
+		.kp-form-summary .kp-summary-progress {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 12px;
+			color: var(--text-muted);
+		}
+		.kp-form-summary .kp-summary-progress .track {
+			flex: 1;
+			height: 8px;
+			border-radius: 999px;
+			background: var(--control-bg, #e5e7eb);
+			overflow: hidden;
+		}
+		.kp-form-summary .kp-summary-progress .track i {
+			display: block;
+			height: 100%;
+			background: linear-gradient(90deg, #0f766e, #22c55e);
+			border-radius: 999px;
+		}
+		.kp-form-summary .kp-summary-hint {
+			margin-top: 8px;
+			font-size: 12px;
+			color: var(--text-muted);
 		}
 	</style>`).appendTo(document.head);
 }
@@ -81,20 +217,111 @@ function atur_formatter_pasien() {
 	KP_FIELDS_PASIEN_BERWARNA.forEach((fieldname) => {
 		const df = fields[fieldname];
 		if (!df) return;
-		df.formatter = (value) => {
-			if (!value) return "";
-			const teks = frappe.utils.escape_html(__(value));
-			if (value === "Belum Diperiksa") {
-				return `<span class="kp-belum-periksa">${teks}</span>`;
-			}
-			return teks;
+		df.formatter = formatter_badge;
+	});
+	const kekurangan = fields.kekurangan;
+	if (kekurangan) {
+		kekurangan.formatter = (value) => {
+			if (!value) return `<span class="text-muted">-</span>`;
+			return `<span class="kp-teks-merah">${frappe.utils.escape_html(__(value))}</span>`;
 		};
+	}
+}
+
+function atur_formatter_induk() {
+	["status_pekerjaan", "status_sla"].forEach((fieldname) => {
+		const df = frappe.meta.get_docfield("Laporan Pekerjaan", fieldname);
+		if (df) df.formatter = formatter_badge;
 	});
 }
 
 function atur_lebar_form(frm) {
 	const wrapper = frm.page && frm.page.wrapper && frm.page.wrapper.get(0);
-	if (wrapper) wrapper.style.setProperty("--page-max-width", "100%");
+	if (!wrapper) return;
+	wrapper.style.setProperty("--page-max-width", "100%");
+	wrapper.classList.add("kp-form");
+}
+
+function tambah_menu_form(frm) {
+	if (!frm.page || frm.__kp_menu_added) return;
+	frm.__kp_menu_added = true;
+	frm.page.add_menu_item(__("Monitoring Pelaporan"), () =>
+		frappe.set_route("monitoring-pelaporan")
+	);
+	frm.page.add_menu_item(__("Dasbor Kinerja Pegawai"), () =>
+		frappe.set_route("desk", "kinerja-pegawai")
+	);
+}
+
+function hitung_ringkasan_pasien(frm) {
+	const pasien = frm.doc.pasien || [];
+	const selesai = pasien.filter(
+		(b) =>
+			b.erm === "Lengkap" &&
+			b.billing === "Sudah" &&
+			KP_BUKTI_LENGKAP.includes(b.bukti_tindakan)
+	).length;
+	const total = pasien.length;
+	return {
+		total,
+		selesai,
+		belum: total - selesai,
+		pct: total ? Math.round((selesai * 100) / total) : 0,
+	};
+}
+
+function atur_ringkasan_form(frm) {
+	const pageEl = frm.layout && frm.layout.wrapper && frm.layout.wrapper.find(".form-page").get(0);
+	if (!pageEl) return;
+	let $box = $(pageEl).find(".kp-form-summary");
+	if (!$box.length) {
+		$box = $("<div class='kp-form-summary'></div>");
+		const $first = $(pageEl).find(".form-section.visible-section").first();
+		if ($first.length) $box.insertBefore($first);
+		else $(pageEl).append($box);
+	}
+	const r = hitung_ringkasan_pasien(frm);
+	const status = frm.doc.status_pekerjaan || "Belum Dikerjakan";
+	const sla = frm.doc.status_sla || "Belum Dimulai";
+	const petugas = (frm.doc.petugas || []).length;
+	const icon = (name) => frappe.utils.icon(name, "sm");
+	const batas = frm.doc.batas_sla ? frappe.datetime.str_to_user(frm.doc.batas_sla) : "-";
+
+	$box.html(`
+		<div class="kp-summary-main">
+			<div class="kp-summary-title">${__("Ringkasan Laporan")}</div>
+			<div class="kp-summary-badges">
+				${badge_html(status, KP_TONE[status] || "abu")}
+				${badge_html(__("SLA") + ": " + __(sla), KP_TONE[sla] || "abu")}
+				${frm.doc.docstatus === 1 ? badge_html(__("Submitted"), "biru") : ""}
+			</div>
+		</div>
+		<div class="kp-summary-stats">
+			<div class="kp-sstat">
+				<span class="kp-sstat-icon">${icon("users")}</span>
+				<div><b>${r.total}</b><span>${__("Pasien")}</span></div>
+			</div>
+			<div class="kp-sstat hijau">
+				<span class="kp-sstat-icon">${icon("circle-check")}</span>
+				<div><b>${r.selesai}</b><span>${__("Selesai")}</span></div>
+			</div>
+			<div class="kp-sstat ${r.belum ? "merah" : ""}">
+				<span class="kp-sstat-icon">${icon("clock")}</span>
+				<div><b>${r.belum}</b><span>${__("Belum selesai")}</span></div>
+			</div>
+			<div class="kp-sstat">
+				<span class="kp-sstat-icon">${icon("clipboard-check")}</span>
+				<div><b>${petugas}</b><span>${__("Petugas")}</span></div>
+			</div>
+		</div>
+		<div class="kp-summary-progress">
+			<span>${__("Progres kelengkapan")}</span>
+			<span class="track"><i style="width:${r.pct}%"></i></span>
+			<b>${r.pct}%</b>
+			<span>${__("Batas SLA")}: ${frappe.utils.escape_html(batas)}</span>
+		</div>
+		${r.total ? "" : `<div class="kp-summary-hint">${__("Belum ada pasien. Gunakan tombol Impor Excel atau tambah baris di Daftar Pasien.")}</div>`}
+	`);
 }
 
 function opsi_unik(values) {
@@ -144,15 +371,19 @@ function atur_petugas_logbook(frm) {
 frappe.ui.form.on("Laporan Petugas", {
 	employee(frm) {
 		atur_petugas_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 	nama(frm) {
 		atur_petugas_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 	petugas_add(frm) {
 		atur_petugas_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 	petugas_delete(frm) {
 		atur_petugas_logbook(frm);
+		atur_ringkasan_form(frm);
 	},
 });
 

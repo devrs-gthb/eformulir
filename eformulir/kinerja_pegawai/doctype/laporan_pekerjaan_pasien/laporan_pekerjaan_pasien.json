@@ -24,7 +24,7 @@
    "in_list_view": 1,
    "label": "No RM",
    "reqd": 1,
-   "width": 110
+   "width": 105
   },
   {
    "fieldname": "nama_pasien",
@@ -32,7 +32,7 @@
    "in_list_view": 1,
    "label": "Nama Pasien",
    "reqd": 1,
-   "width": 180
+   "width": 160
   },
   {
    "default": "Belum Diperiksa",
@@ -42,7 +42,7 @@
    "label": "ERM",
    "options": "Belum Diperiksa\nLengkap\nTidak Lengkap",
    "reqd": 1,
-   "width": 135
+   "width": 120
   },
   {
    "default": "Belum Diperiksa",
@@ -52,7 +52,7 @@
    "label": "Billing",
    "options": "Belum Diperiksa\nSudah\nBelum",
    "reqd": 1,
-   "width": 130
+   "width": 115
   },
   {
    "default": "Belum Diperiksa",
@@ -62,7 +62,7 @@
    "label": "Bukti Tindakan",
    "options": "Belum Diperiksa\nYa\nTidak\nTidak Ada Tindakan",
    "reqd": 1,
-   "width": 150
+   "width": 135
   },
   {
    "description": "Otomatis dari checklist yang belum lengkap.",
@@ -71,7 +71,7 @@
    "in_list_view": 1,
    "label": "Kekurangan",
    "read_only": 1,
-   "width": 130
+   "width": 120
   },
   {
    "default": "Belum Dikerjakan",
@@ -81,7 +81,7 @@
    "label": "Status",
    "options": "Belum Dikerjakan\nDalam Proses\nSelesai",
    "read_only": 1,
-   "width": 105
+   "width": 100
   },
   {
    "fieldname": "no_antrian",
@@ -107,7 +107,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 04:45:00.000000",
+ "modified": "2027-01-02 07:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan Pasien",
