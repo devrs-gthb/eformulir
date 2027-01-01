@@ -42,12 +42,6 @@ frappe.ui.form.on("Laporan Pekerjaan", {
 		atur_petugas_logbook(frm);
 		atur_ringkasan_form(frm);
 	},
-	before_submit(frm) {
-		const ada = (frm.doc.petugas || []).some((p) => (p.employee || "").trim());
-		if (!ada) {
-			frappe.throw(__("Petugas wajib diisi minimal 1 orang sebelum dokumen di-submit."));
-		}
-	},
 });
 
 function badge_html(value, tone) {
