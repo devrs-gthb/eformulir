@@ -64,6 +64,10 @@ frappe.listview_settings["Laporan Pekerjaan"] = {
 		pastikan_gaya_list();
 	},
 	formatters: {
+		batas_sla(value) {
+			if (!value) return `<span class="text-muted">-</span>`;
+			return frappe.utils.escape_html(frappe.datetime.str_to_user(value));
+		},
 		status_sla(value, df, doc) {
 			pastikan_gaya_list();
 			const status = status_sla_terkini(doc);

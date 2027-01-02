@@ -389,6 +389,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertTrue(parent_meta.get_field("status_pekerjaan").read_only)
 		self.assertTrue(parent_meta.get_field("status_sla").read_only)
 		self.assertTrue(parent_meta.get_field("status_verifikasi").in_list_view)
+		self.assertTrue(parent_meta.get_field("batas_sla").in_list_view)
 		self.assertTrue(parent_meta.get_field("waktu_mulai_pelayanan").read_only)
 		self.assertTrue(parent_meta.get_field("waktu_daftar_terakhir").read_only)
 		self.assertTrue(parent_meta.get_field("waktu_selesai_praktik").read_only)
