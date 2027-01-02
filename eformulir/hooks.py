@@ -280,6 +280,10 @@ fixtures = [
     }
 ]
 
+after_migrate = [
+	"eformulir.workspace_sync.pulihkan_workspace_standar",
+]
+
 override_whitelisted_methods = {
     "frappe.utils.data.money_in_words":
         "eformulir.money.money_in_words"
