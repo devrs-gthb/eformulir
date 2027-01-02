@@ -45,6 +45,15 @@ def get_value_palsu(doctype, filters=None, fieldname="name", *args, **kwargs):
 	return GET_VALUE_ASLI(doctype, filters, fieldname, *args, **kwargs)
 
 
+BARIS_LENGKAP = {
+	"no_rm": "RM-001",
+	"nama_pasien": "Pasien Uji",
+	"erm": "Lengkap",
+	"billing": "Sudah",
+	"bukti_tindakan": "Ya",
+}
+
+
 class UnitTestLaporanPekerjaan(UnitTestCase):
 	def _buat(self, baris=None, petugas=None, logbook=None, **kwargs):
 		data = {
@@ -152,10 +161,42 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_sla, "Melewati SLA")
 
 	def test_submit_wajib_petugas(self):
-		doc = self._buat()
+		doc = self._buat(baris=[BARIS_LENGKAP])
 		with self.assertRaises(frappe.ValidationError):
 			doc.run_method("before_submit")
+		doc = self._buat(baris=[BARIS_LENGKAP], petugas=[{"employee": "EMP-001"}])
+		doc.run_method("before_submit")
+
+	def test_submit_wajib_checklist_pasien(self):
 		doc = self._buat(petugas=[{"employee": "EMP-001"}])
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			doc.run_method("before_submit")
+		pesan = str(ctx.exception)
+		self.assertIn("ERM", pesan)
+		self.assertIn("Billing", pesan)
+		self.assertIn("Bukti Tindakan", pesan)
+		self.assertIn("Pasien Uji", pesan)
+
+		doc = self._buat(
+			petugas=[{"employee": "EMP-001"}],
+			baris=[
+				{
+					"no_rm": "RM-001",
+					"nama_pasien": "Pasien Uji",
+					"erm": "Lengkap",
+					"billing": "Sudah",
+					"bukti_tindakan": "Belum Diperiksa",
+				}
+			],
+		)
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			doc.run_method("before_submit")
+		pesan = str(ctx.exception)
+		self.assertIn("Baris 1 (Pasien Uji): Bukti Tindakan", pesan)
+		self.assertNotIn("Pasien Uji): ERM", pesan)
+		self.assertNotIn("Pasien Uji): Billing", pesan)
+
+		doc = self._buat(baris=[BARIS_LENGKAP], petugas=[{"employee": "EMP-001"}])
 		doc.run_method("before_submit")
 
 	def test_sla_pengumpulan(self):

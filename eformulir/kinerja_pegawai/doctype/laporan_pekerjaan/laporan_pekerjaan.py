@@ -116,6 +116,29 @@ class LaporanPekerjaan(Document):
 
 	def before_submit(self):
 		self.cek_petugas_wajib()
+		self.cek_checklist_wajib()
+
+	def cek_checklist_wajib(self):
+		belum = []
+		for baris in self.pasien or []:
+			kurang = hitung_kekurangan(
+				(baris.erm or BELUM_DIPERIKSA).strip(),
+				(baris.billing or BELUM_DIPERIKSA).strip(),
+				(baris.bukti_tindakan or BELUM_DIPERIKSA).strip(),
+			)
+			if kurang:
+				belum.append(
+					_("Baris {0} ({1}): {2}").format(
+						baris.idx, baris.nama_pasien or baris.no_rm or "-", ", ".join(kurang)
+					)
+				)
+		if belum:
+			frappe.throw(
+				_(
+					"ERM, Billing, dan Bukti Tindakan wajib diperiksa (bukan Belum Diperiksa) sebelum dokumen di-submit:<br>{0}"
+				).format("<br>".join(belum)),
+				title=_("Checklist pasien belum lengkap"),
+			)
 
 	def cek_petugas_wajib(self):
 		rows = [b for b in (self.petugas or []) if (b.employee or "").strip()]

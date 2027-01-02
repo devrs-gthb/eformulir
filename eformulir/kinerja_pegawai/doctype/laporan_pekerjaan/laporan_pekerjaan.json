@@ -51,7 +51,7 @@
    "label": "Data Pasien"
   },
   {
-   "description": "Hasil impor Excel atau tambah manual.",
+   "description": "Hasil impor Excel atau tambah manual. ERM, Billing, dan Bukti Tindakan wajib diperiksa sebelum Submit.",
    "fieldname": "pasien",
    "fieldtype": "Table",
    "label": "Daftar Pasien",
@@ -198,7 +198,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 19:00:00.000000",
+ "modified": "2027-01-02 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
