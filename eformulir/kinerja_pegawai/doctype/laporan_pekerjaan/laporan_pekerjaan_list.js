@@ -73,7 +73,10 @@ frappe.listview_settings["Laporan Pekerjaan"] = {
 			const status = status_sla_terkini(doc);
 			if (!doc.batas_sla) return badge_list(status);
 			const batas = frappe.datetime.str_to_user(doc.batas_sla);
-			return badge_list(status, `${__(status)} — ${__("Batas SLA")}: ${batas}`);
+			return badge_list(
+				status,
+				`${__(status)} — ${__("Waktu SLA Penyelesaian Maksimal")}: ${batas}`
+			);
 		},
 		status_pekerjaan(value) {
 			pastikan_gaya_list();

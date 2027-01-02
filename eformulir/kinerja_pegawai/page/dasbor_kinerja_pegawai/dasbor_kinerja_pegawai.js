@@ -129,7 +129,7 @@ frappe.pages["dasbor-kinerja-pegawai"].on_page_load = function (wrapper) {
 						<th>${__("Dokter")}</th>
 						<th>${__("Kekurangan")}</th>
 						<th>${__("Petugas")}</th>
-						<th>${__("Batas SLA")}</th>
+						<th>${__("SLA Maksimal")}</th>
 					</tr>
 				</thead>
 				<tbody>${body}</tbody>

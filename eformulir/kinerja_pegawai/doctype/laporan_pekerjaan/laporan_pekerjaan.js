@@ -323,7 +323,7 @@ function atur_ringkasan_form(frm) {
 			<span>${__("Progres kelengkapan")}</span>
 			<span class="track"><i style="width:${r.pct}%"></i></span>
 			<b>${r.pct}%</b>
-			<span>${__("Batas SLA")}: ${frappe.utils.escape_html(batas)}</span>
+			<span>${__("SLA Maksimal")}: ${frappe.utils.escape_html(batas)}</span>
 		</div>
 		${r.total ? "" : `<div class="kp-summary-hint">${__("Belum ada pasien. Gunakan tombol Impor Excel atau tambah baris di Daftar Pasien.")}</div>`}
 	`);

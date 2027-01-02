@@ -386,6 +386,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertTrue(parent_meta.get_field("dokter").read_only)
 		self.assertTrue(parent_meta.get_field("tanggal_pelayanan").hidden)
 		self.assertTrue(parent_meta.get_field("tanggal_pelayanan").read_only)
+		self.assertFalse(parent_meta.get_field("tanggal_pelayanan").in_list_view)
 		self.assertTrue(parent_meta.get_field("status_pekerjaan").read_only)
 		self.assertTrue(parent_meta.get_field("status_sla").read_only)
 		self.assertFalse(parent_meta.get_field("status_verifikasi").in_list_view)

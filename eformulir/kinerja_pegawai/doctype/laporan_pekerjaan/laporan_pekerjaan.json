@@ -88,7 +88,6 @@
    "fieldname": "tanggal_pelayanan",
    "fieldtype": "Date",
    "hidden": 1,
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Tanggal Pelayanan",
    "read_only": 1
@@ -199,7 +198,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 18:00:00.000000",
+ "modified": "2027-01-02 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
