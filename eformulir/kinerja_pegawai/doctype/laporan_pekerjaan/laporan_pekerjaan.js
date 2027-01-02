@@ -65,7 +65,7 @@ function hitung_baris_checklist(frm, cdt, cdn) {
 	const kurang = [];
 	if (row.erm !== "Lengkap") kurang.push("ERM");
 	if (row.billing !== "Sudah") kurang.push("Billing");
-	if (!KP_BUKTI_LENGKAP.includes(row.bukti_tindakan)) kurang.push("bukti");
+	if (!KP_BUKTI_LENGKAP.includes(row.bukti_tindakan)) kurang.push("Bukti Tindakan");
 
 	let status = "Belum Dikerjakan";
 	if (!kurang.length) {

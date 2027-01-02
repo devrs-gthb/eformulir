@@ -68,7 +68,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		self.assertEqual(doc.status_pekerjaan, "Belum Dikerjakan")
 		self.assertEqual(doc.status_sla, "Melewati SLA")
 		baris = doc.pasien[0]
-		self.assertEqual(baris.kekurangan, "ERM, Billing, bukti")
+		self.assertEqual(baris.kekurangan, "ERM, Billing, Bukti Tindakan")
 		self.assertEqual(baris.status, "Belum Dikerjakan")
 		self.assertFalse(baris.diisi_oleh)
 		self.assertFalse(baris.waktu_selesai)
@@ -76,7 +76,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		baris.erm = "Lengkap"
 		baris.billing = "Sudah"
 		doc.validate()
-		self.assertEqual(baris.kekurangan, "bukti")
+		self.assertEqual(baris.kekurangan, "Bukti Tindakan")
 		self.assertEqual(baris.status, "Dalam Proses")
 		self.assertEqual(baris.diisi_oleh, frappe.session.user)
 		self.assertEqual(doc.status_pekerjaan, "Dalam Proses")
@@ -492,7 +492,7 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		row = data["perlu_tindak_lanjut"][0]
 		self.assertEqual(row["name"], "LP-0002")
 		self.assertEqual(row["pasien"], "Pasien Belum")
-		self.assertEqual(row["kekurangan"], "bukti")
+		self.assertEqual(row["kekurangan"], "Bukti Tindakan")
 		self.assertEqual(row["batas_sla"], "14.00")
 		self.assertTrue(row["lewat_sla"])
 

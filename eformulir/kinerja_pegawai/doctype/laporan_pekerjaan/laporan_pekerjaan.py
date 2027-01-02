@@ -50,7 +50,7 @@ def hitung_kekurangan(erm, billing, bukti_tindakan):
 	if billing != BILLING_LENGKAP:
 		kurang.append("Billing")
 	if bukti_tindakan not in BUKTI_LENGKAP:
-		kurang.append("bukti")
+		kurang.append("Bukti Tindakan")
 	return kurang
 
 
