@@ -39,7 +39,7 @@ frappe.pages["dasbor-kinerja-pegawai"].on_page_load = function (wrapper) {
 		--kp-red:#b91c1c; --kp-red-bg:rgba(185,28,28,.10);
 		--kp-blue:#1d4ed8; --kp-blue-bg:rgba(29,78,216,.10);
 		--kp-gray:#475569; --kp-gray-bg:rgba(100,116,139,.12);
-		padding:8px 4px 32px; color:var(--text-color);
+		padding:var(--padding-sm) var(--padding-md) var(--padding-lg); color:var(--text-color);
 	}
 	.kp-dash *{box-sizing:border-box}
 	.kp-dash .kp-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
