@@ -168,8 +168,7 @@
    "fieldtype": "Select",
    "in_standard_filter": 1,
    "label": "Status Verifikasi",
-   "options": "Belum Diverifikasi\nValid\nDikembalikan",
-   "in_list_view": 1
+   "options": "Belum Diverifikasi\nValid\nDikembalikan"
   },
   {
    "fieldname": "column_break_status",
@@ -200,7 +199,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 17:00:00.000000",
+ "modified": "2027-01-02 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",
