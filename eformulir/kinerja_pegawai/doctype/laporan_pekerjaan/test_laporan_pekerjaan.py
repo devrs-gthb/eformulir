@@ -9,6 +9,8 @@ from frappe.tests import UnitTestCase
 from frappe.utils import add_to_date, get_datetime, now_datetime
 
 from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan import (
+	_ambil_berkas,
+	_path_berkas_excel,
 	cari_header,
 	dokter_sama,
 	estimasi_selesai_dokter,
@@ -274,6 +276,40 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 
 			hasil = query_item_tindakan("Item", "", "name", 1, 2, None)
 			self.assertEqual([h[0] for h in hasil], ["NS-0002", "SRV-001"])
+
+	def test_path_dan_lookup_berkas_excel_terencode(self):
+		class Berkas:
+			file_url = "/files/Waktu%20Tunggu.xlsx"
+			file_name = "Waktu Tunggu.xlsx"
+			is_private = 0
+
+			def get_full_path(self):
+				return "/tidak/ada/Waktu%20Tunggu.xlsx"
+
+		def get_files_path_palsu(*parts, is_private=0):
+			folder = "private" if is_private else "public"
+			return "/site/" + folder + "/files/" + "/".join(parts)
+
+		with patch(
+			"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.get_files_path",
+			side_effect=get_files_path_palsu,
+		), patch(
+			"eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan.os.path.exists",
+			side_effect=lambda path: path == "/site/public/files/Waktu Tunggu.xlsx",
+		):
+			self.assertEqual(
+				_path_berkas_excel(Berkas()), "/site/public/files/Waktu Tunggu.xlsx"
+			)
+
+		def get_value_berkas(doctype, filters=None, fieldname="name", *args, **kwargs):
+			if doctype == "File" and filters == {"file_url": "/files/Waktu Tunggu.xlsx"}:
+				return "FILE-001"
+			return None
+
+		with patch.object(frappe.db, "get_value", side_effect=get_value_berkas), patch.object(
+			frappe, "get_doc", return_value="DOK"
+		):
+			self.assertEqual(_ambil_berkas(file_url="/files/Waktu%20Tunggu.xlsx"), "DOK")
 
 	def test_meta_dan_master_tindakan(self):
 		pasien_meta = frappe.get_meta("Laporan Pekerjaan Pasien")

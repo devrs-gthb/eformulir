@@ -3,11 +3,12 @@
 
 import datetime
 import os
+from urllib.parse import quote, unquote, urlsplit
 
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_to_date, get_datetime, getdate, now_datetime
+from frappe.utils import add_to_date, get_datetime, get_files_path, getdate, now_datetime
 
 SLA_JAM = 2
 JEDA_PRAKTIK_JAM = 1
@@ -557,16 +558,54 @@ def _ambil_berkas(file_url=None, file_name=None):
 	if file_name and frappe.db.exists("File", file_name):
 		return frappe.get_doc("File", file_name)
 	if file_url:
-		nama = frappe.db.get_value("File", {"file_url": file_url}, "name")
-		if nama:
-			return frappe.get_doc("File", nama)
+		url_mentah = file_url
+		url_rapi = unquote(file_url)
+		for kandidat in (url_mentah, url_rapi, quote(url_rapi, safe="/:")):
+			nama = frappe.db.get_value("File", {"file_url": kandidat}, "name")
+			if nama:
+				return frappe.get_doc("File", nama)
 	frappe.throw(_("Berkas Excel unggahan tidak ditemukan."))
+
+
+def _path_berkas_excel(berkas):
+	kandidat = []
+
+	def tambah(path):
+		if path and path not in kandidat:
+			kandidat.append(path)
+
+	try:
+		path = berkas.get_full_path()
+		tambah(path)
+		tambah(unquote(path))
+	except Exception:
+		pass
+
+	for url in {berkas.file_url or "", unquote(berkas.file_url or "")}:
+		if not url:
+			continue
+		path = unquote(urlsplit(url).path if "://" in url else url)
+		if "/private/files/" in path:
+			tambah(get_files_path(*path.split("/private/files/", 1)[1].split("/"), is_private=1))
+		elif "/files/" in path:
+			tambah(get_files_path(*path.split("/files/", 1)[1].split("/")))
+		elif not path.startswith("/"):
+			tambah(get_files_path(path, is_private=berkas.is_private))
+
+	for nama in (berkas.file_name, os.path.basename(unquote(berkas.file_url or ""))):
+		if nama:
+			tambah(get_files_path(nama, is_private=berkas.is_private))
+
+	for path in kandidat:
+		if path and os.path.exists(path):
+			return path
+	return None
 
 
 def _baca_baris_excel(berkas):
 	if not (berkas.file_name or "").lower().endswith(".xlsx"):
 		frappe.throw(_("Format berkas harus Excel (.xlsx)."))
-	path = berkas.get_full_path()
+	path = _path_berkas_excel(berkas)
 	if not path or not os.path.exists(path):
 		frappe.throw(_("Berkas Excel tidak ditemukan di server."))
 	try:
