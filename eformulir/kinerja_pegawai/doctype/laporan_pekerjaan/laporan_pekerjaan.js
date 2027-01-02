@@ -175,14 +175,14 @@ function atur_gaya_form() {
 		.kp-form-summary .kp-sstat-icon svg { width: 17px; height: 17px; }
 		.kp-form-summary .kp-sstat.hijau .kp-sstat-icon { background: rgba(21,128,61,.14); color: #15803d; }
 		.kp-form-summary .kp-sstat.merah .kp-sstat-icon { background: rgba(185,28,28,.12); color: #b91c1c; }
-		.kp-form-summary .kp-sstat b {
+		.kp-form-summary .kp-sstat-value {
 			display: block;
 			font-size: 18px;
 			font-weight: 700;
 			line-height: 1.1;
 			font-variant-numeric: tabular-nums;
 		}
-		.kp-form-summary .kp-sstat span {
+		.kp-form-summary .kp-sstat-label {
 			display: block;
 			font-size: 12px;
 			color: var(--text-muted);
@@ -304,19 +304,19 @@ function atur_ringkasan_form(frm) {
 		<div class="kp-summary-stats">
 			<div class="kp-sstat">
 				<span class="kp-sstat-icon">${icon("users")}</span>
-				<div><b>${r.total}</b><span>${__("Pasien")}</span></div>
+				<div><b class="kp-sstat-value">${r.total}</b><span class="kp-sstat-label">${__("Pasien")}</span></div>
 			</div>
 			<div class="kp-sstat hijau">
 				<span class="kp-sstat-icon">${icon("circle-check")}</span>
-				<div><b>${r.selesai}</b><span>${__("Selesai")}</span></div>
+				<div><b class="kp-sstat-value">${r.selesai}</b><span class="kp-sstat-label">${__("Selesai")}</span></div>
 			</div>
 			<div class="kp-sstat ${r.belum ? "merah" : ""}">
 				<span class="kp-sstat-icon">${icon("clock")}</span>
-				<div><b>${r.belum}</b><span>${__("Belum selesai")}</span></div>
+				<div><b class="kp-sstat-value">${r.belum}</b><span class="kp-sstat-label">${__("Belum selesai")}</span></div>
 			</div>
 			<div class="kp-sstat">
 				<span class="kp-sstat-icon">${icon("clipboard-check")}</span>
-				<div><b>${petugas}</b><span>${__("Petugas")}</span></div>
+				<div><b class="kp-sstat-value">${petugas}</b><span class="kp-sstat-label">${__("Petugas")}</span></div>
 			</div>
 		</div>
 		<div class="kp-summary-progress">
