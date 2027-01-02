@@ -92,7 +92,21 @@ def hitung_waktu_selesai_dokter(
 	return min(get_datetime(waktu_import), perkiraan)
 
 
+def status_sla_dari(batas_sla, waktu_submit, docstatus, sekarang):
+	"""Status SLA dihitung sampai dokumen di-submit, bukan saat checklist pasien selesai."""
+	if not batas_sla:
+		return "Belum Dimulai"
+	acuang = get_datetime(waktu_submit) if docstatus == 1 and waktu_submit else sekarang
+	return "Dalam SLA" if get_datetime(acuang) <= get_datetime(batas_sla) else "Melewati SLA"
+
+
 class LaporanPekerjaan(Document):
+	def onload(self):
+		if self.docstatus != 2:
+			self.status_sla = status_sla_dari(
+				self.batas_sla, self.waktu_submit, self.docstatus, now_datetime()
+			)
+
 	def validate(self):
 		self.isi_tanggal_pelayanan()
 		self.cek_satu_dokter()
@@ -145,6 +159,11 @@ class LaporanPekerjaan(Document):
 
 	def hitung_status(self):
 		sekarang = now_datetime()
+		if self.docstatus == 1:
+			if not self.waktu_submit:
+				self.waktu_submit = sekarang
+		elif self.docstatus == 0:
+			self.waktu_submit = None
 		self.waktu_selesai_praktik = hitung_waktu_selesai_dokter(
 			self.waktu_import,
 			self.waktu_mulai_pelayanan,
@@ -233,18 +252,9 @@ class LaporanPekerjaan(Document):
 		else:
 			self.waktu_selesai_pekerjaan = None
 
-		if not self.batas_sla:
-			self.status_sla = "Belum Dimulai"
-		elif self.waktu_selesai_pekerjaan:
-			self.status_sla = (
-				"Dalam SLA"
-				if get_datetime(self.waktu_selesai_pekerjaan) <= get_datetime(self.batas_sla)
-				else "Melewati SLA"
-			)
-		elif sekarang > get_datetime(self.batas_sla):
-			self.status_sla = "Melewati SLA"
-		else:
-			self.status_sla = "Dalam SLA"
+		self.status_sla = status_sla_dari(
+			self.batas_sla, self.waktu_submit, self.docstatus, sekarang
+		)
 
 	def isi_petugas(self):
 		for baris in self.petugas or []:

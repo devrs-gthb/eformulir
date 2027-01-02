@@ -21,7 +21,7 @@ def get_dasbor(tanggal=None):
 	induk = frappe.get_all(
 		"Laporan Pekerjaan",
 		filters={"tanggal_pelayanan": tanggal},
-		fields=["name", "dokter", "batas_sla"],
+		fields=["name", "dokter", "batas_sla", "docstatus", "waktu_submit", "modified"],
 	)
 	if not induk:
 		return susun_dasbor([], tanggal)
@@ -75,6 +75,9 @@ def get_dasbor(tanggal=None):
 				"nama_petugas": ", ".join(petugas_per_induk.get(p.name) or []),
 				"batas_sla": p.batas_sla,
 				"waktu_selesai": a.waktu_selesai,
+				"docstatus": p.docstatus,
+				"waktu_submit": p.waktu_submit,
+				"modified": p.modified,
 			}
 		)
 	return susun_dasbor(baris, tanggal)
@@ -117,10 +120,9 @@ def _lewat_sla(row, sekarang):
 	if not row.get("batas_sla"):
 		return False
 	batas = get_datetime(row.get("batas_sla"))
-	if baris_lengkap(row.get("erm"), row.get("billing"), row.get("bukti_tindakan")) and row.get(
-		"waktu_selesai"
-	):
-		return get_datetime(row.get("waktu_selesai")) > batas
+	if row.get("docstatus") == 1:
+		waktu_submit = row.get("waktu_submit") or row.get("modified")
+		return get_datetime(waktu_submit) > batas if waktu_submit else False
 	return sekarang > batas
 
 

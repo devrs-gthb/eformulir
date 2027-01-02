@@ -29,6 +29,7 @@
   "status_verifikasi",
   "column_break_status",
   "waktu_import",
+  "waktu_submit",
   "waktu_selesai_pekerjaan"
  ],
  "fields": [
@@ -142,7 +143,8 @@
    "in_standard_filter": 1,
    "label": "Status SLA",
    "options": "Belum Dimulai\nDalam SLA\nMelewati SLA",
-   "read_only": 1
+   "read_only": 1,
+   "description": "Dihitung sampai dokumen di-submit (Waktu Submit)."
   },
   {
    "fieldname": "section_status",
@@ -178,6 +180,13 @@
    "read_only": 1
   },
   {
+   "description": "Terisi otomatis saat dokumen di-submit; acuan Status SLA.",
+   "fieldname": "waktu_submit",
+   "fieldtype": "Datetime",
+   "label": "Waktu Submit",
+   "read_only": 1
+  },
+  {
    "fieldname": "waktu_selesai_pekerjaan",
    "fieldtype": "Datetime",
    "label": "Waktu Selesai Pekerjaan",
@@ -189,7 +198,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2027-01-02 09:00:00.000000",
+ "modified": "2027-01-02 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kinerja Pegawai",
  "name": "Laporan Pekerjaan",

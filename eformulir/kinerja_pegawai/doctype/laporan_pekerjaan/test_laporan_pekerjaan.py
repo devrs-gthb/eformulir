@@ -16,6 +16,7 @@ from eformulir.kinerja_pegawai.doctype.laporan_pekerjaan.laporan_pekerjaan impor
 	estimasi_selesai_dokter,
 	hitung_waktu_selesai_dokter,
 	query_item_tindakan,
+	status_sla_dari,
 )
 from eformulir.kinerja_pegawai.page.dasbor_kinerja_pegawai.dasbor_kinerja_pegawai import susun_dasbor
 from eformulir.kinerja_pegawai.page.monitoring_pelaporan.monitoring_pelaporan import (
@@ -106,6 +107,49 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 		)
 		self.assertEqual(doc.status_pekerjaan, "Selesai")
 		self.assertEqual(doc.status_sla, "Dalam SLA")
+		self.assertFalse(doc.waktu_submit)
+
+		doc.docstatus = 1
+		doc.validate()
+		self.assertTrue(doc.waktu_submit)
+		self.assertEqual(doc.status_sla, "Dalam SLA")
+
+	def test_sla_dihitung_sampai_submit(self):
+		batas = get_datetime("2027-01-01 10:00:00")
+		self.assertEqual(
+			status_sla_dari(batas, get_datetime("2027-01-01 09:30:00"), 1, get_datetime("2027-01-01 12:00:00")),
+			"Dalam SLA",
+		)
+		self.assertEqual(
+			status_sla_dari(batas, get_datetime("2027-01-01 10:30:00"), 1, get_datetime("2027-01-01 09:00:00")),
+			"Melewati SLA",
+		)
+		self.assertEqual(
+			status_sla_dari(batas, None, 0, get_datetime("2027-01-01 09:00:00")), "Dalam SLA"
+		)
+		self.assertEqual(
+			status_sla_dari(batas, None, 0, get_datetime("2027-01-01 11:00:00")), "Melewati SLA"
+		)
+		self.assertEqual(
+			status_sla_dari(None, None, 0, get_datetime("2027-01-01 11:00:00")), "Belum Dimulai"
+		)
+
+		doc = self._buat(
+			waktu_import=now_datetime(),
+			baris=[
+				{
+					"no_rm": "RM-004",
+					"nama_pasien": "Pasien Draft Lengkap",
+					"erm": "Lengkap",
+					"billing": "Sudah",
+					"bukti_tindakan": "Ya",
+				}
+			],
+		)
+		doc.docstatus = 1
+		doc.waktu_submit = add_to_date(doc.batas_sla, minutes=10)
+		doc.validate()
+		self.assertEqual(doc.status_sla, "Melewati SLA")
 
 	def test_submit_wajib_petugas(self):
 		doc = self._buat()
@@ -457,6 +501,8 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				"nama_petugas": "Petugas 1",
 				"batas_sla": get_datetime("2027-01-01 14:00:00"),
 				"waktu_selesai": get_datetime("2027-01-01 13:30:00"),
+				"docstatus": 1,
+				"waktu_submit": get_datetime("2027-01-01 13:30:00"),
 			},
 			{
 				"name": "LP-0002",
@@ -471,6 +517,8 @@ class UnitTestLaporanPekerjaan(UnitTestCase):
 				"nama_petugas": "Petugas 2",
 				"batas_sla": get_datetime("2027-01-01 14:00:00"),
 				"waktu_selesai": None,
+				"docstatus": 0,
+				"waktu_submit": None,
 			},
 		]
 
